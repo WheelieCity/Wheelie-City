@@ -413,7 +413,7 @@ input[type=range]{width:100%;accent-color:var(--warn);height:32px}
     <button class="sbtn" id="mp-joinb">Join a game <span class="arr">→</span></button>
     <div class="joinrow hidden" id="mp-joinbox"><input id="mp-code" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Room code"><button class="sbtn" id="mp-join">Join <span class="arr">→</span></button></div>
     <p class="mpnote" id="mp-msg"></p>
-    <p class="mpnote" id="mp-note"></p>
+    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 3 (both players should see the same build)</p>
     <button class="sbtn b sm" id="mp-back">Back <span class="arr">←</span></button>
   </div>
 </div></div></div>
@@ -3407,7 +3407,8 @@ function loadScript(src) {
 // ---------- relay fallback: public MQTT brokers over secure WebSocket ----------
 // Used when PeerJS can't connect two devices (its free matchmaking server is often slow or down, and strict
 // networks/VPNs block direct connections). Everything goes through the broker instead: no accounts, works almost anywhere.
-let NET_RELAYS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
+// (first one is on port 443, the normal secure-web port, which almost no Wi-Fi or VPN blocks)
+let NET_RELAYS = ['wss://mqtt.eclipseprojects.io/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
 const mqEnc = new TextEncoder(), mqDec = new TextDecoder();
 function mqStr(s) { const b = mqEnc.encode(s); return [b.length >> 8, b.length & 255, ...b]; }
 function mqPkt(h, body) {
@@ -3454,6 +3455,7 @@ class Mqtt { // tiny MQTT 3.1.1 client: connect, subscribe, publish (QoS 0), pin
 class PeerTransport extends BaseTransport {
   constructor(role) { super(role); this.kind = 'peer'; this.conns = new Map(); this.conn = null; this.full = false; this.relays = []; this.relay = null; this.rel = new Map(); this.lastW = 0; this.lastBeacon = 0; }
   get online() { return !!(this.peer && this.peerOk && !this.peer.disconnected) || this.relays.some(m => m.ok) || !!(this.relay && this.relay.ok); }
+  routes() { const d = this.peer && this.peerOk && !this.peer.disconnected, r = this.relays.filter(m => m.ok).length; return (d ? 'direct' : '') + (d && r ? ' + ' : '') + (r ? r + ' backup' : ''); }
   get via() { return this.role === 'guest' ? (this.relay ? 'relay' : 'direct') : ''; }
   async open(code) {
     const hid = this.hid = 'wheeliecity-' + code; this.base = 'wheeliecity/v1/' + code + '/';
@@ -3461,7 +3463,7 @@ class PeerTransport extends BaseTransport {
       this.myId = this.hostId = hid;
       const [pr] = await Promise.allSettled([this._peer(hid), this._hostRelays()]);
       if (pr.status === 'rejected' && pr.reason && pr.reason.message === 'taken') throw pr.reason; // that code is in use: pick another
-      if (pr.status === 'rejected' && !this.relays.length) throw pr.reason;
+      if (pr.status === 'rejected' && !this.relays.length) throw new Error('offline');
       return this;
     }
     this.hostId = hid;
@@ -3471,9 +3473,11 @@ class PeerTransport extends BaseTransport {
     let rM = null;
     const win = await new Promise((res, rej) => {
       let dErr = null, rErr = null;
-      dP.then(() => res('direct'), e => { dErr = e; if (rM) res('relay'); else if (rErr) rej(dErr); });
-      rP.then(m => { rM = m; if (dErr) res('relay'); else setTimeout(() => res('relay'), 2500); }, e => { rErr = e; if (dErr) rej(dErr); });
-    }).catch(e => { throw new Error(e && e.message === 'nolib' ? 'network' : (e && e.message) || 'network'); });
+      // both failed: if no relay server could even be reached, this network is blocking the game's servers
+      const both = () => rej(new Error(rErr.message === 'relaydown' && dErr.message !== 'nohost' ? 'offline' : dErr.message === 'nolib' ? 'offline' : dErr.message));
+      dP.then(() => res('direct'), e => { dErr = e; if (rM) res('relay'); else if (rErr) both(); });
+      rP.then(m => { rM = m; if (dErr) res('relay'); else setTimeout(() => res('relay'), 2500); }, e => { rErr = e; if (dErr) both(); });
+    }).catch(e => { throw new Error((e && e.message) || 'network'); });
     if (win === 'direct') { rP.then(m => m.close(), () => { }); return this; }
     this._dropPeer(); this.myId = 'r' + Math.random().toString(36).slice(2, 11);
     this.relay = rM; rM.onmsg = (t, d) => this._relayFromHost(t, d); this.lastW = performance.now();
@@ -3536,7 +3540,7 @@ class PeerTransport extends BaseTransport {
     const ms = [], W = this.base + 'w';
     return new Promise((res, rej) => {
       let pending = NET_RELAYS.length, done = false;
-      const fin = m => { if (done) return; done = true; clearTimeout(to); for (const o of ms) if (o !== m) o.close(); if (m && !this.closed) res(m); else { if (m) m.close(); rej(new Error('relay')); } };
+      const fin = m => { if (done) return; done = true; clearTimeout(to); for (const o of ms) if (o !== m) o.close(); if (m && !this.closed) res(m); else { if (m) m.close(); rej(new Error(ms.length ? 'relay' : 'relaydown')); } };
       const to = setTimeout(() => fin(null), 9000);
       for (const url of NET_RELAYS) this._relayOpen(url).then(m => {
         ms.push(m); if (done) { m.close(); return; }
@@ -3774,6 +3778,7 @@ const DUEL = {
       nolib: 'Couldn\'t load the multiplayer library. Check your internet connection.',
       network: 'Couldn\'t reach the matchmaking server. Check your internet connection.',
       nohost: 'No game found with that code. Check the code, and make sure your friend is hosting on wheeliecity.github.io (not inside the Claude app) with the game open on their screen.',
+      offline: 'This network is blocking the game\'s servers (school/work Wi-Fi or a VPN can do this). Try turning the VPN off, or use a phone hotspot or home Wi-Fi.',
       blocked: 'Found the game but couldn\'t connect to it. Your network may be blocking it: try turning off any VPN, or switch one of you to a different Wi-Fi or a phone hotspot.',
       full: 'That game is full.',
       closed: 'The host closed the game.',
@@ -4027,7 +4032,7 @@ const DUEL = {
     if (!this.on) return;
     const host = this.role === 'host', R = this.rules(), me = this.myId(), M = R.M;
     $('lb-code').textContent = this.code || '·····';
-    $('lb-via').textContent = !this.t ? '' : this.t.kind === 'room' ? 'claude.ai only' : this.t.kind === 'peer' ? (this.t.online ? (this.t.via === 'relay' ? '● online · relay' : '● online') : '○ reconnecting…') : 'local';
+    $('lb-via').textContent = !this.t ? '' : this.t.kind === 'room' ? 'claude.ai only' : this.t.kind === 'peer' ? (this.t.online ? (this.t.via === 'relay' ? '● online · relay' : this.role === 'host' ? '● online · ' + this.t.routes() : '● online') : '○ reconnecting…') : 'local';
     $('lb-via').classList.toggle('off', this.t && this.t.kind === 'peer' && !this.t.online);
     $('lb-title').textContent = M.cb ? 'COPS & BIKERS' : (M.teams ? M.label + ' ' : M.label === '1v1' ? '1V1 ' : '') + 'LOBBY';
     // team names (inputs keep focus: only refresh their values when not being typed in)
