@@ -42,6 +42,45 @@ box-shadow:inset 0 0 0 2px var(--sign),inset 0 0 0 4.5px #fff,0 6px 16px rgba(0,
 .tok i{display:inline-block;width:18px;height:18px;transform:rotate(45deg);background:var(--ink);border-radius:3px;box-shadow:inset 0 0 0 3px var(--warn),inset 0 0 0 5px var(--ink)}
 .screen{position:fixed;inset:0;z-index:20;padding:calc(16px + var(--sat)) calc(16px + var(--sar)) calc(16px + var(--sab)) calc(16px + var(--sal));pointer-events:none}
 .screen>*{pointer-events:auto}
+
+/* ---- Cops & Bikers ---- */
+#xh,#scopev,#cbstat{display:none}
+body.copmode #xh,body.copmode #cbstat{display:block}
+body.copmode #gauge,body.copmode #trick,body.copmode #t-tricks,body.copmode #t-wheelie,body.copmode #kickhud,body.copmode #h-zin,body.copmode #h-zout{display:none!important}
+body.scoped #scopev{display:block}
+#xh{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+#xh i{position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.55),inset 0 0 0 1.5px rgba(0,0,0,.35);transition:transform .12s}
+#xh i::after{content:'';position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+#xh.hot i{border-color:#ff3b3b}#xh.hot i::after{background:#ff3b3b}
+#xh.aim i{transform:scale(.78)}#xh.lock i{border-color:#ff3b3b;transform:scale(.7);animation:xhb .16s steps(2) infinite}@keyframes xhb{50%{opacity:.25}}
+#xh b{position:absolute;left:50%;top:24px;transform:translateX(-50%);white-space:nowrap;font-weight:900;font-size:13px;color:#fff;text-shadow:0 1px 3px #000,0 0 2px #000}
+#xh.hot b{color:#ff6a6a}
+body.scoped #xh i{width:40px;height:40px;left:-20px;top:-20px}
+#scopev{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 0,transparent 34vmin,rgba(0,0,0,.95) 34.6vmin)}
+#scopev::before,#scopev::after{content:'';position:absolute;background:rgba(0,0,0,.7)}
+#scopev::before{left:50%;top:calc(50% - 34vmin);height:68vmin;width:2px;margin-left:-1px}
+#scopev::after{top:50%;left:calc(50% - 34vmin);width:68vmin;height:2px;margin-top:-1px}
+#cbstat{position:absolute;left:50%;top:calc(66px + var(--sat));transform:translateX(-50%);background:rgba(10,10,12,.72);color:#fff;font-weight:900;font-size:13px;padding:5px 12px;border-radius:8px;white-space:nowrap;pointer-events:none}
+#cbstat.ready{background:var(--warn);color:#111}
+#cbwarn{position:absolute;left:50%;top:calc(66px + var(--sat));transform:translateX(-50%);background:#e01b24;color:#fff;border-radius:10px;padding:6px 16px;text-align:center;box-shadow:inset 0 0 0 3px #fff,0 6px 18px rgba(0,0,0,.45);pointer-events:none;white-space:nowrap}
+#cbwarn b{display:block;font-weight:900;font-size:18px;line-height:1.1}#cbwarn small{font-weight:900;font-size:12px}
+#cbwarn.lock{animation:cbw .25s steps(2) infinite}@keyframes cbw{50%{background:#7a0a10}}
+#wanted{position:absolute;left:50%;bottom:calc(14px + var(--sab));transform:translateX(-50%);background:#e01b24;color:#fff;border-radius:10px;padding:5px 16px 9px;text-align:center;box-shadow:inset 0 0 0 3px #fff,0 6px 18px rgba(0,0,0,.45);pointer-events:none;min-width:150px;overflow:hidden}
+#wanted b{display:block;font-weight:900;font-size:19px;letter-spacing:.06em;line-height:1.1}#wanted small{font-weight:900;font-size:12px}
+#wanted i{position:absolute;left:0;bottom:0;height:5px;width:calc(var(--wl,1)*100%);background:#fff}
+#wanted.up{animation:cbw .5s steps(2) infinite}
+.tag.wanted{animation:cbw .5s steps(2) infinite}
+#cleanride{position:absolute;left:50%;top:calc(66px + var(--sat));transform:translateX(-50%);background:rgba(10,10,12,.7);color:#fff;border-radius:8px;padding:3px 12px;text-align:center;pointer-events:none;white-space:nowrap}
+#cleanride small{display:block;font-weight:900;font-size:10px;opacity:.75;letter-spacing:.06em}#cleanride b{font-weight:900;font-size:15px;font-variant-numeric:tabular-nums}
+.cbb{display:none;position:absolute;pointer-events:auto;border:0;border-radius:50%;place-items:center;font-weight:900;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+body.copmode.touchmode .cbb{display:grid}
+.cbb.shoot{background:conic-gradient(rgba(10,10,12,.78) calc(var(--cd,0)*360deg),rgba(224,27,36,.9) 0);box-shadow:inset 0 0 0 3px #fff,0 6px 16px rgba(0,0,0,.35)}
+.cbb.shoot.cool{color:#ccc}
+.cbb.scope{background:rgba(14,15,18,.55);box-shadow:inset 0 0 0 3px rgba(255,255,255,.7)}
+.cbb.next{background:rgba(14,15,18,.55);box-shadow:inset 0 0 0 3px rgba(255,255,255,.7);line-height:1.05;text-align:center}
+.cbb.scope.lit{background:rgba(255,196,0,.9);color:#111;box-shadow:inset 0 0 0 3px #111}
+.tcol .th b small{display:block;font-size:10px;opacity:.85;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.lrow.cbinfo span{max-width:none}
 </style>
 </head>
 <body>
@@ -167,6 +206,7 @@ body.touchmode #speed{bottom:auto;top:calc(88px + var(--sat));left:calc(12px + v
 @media (max-height:520px){#trick .pts{font-size:22px}#trick .nm{font-size:12px}#pops{top:calc(66px + var(--sat))}.pop{font-size:13px}.pop.tok{font-size:14px}#gauge{width:118px;height:130px}#speed{width:78px}#speed b{font-size:30px}}
 </style>
 <div id="hud" class="hidden">
+  <div id="scopev"></div>
   <div class="tl"><div class="tok" id="h-tok"><i></i><span>0</span></div><div class="run" id="h-run">Run 0</div></div>
   <div class="tr"><button class="ibtn" id="h-zin" aria-label="Zoom in">+</button><button class="ibtn" id="h-zout" aria-label="Zoom out">−</button><button class="ibtn fsbtn" id="h-fs" aria-label="Full screen">⛶</button><button class="ibtn" id="h-pause" aria-label="Pause">II</button></div>
   <div id="trick" style="opacity:0"><div class="row1"><div class="nm" id="t-name">WHEELIE</div><div class="pts" id="t-pts">0</div><div class="sub" id="t-sub">0.0s · <em>x1.0</em></div></div><div id="chips"></div></div>
@@ -175,16 +215,23 @@ body.touchmode #speed{bottom:auto;top:calc(88px + var(--sat));left:calc(12px + v
   <div id="speed"><small>SPEED</small><b id="s-val">0</b><small id="s-unit">MPH</small></div>
   <div id="keys"><kbd>W</kbd>gas <kbd>S</kbd>brake <kbd>A</kbd><kbd>D</kbd>steer<br><kbd>Space</kbd>hold to wheelie, let go to drop<br>Tricks (tap to toggle): <kbd>1</kbd>/<kbd>Shift</kbd>seat stand <kbd>2</kbd>/<kbd>E</kbd>one hand <kbd>3</kbd>knee knock <kbd>4</kbd>feet over bar<br><kbd>I</kbd><kbd>O</kbd>/scroll zoom · drag to look · <kbd>Esc</kbd>pause</div>
   <div id="fps" class="hidden"></div>
-  <div id="duelbar" class="hidden"><div class="ds me"><small id="db-me">YOU</small><b id="db-mesc">0</b></div><div class="dt"><b id="db-time">1:30</b><small>1V1 DUEL</small></div><div class="ds op"><small id="db-op">RIVAL</small><b id="db-opsc">0</b><i id="db-opst"></i></div></div>
+  <div id="duelbar" class="hidden"><div class="ds me" id="db-l"><small id="db-me">YOU</small><b id="db-mesc">0</b></div><div class="dt"><b id="db-time">1:30</b><small id="db-mode">1V1 DUEL</small></div><div class="ds op" id="db-r"><small id="db-op">RIVAL</small><b id="db-opsc">0</b><i id="db-opst"></i></div></div>
   <div id="cd" class="hidden"><b id="cd-n">3</b></div>
-  <div id="tag" class="hidden"><b id="tag-n"></b><small id="tag-d"></small></div>
+  <div id="copwarn" class="hidden"><b>⚠ COP INCOMING</b><small>STOP WHEELIEING</small><i id="cw-d">500 ft</i></div>
+  <div id="chase" class="hidden"><div class="cl"><i></i><b>POLICE CHASE</b><i></i></div><div class="ct"><b id="ch-t">10.0</b><small id="ch-s">Wheelie resets the clock</small></div></div>
+  <div id="tags"></div>
+  <div id="xh"><i></i><b id="xh-t"></b></div>
+  <div id="cbstat"></div>
+  <div id="cleanride" class="hidden"><small>CLEAN RIDE</small><b id="cr-v">0 m · x1.00</b></div>
+  <div id="wanted" class="hidden"><b>WANTED</b><small id="wd-s">3.0s</small><i></i></div>
+  <div id="cbwarn" class="hidden"><b id="cbw-t">COP LASER ON YOU</b><small id="cbw-s"></small></div>
   <button id="kickhud" class="hidden" aria-label="Kick"><b>KICK</b><small id="kick-s">Q</small></button>
 </div>
 <style>
 #duelbar{position:absolute;left:50%;top:calc(6px + var(--sat));transform:translateX(-50%);display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:0;min-width:min(420px,64vw);border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.4)}
 #duelbar .ds{padding:4px 12px;display:flex;flex-direction:column;justify-content:center;min-width:0;position:relative}
-#duelbar .me{background:var(--sign);text-align:left;box-shadow:inset 0 0 0 2px var(--sign),inset 0 0 0 3.5px #fff}
-#duelbar .op{background:var(--stop);text-align:right;box-shadow:inset 0 0 0 2px var(--stop),inset 0 0 0 3.5px #fff}
+#duelbar .me{background:var(--tc,var(--sign));text-align:left;box-shadow:inset 0 0 0 2px var(--tc,var(--sign)),inset 0 0 0 3.5px #fff}
+#duelbar .op{background:var(--tc,var(--stop));text-align:right;box-shadow:inset 0 0 0 2px var(--tc,var(--stop)),inset 0 0 0 3.5px #fff}
 #duelbar small{font-weight:900;font-size:12px;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #duelbar .ds b{font-weight:900;font-size:22px;line-height:1.05;font-variant-numeric:tabular-nums}
 #duelbar .dt{background:#fff;color:#111;padding:4px 12px;text-align:center;display:flex;flex-direction:column;justify-content:center}
@@ -192,13 +239,33 @@ body.touchmode #speed{bottom:auto;top:calc(88px + var(--sat));left:calc(12px + v
 #duelbar .dt.low b{color:var(--stop)}
 #duelbar .op i{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:900;font-size:11px;background:#111;color:var(--warn);border-radius:5px;padding:2px 5px}
 #duelbar .op i:empty{display:none}
+#chase{position:absolute;left:50%;top:calc(60px + var(--sat));max-width:calc(100vw - 230px);transform:translateX(-50%);display:flex;align-items:stretch;border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+#chase .cl{display:flex;align-items:center;gap:8px;background:#111;padding:6px 12px;font-weight:900;font-size:15px;letter-spacing:.04em}
+#chase .cl i{width:14px;height:14px;border-radius:50%;background:#e0202a;box-shadow:0 0 10px #e0202a;animation:cop .5s steps(1) infinite}
+#chase .cl i:last-child{background:#2a6cff;box-shadow:0 0 10px #2a6cff;animation-delay:.25s}
+@keyframes cop{50%{opacity:.15}}
+#chase .ct{background:#fff;color:#111;padding:4px 14px;display:flex;flex-direction:column;justify-content:center;text-align:center;min-width:150px;max-width:230px}
+#chase .ct b{font-weight:900;font-size:26px;line-height:1;font-variant-numeric:tabular-nums}#chase .ct small{font-weight:900;font-size:11px;opacity:.75}
+#chase.aim .ct{background:var(--stop);color:#fff;animation:aimf .25s steps(1) infinite}#chase.aim .ct small{opacity:1}
+@keyframes aimf{50%{background:#7a0a1a}}
+body.chased #pops{top:calc(128px + var(--sat))}
+#copwarn{position:absolute;left:50%;top:calc(60px + var(--sat));transform:translateX(-50%);display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;align-items:center;column-gap:12px;background:var(--warn);color:#111;border-radius:10px;padding:5px 14px;box-shadow:inset 0 0 0 3px #111,0 6px 18px rgba(0,0,0,.45);max-width:calc(100vw - 230px)}
+#copwarn b{font-weight:900;font-size:18px;line-height:1.05;white-space:nowrap}#copwarn small{grid-column:1;font-weight:900;font-size:12px}
+#copwarn i{grid-column:2;grid-row:1/3;font-style:normal;font-weight:900;font-size:24px;font-variant-numeric:tabular-nums;background:#111;color:var(--warn);border-radius:7px;padding:3px 9px;white-space:nowrap}
+#copwarn.hot{animation:cwh .3s steps(1) infinite}@keyframes cwh{50%{background:#ff6b2b}}
+body.copwarn #pops{top:calc(128px + var(--sat))}
+@media (max-width:560px){#copwarn b{font-size:14px}#copwarn small{font-size:10px}#copwarn i{font-size:18px}}
+#chase .ct small{white-space:normal;line-height:1.1}
+@media (max-width:560px){#chase .cl b{display:none}#chase .ct{min-width:0;padding:4px 10px}#chase .ct small{font-size:10px;max-width:120px}}
 body.duel #trick{top:calc(64px + var(--sat))}body.duel #pops{top:calc(140px + var(--sat))}
 #cd{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
 #cd b{display:grid;place-items:center;min-width:150px;height:150px;padding:0 24px;border-radius:24px;background:var(--warn);color:var(--ink);font-weight:900;font-size:96px;line-height:1;box-shadow:inset 0 0 0 5px var(--warn),inset 0 0 0 10px var(--ink),0 14px 40px rgba(0,0,0,.5);animation:cdpop .35s cubic-bezier(.2,1.4,.4,1)}
 #cd b.go{background:var(--sign);color:#fff;box-shadow:inset 0 0 0 5px var(--sign),inset 0 0 0 10px #fff,0 14px 40px rgba(0,0,0,.5)}
 @keyframes cdpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
-#tag{position:absolute;left:0;top:0;transform:translate(-50%,-100%);background:var(--stop);color:#fff;border-radius:7px;padding:2px 8px 1px;font-weight:900;font-size:13px;white-space:nowrap;box-shadow:inset 0 0 0 1.5px #fff,0 3px 8px rgba(0,0,0,.4);text-align:center;will-change:transform}
-#tag small{display:block;font-size:10px;opacity:.9}#tag small:empty{display:none}
+#tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tag{position:absolute;left:0;top:0;transform:translate(-50%,-100%);background:var(--stop);color:#fff;border-radius:7px;padding:2px 8px 1px;font-weight:900;font-size:13px;white-space:nowrap;box-shadow:inset 0 0 0 1.5px #fff,0 3px 8px rgba(0,0,0,.4);text-align:center;will-change:transform}
+.tag b{display:block}.tag em{display:block;font-style:normal;font-size:9px;letter-spacing:.06em;text-transform:uppercase;opacity:.92}.tag em:empty{display:none}
+.tag small{display:block;font-size:10px;opacity:.9}.tag small:empty{display:none}
 #kickhud{position:absolute;left:calc(50% + 64px);bottom:calc(16px + var(--sab));width:74px;height:74px;border-radius:50%;border:0;pointer-events:auto;touch-action:none;background:conic-gradient(rgba(10,10,12,.78) calc(var(--cd,0)*360deg),var(--warn) 0);color:var(--ink);display:grid;place-content:center;text-align:center;line-height:1;box-shadow:inset 0 0 0 3px var(--ink),0 6px 16px rgba(0,0,0,.4)}
 #kickhud b{font-weight:900;font-size:17px}#kickhud small{display:block;font-weight:900;font-size:11px;margin-top:2px}#kickhud small:empty{display:none}
 #kickhud.cool{color:#fff}#kickhud.cool b{font-size:15px}
@@ -221,6 +288,8 @@ body.touchmode #kickhud small{display:none}
 .tb.tr.on{background:var(--warn);color:#111;box-shadow:inset 0 0 0 2px #111}
 #t-tricks{position:absolute;inset:0;pointer-events:none}
 .tb.tr.lit{background:var(--warn);color:#111;box-shadow:inset 0 0 0 2px #111}
+body.wbtn #t-stick .sa.u,body.wbtn #t-stick .sa.d{display:none}
+body.copmode #t-stickzone,body.copmode #t-stick,body.copmode #t-gas,body.copmode #t-brake{display:none!important}
 #t-stickzone{position:absolute;left:0;bottom:0;pointer-events:auto;touch-action:none}
 #t-stick{position:fixed;left:0;top:0;border-radius:50%;background:radial-gradient(circle,rgba(14,15,18,.25),rgba(14,15,18,.5));box-shadow:inset 0 0 0 3px rgba(255,255,255,.55);opacity:.7;transition:opacity .15s;pointer-events:none}
 #t-stick.on{opacity:1}
@@ -235,7 +304,11 @@ body.touchmode #kickhud small{display:none}
   <div id="t-stickzone"><div id="t-stick"><div id="t-knob"></div><i class="sa u">▲<b>lean</b></i><i class="sa d"><b>wheelie</b>▼</i><i class="sa l">◀</i><i class="sa r">▶</i></div></div>
   <button class="tb gas" data-k="gas" id="t-gas">GAS</button>
   <button class="tb brk" data-k="brake" id="t-brake">BRAKE</button>
+  <button class="tb wh hidden" data-k="wheelie" id="t-wheelie">WHEELIE</button>
   <div id="t-tricks"></div>
+  <button class="cbb shoot" id="t-shoot" aria-label="Shoot">SHOOT</button>
+  <button class="cbb scope" id="t-scope" aria-label="Scope">SCOPE</button>
+  <button class="cbb next" id="t-next" aria-label="Follow another biker">⇄<br>BIKER</button>
 </div>
 
 <style>
@@ -281,11 +354,11 @@ input[type=range]{width:100%;accent-color:var(--warn);height:32px}
 
 <div id="help" class="screen hidden"><div class="card"><div class="sign help">
   <h2>HOW TO RIDE</h2>
-  <p>Two lanes, traffic coming <b>straight at you</b> — and it won't slow down. On touch, the <b>left stick</b> works like GTA: left/right steers, <b>pull back to wheelie</b> (further back = more lift), push forward to lean forward and drop the front. <b>GAS</b> and <b>BRAKE</b> are on the right. On a keyboard hold <b>Space</b> to wheelie. Keep the needle in the <b style="color:#7dff9b">green zone</b> — the dashed ghost needle shows where it's heading. Too far back and the tail <b>scrapes</b>; keep pulling and you loop out. Land cleanly to bank points as tokens.</p>
+  <p>Two lanes, traffic coming <b>straight at you</b> — and it won't slow down. On touch, the <b>left stick</b> works like GTA: left/right steers, <b>pull back to wheelie</b> (further back = more lift), push forward to lean forward and drop the front. <b>GAS</b> and <b>BRAKE</b> are on the right. On a keyboard hold <b>Space</b> to wheelie. Prefer a button? Switch <b>Settings → Wheelie control</b> to <b>Wheelie button</b>: the stick then only steers and you hold WHEELIE to lift. Keep the needle in the <b style="color:#7dff9b">green zone</b> — the dashed ghost needle shows where it's heading. Too far back and the tail <b>scrapes</b>; keep pulling and you loop out. Land cleanly to bank points as tokens.</p>
   <h3>Tricks — tap to switch on, tap again to switch off</h3>
   <div class="kv"><span>SEAT STAND</span>stand on the seat; in a wheelie one boot drags the road · +1.5x (+0.5x drag)<span>ONE HAND</span>keep the gas on, but it gets wobblier the longer you hold it · +1.4x<span>KNEE KNOCK</span>kneel on the seat · +1.0x<span>FEET OVER BAR</span>both feet over the bars · +1.4x<span>12 O'CLOCK</span>needle in the green · +1.0x<span>SCRAPER</span>tail sparks · +1.5x<span>COMBO</span>each new trick in one wheelie · +0.25x<span>NEAR MISS</span>slip past cars close</div>
   <p>Longer wheelies build a combo, and faster bikes score more. Spend tokens in <b>Customize</b> on bikes, upgrades and gear.</p>
-  <h3>Online duel</h3><p><b>Multiplayer</b> on the main menu: one rider hosts and sends the 5-letter room code, the other joins with it. The host picks the settings. Score the most points before the clock runs out. With player collision on you can ram each other, and with kick on press <b>Q</b> or <b>KICK</b> to boot your rival off balance (5 s cooldown). In a duel you respawn automatically a couple of seconds after a crash.</p>
+  <h3>Online multiplayer</h3><p><b>Multiplayer</b> on the main menu: one rider hosts and sends the 5-letter room code, everyone else joins with it. The host picks the mode (1v1, 2v2, 3v3, free-for-all or Cops &amp; Bikers), team names and settings; in team modes tap ⇄ to switch teams and your team's points add up. Score the most points before the clock runs out: wheelies, plus points for every metre you ride, multiplied the longer you go without crashing (the CLEAN RIDE meter, up to x3). With player collision on you can ram each other, and with kick on press <b>Q</b> or <b>KICK</b> to boot your rival off balance (5 s cooldown). In a duel you respawn automatically a couple of seconds after a crash.</p><p><b>Cops &amp; Bikers:</b> pick a side in the lobby: Cops or Bikers, for the whole match. Cops don't drive: the car follows a biker by itself, and cops don't see traffic. Cops aim (drag to look, SCOPE to zoom, ⇄ to follow another biker) and SHOOT: the laser tracks, locks, then fires, and it can only take down a biker who's wheelieing or dropped a wheelie less than 3 s ago (the red WANTED badge counts it down). Bikers score with wheelies and lose 750 when shot; cops score 1,500 per takedown plus the wheelie points they shoot down, and 500 (split between them) when a biker crashes on their own. Most points wins.</p>
   <h3>Camera</h3><p>Drag the screen to look around. Scroll, pinch or the <b>+ / −</b> buttons to zoom; zoom all the way in for first person.</p>
   <div style="margin-top:12px"><button class="sbtn y" id="help-ok">Let's ride <span class="arr">→</span></button></div>
 </div></div></div>
@@ -302,7 +375,21 @@ input[type=range]{width:100%;accent-color:var(--warn);height:32px}
 .codebox{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;background:#fff;color:#111;border-radius:10px;padding:8px 12px;margin:12px 0}
 .codebox small{grid-column:1/-1;font-weight:900;font-size:12px;opacity:.7}
 .codebox b{font-size:clamp(30px,8vw,40px);font-weight:900;letter-spacing:.2em;line-height:1;font-variant-numeric:tabular-nums}
-.players{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.players{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:12px}.players.two{grid-template-columns:1fr 1fr}
+.tcol{background:rgba(0,0,0,.28);border-radius:10px;padding:6px 8px;min-width:0;box-shadow:inset 0 3px 0 var(--tc,#fff)}.tcol.solo{--tc:var(--warn)}
+.tcol .th{display:flex;justify-content:space-between;gap:6px;font-weight:900;padding:2px 2px 4px}.tcol .th b{color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tcol .th span{opacity:.8;font-size:13px}
+.rrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:6px;padding:4px 4px;border-top:1px solid rgba(255,255,255,.14)}
+.rrow b{font-weight:900;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;grid-column:1}.rrow span{grid-column:1;font-weight:700;font-size:12px;opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rrow .sw{grid-column:2;grid-row:1/3;border:0;border-radius:8px;background:#fff;color:#111;font-weight:900;font-size:16px;min-width:40px;min-height:36px}
+.rrow.empty{opacity:.65;font-weight:700;font-size:13px;display:block}
+.tnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.tnrow input{font:inherit;font-weight:900;font-size:16px;border:0;border-radius:8px;padding:8px 10px;min-height:42px;background:#fff;color:#111;-webkit-user-select:text;user-select:text;width:100%}
+.tnrow input:first-child{box-shadow:inset 0 -4px 0 #2a6cff}.tnrow input:last-child{box-shadow:inset 0 -4px 0 #ff6a1a}.tnrow input:disabled{opacity:.85}
+.rteam{background:rgba(0,0,0,.25);border-radius:10px;padding:6px 10px;margin-bottom:8px;box-shadow:inset 0 3px 0 var(--tc,#fff)}.rteam.won{box-shadow:inset 0 3px 0 var(--tc),0 0 0 3px var(--warn)}
+.rteam .th{display:flex;justify-content:space-between;font-weight:900;font-size:18px;padding-bottom:4px}
+.rteam .rrow{grid-template-columns:minmax(0,1fr) auto}.rteam .rrow span{font-size:15px;opacity:1;font-weight:800;grid-column:1}.rteam .rrow b{grid-column:2;font-variant-numeric:tabular-nums}
+.rteam .rrow.me{background:rgba(255,255,255,.12);border-radius:6px}.rteam .rrow i{display:inline-block;min-width:24px;font-style:normal;font-weight:900;color:var(--warn)}
+.rfoot{display:flex;justify-content:space-between;gap:8px;font-weight:800;padding:4px 2px}
+#results .stats{display:block}
 .pl{background:rgba(0,0,0,.28);border-radius:10px;padding:8px 10px;min-width:0}.pl small{display:block;font-weight:900;font-size:12px;opacity:.8}
 .pl b{display:block;font-weight:900;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pl span{font-weight:700;font-size:13px;opacity:.85}
 .pl.wait b{opacity:.65}.pl.on{box-shadow:inset 0 0 0 2px var(--warn)}
@@ -314,8 +401,8 @@ input[type=range]{width:100%;accent-color:var(--warn);height:32px}
 .res h2{text-align:center;font-size:44px!important;margin-bottom:12px!important}
 .res.win{background:var(--sign)}.res.lose{background:var(--stop);box-shadow:inset 0 0 0 3px var(--stop),inset 0 0 0 6px #fff,0 10px 28px rgba(0,0,0,.45)}.res.draw{background:var(--blue);box-shadow:inset 0 0 0 3px var(--blue),inset 0 0 0 6px #fff,0 10px 28px rgba(0,0,0,.45)}
 #results .stats{grid-template-columns:1fr 1fr}
-@media (max-height:520px) and (min-aspect-ratio:1/1){#lobby .card{width:min(880px,96vw)}#lobby .sign{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-areas:"h s" "c s" "p s" "b s" "m s";gap:0 18px;align-items:start}
-#lobby .lobhead{grid-area:h}#lobby .codebox{grid-area:c}#lobby .players{grid-area:p}#lobby #lb-set{grid-area:s}#lobby #lb-msg{grid-area:m;margin-top:6px}#lobby .btnrow{grid-area:b;margin-top:8px!important}#lobby .btnrow .sbtn{min-height:44px;font-size:17px}}
+@media (max-height:520px) and (min-aspect-ratio:1/1){#lobby .card{width:min(880px,96vw)}#lobby .sign{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-areas:"h s" "c s" "t s" "p s" "p b" "p m";gap:0 18px;align-items:start}
+#lobby .lobhead{grid-area:h}#lobby .tnrow{grid-area:t}#lobby .codebox{grid-area:c}#lobby .players{grid-area:p}#lobby #lb-set{grid-area:s}#lobby #lb-msg{grid-area:m;margin-top:6px}#lobby .btnrow{grid-area:b;margin-top:8px!important}#lobby .rrow{padding:2px 4px}#lobby .rrow b{font-size:13px}#lobby .rrow .sw{min-height:30px;min-width:34px}#lobby .tnrow input{min-height:34px;padding:5px 8px}#lobby .btnrow .sbtn{min-height:44px;font-size:17px}}
 @media (max-height:520px){.codebox{margin:6px 0}.codebox b{font-size:26px}.players{margin-bottom:6px}.pl{padding:5px 8px}.pl b{font-size:15px}.lrow .seg button{min-height:36px;padding:5px 9px}.res h2{font-size:32px!important}#lobby .set{gap:5px}}
 </style>
 <div id="mp" class="screen hidden"><div class="card"><div class="sign">
@@ -332,12 +419,13 @@ input[type=range]{width:100%;accent-color:var(--warn);height:32px}
 </div></div></div>
 
 <div id="lobby" class="screen hidden"><div class="card"><div class="sign">
-  <div class="lobhead"><h2>DUEL LOBBY</h2><span class="via" id="lb-via"></span></div>
+  <div class="lobhead"><h2 id="lb-title">LOBBY</h2><span class="via" id="lb-via"></span></div>
   <div class="codebox"><small>Room code: send it to your friend</small><b id="lb-code">·····</b><button class="sbtn y sm" id="lb-copy">Copy</button></div>
-  <div class="players"><div class="pl on"><small id="lb-melab">You</small><b id="lb-me"></b><span id="lb-mebike"></span></div><div class="pl wait" id="lb-oppbox"><small id="lb-opplab">Opponent</small><b id="lb-opp">Waiting…</b><span id="lb-oppbike"></span></div></div>
+  <div class="tnrow hidden" id="lb-tnrow"><input id="lb-tn1" maxlength="16" placeholder="Team 1" aria-label="Team 1 name" autocomplete="off" spellcheck="false"><input id="lb-tn2" maxlength="16" placeholder="Team 2" aria-label="Team 2 name" autocomplete="off" spellcheck="false"></div>
+  <div class="players" id="lb-roster"></div>
   <div class="set" id="lb-set"></div>
   <p class="mpnote" id="lb-msg"></p>
-  <div class="btnrow" style="margin-top:12px"><button class="sbtn" id="lb-start">Start duel <span class="arr">▶</span></button><button class="sbtn r" id="lb-leave">Leave <span class="arr">✕</span></button></div>
+  <div class="btnrow" style="margin-top:12px"><button class="sbtn" id="lb-start">Start match <span class="arr">▶</span></button><button class="sbtn r" id="lb-leave">Leave <span class="arr">✕</span></button></div>
 </div></div></div>
 
 <div id="results" class="screen hidden"><div class="card"><div class="sign res" id="rs-sign">
@@ -1675,7 +1763,7 @@ function defaultSave() {
     v: 1, tokens: 0, bike: 'bmx',
     bikes: { bmx: { owned: true, up: { eng: 0, grip: 0, bal: 0 }, paint: 0 } },
     gear: { owned: ['h_open', 't_white', 'p_jeans', 's_white', 'g_black'], eq: { helmet: 'h_open', top: 't_white', pants: 'p_jeans', shoes: 's_white', gloves: 'g_black', skin: 1 } },
-    settings: { camMode: 'follow', sens: 1, gfx: 'auto', units: 'mph', vol: 0.8, music: true, showFps: false, touch: 'auto' },
+    settings: { camMode: 'follow', sens: 1, gfx: 'auto', units: 'mph', vol: 0.8, music: true, showFps: false, touch: 'auto', wheelCtl: 'stick', wheelSide: 'left' },
     stats: { best: 0, longest: 0, runs: 0, earned: 0, topSpeed: 0 }, seenHelp: false,
   };
 }
@@ -1754,7 +1842,7 @@ const AUD = {
     } catch (e) { this.ok = false; }
   },
   setVol(v) { this.vol = v; if (this.master) this.master.gain.value = v; },
-  silence() { if (!this.ok) return; const t = this.ctx.currentTime; for (const n of [this.eng.g, this.wind.g, this.roll.g, this.scrape.g, this.scrape2.g, this.drag.g, this.smoke.g, this.tick.g, this.ev.g]) n.gain.setTargetAtTime(0, t, 0.05); this.eng.lg.gain.setTargetAtTime(0, t, 0.05); },
+  silence() { if (!this.ok) return; const t = this.ctx.currentTime; if (this.sir) this.sir.g.gain.setTargetAtTime(0, t, 0.05); for (const n of [this.eng.g, this.wind.g, this.roll.g, this.scrape.g, this.scrape2.g, this.drag.g, this.smoke.g, this.tick.g, this.ev.g]) n.gain.setTargetAtTime(0, t, 0.05); this.eng.lg.gain.setTargetAtTime(0, t, 0.05); },
   // s: {kind, speed, top, throttle, pedal, scrape, drag, smoke, active, wheelie}
   update(s, dt) {
     if (!this.ok) return;
@@ -1893,6 +1981,19 @@ const AUD = {
       this._tone('triangle', r(150, 185), r(95, 115), 0.3, 0.2 * s, 0.06); this._noiseBurst(0.3, 'bandpass', r(500, 700), 0.3 * s, 1.8, 0.06);
     }
   },
+  // police: siren wail (made on first use), lock-on beeps, gunshot
+  siren(level) {
+    if (!this.ok) return; const c = this.ctx, t = c.currentTime;
+    if (!this.sir) {
+      const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = 900;
+      const lfo = c.createOscillator(); lfo.type = 'triangle'; lfo.frequency.value = 0.42; const lg = c.createGain(); lg.gain.value = 330; lfo.connect(lg); lg.connect(o.frequency);
+      const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1100; f.Q.value = 0.9; const g = c.createGain(); g.gain.value = 0;
+      o.connect(f); f.connect(g); g.connect(this.master); o.start(); lfo.start(); this.sir = { o, g };
+    }
+    this.sir.g.gain.setTargetAtTime(0.09 * clamp(level, 0, 1), t, 0.12);
+  },
+  beep(f, dur) { if (!this.ok) return; this._tone('square', f, f, dur, 0.07); },
+  shot() { if (!this.ok) return; this._noiseBurst(0.06, 'highpass', 1800, 0.9, 0.7); this._noiseBurst(0.35, 'lowpass', 900, 0.6); this._tone('sine', 140, 45, 0.25, 0.6); this._noiseBurst(0.5, 'bandpass', 2500, 0.12, 0.8, 0.05); },
   land(str) { if (!this.ok) return; this._tone('sine', 80, 45, 0.18, 0.45 * clamp(str, 0, 1)); this._noiseBurst(0.12, 'lowpass', 400, 0.3 * clamp(str, 0, 1)); },
 };
 
@@ -1994,9 +2095,9 @@ class World {
   // ---------- traffic ----------
   // main road (your 4 lanes): cars drive TOWARD you (dir -1). far road: cars go your way (dir +1), scenery only.
   _spawnCar(main, pz, playerV, zAt) {
-    const types = main ? ['sedan', 'sedan', 'sedan', 'hatch', 'hatch', 'suv', 'suv', 'suv', 'pickup', 'pickup', 'van', 'van', 'truck', 'truck', 'bus', 'taxi', 'taxi', 'police', 'sports', 'sports']
+    const types = main ? ['sedan', 'sedan', 'sedan', 'hatch', 'hatch', 'suv', 'suv', 'suv', 'pickup', 'pickup', 'van', 'van', 'truck', 'truck', 'bus', 'taxi', 'taxi', 'sports', 'sports']
       : ['sedan', 'sedan', 'hatch', 'suv', 'suv', 'pickup', 'van', 'truck', 'bus', 'taxi', 'sports'];
-    const type = pick(types); const info = this.carGeos[type];
+    const type = main && !this.menuMode && !this.noPolice && Math.random() < 0.015 ? 'police' : pick(types); const info = this.carGeos[type]; // cops are rare (about 1 car in 65)
     let lane, x, z, v0, dir;
     if (main) {
       const big = type === 'truck' || type === 'bus';
@@ -2007,7 +2108,7 @@ class World {
       x = ROAD.lanes[lane]; z = zAt != null ? zAt : pz + rand(380, 600);
       for (const c of this.cars) if (Math.abs(c.x - x) < 2.5 && Math.abs(c.z - z) < (c.L + info.L) / 2 + 30) return null;
       // never spawn a car right beside another one (always leave a way through)
-      for (const c of this.cars) if (Math.abs(c.x - x) > 2.5 && Math.abs(c.z - z) < (c.L + info.L) / 2 + 6 && Math.random() < 0.7) return null;
+      for (const c of this.cars) if (Math.abs(c.x - x) > 2.5 && Math.abs(c.z - z) < (c.L + info.L) / 2 + 25) return null;
     } else {
       lane = randi(0, 1); x = ROAD.onc[lane]; v0 = [19, 24][lane]; dir = 1;
       z = playerV > v0 ? pz + rand(380, 600) : pz - rand(110, 170);
@@ -2026,6 +2127,26 @@ class World {
       // drift: nobody drives perfectly centered; some hug the line, wide loads ride over it
       bx: x, off: 0, amp: rand(0.12, 0.3), frq: rand(0.08, 0.22), ph: rand(0, TAU), hug: !wide && Math.random() < 0.38, hugPh: rand(0, TAU), wide, ot: null };
   }
+  // metres between oncoming cars (both lanes together)
+  spacing(P, playing) {
+    if (this.menuMode || !playing || !P) return 70;
+    const t = P.lifeT || 0;
+    // cars spawned at the horizon take a while to reach you, so switch the stream early enough
+    // that the road around you turns normal right at the 15 s mark
+    const lead = clamp(450 / ((P.speed || 0) + 20), 6, 16);
+    return lerp(95, 44, sstep(15, 18, t + lead)) * (this.chaseThin ? 4.4 : 1); // first 15 s of a run (or after a respawn) is easy, then normal; a cop chase thins it to ~23%
+  }
+  // put cars on the road ahead right away (light, evenly spaced) so a run never starts on an empty street
+  seedTraffic(z, P, spacing) {
+    const sp = spacing || 95; // the easy start density
+    let zs = this.cars.filter(c => c.z > z).map(c => c.z).sort((a, b) => a - b), at = z + 190;
+    for (let guard = 0; guard < 14 && at < z + 595; guard++) {
+      const nxt = zs.find(q => q >= at - 1), lim = nxt != null ? nxt : z + 600;
+      if (lim - at > sp * 0.9) { const zz = at + sp * rand(0.3, 0.6); const c = this._spawnCar(true, z, 0, zz); if (c) { this.cars.push(c); zs.push(zz); zs.sort((a, b) => a - b); } at = zz + sp * 0.8; }
+      else at = lim + sp * 0.8;
+    }
+    this._gapAt = {};
+  }
   _traffic(dt, pz, P, playing) {
     const pv = P ? P.speed : 0;
     // duel guest: the host drives the main-road traffic; we only animate the copies it sends (see DUEL)
@@ -2035,14 +2156,18 @@ class World {
     const near = (z, f) => z > f - 120 && z < f + 660;
     for (let i = this.cars.length - 1; i >= 0; i--) { const c = this.cars[i]; if (!foci.some(f => near(c.z, f))) { this.scene.remove(c.node); this.cars.splice(i, 1); } }
     for (let i = this.farCars.length - 1; i >= 0; i--) { const c = this.farCars[i]; if (c.z < pz - 180 || c.z > pz + 660) { this.scene.remove(c.node); this.farCars.splice(i, 1); } }
-    // traffic thickens a little the further you ride
-    const want = this.menuMode ? 7 : Math.min(15, 9 + (P && playing ? P.dist : 0) / 700);
+    // EVEN traffic: a steady stream from the horizon, one car every `spacing` metres (small jitter), so there are
+    // no dry stretches or clumps. Easy for the first 15 s of a run, then normal density.
+    const spacing = this.spacing(P, playing);
+    this._gapAt = this._gapAt || {};
+    foci.forEach((f, fi) => {
+      const H = f + 600; let far = -1e9;
+      for (const c of this.cars) if (c.z > f - 120 && c.z <= H + 5 && c.z > far) far = c.z;
+      const key = fi ? 'g' : 'p'; if (this._gapAt[key] == null) this._gapAt[key] = spacing;
+      this._gapAt[key] = Math.min(this._gapAt[key], spacing * 1.25);
+      if (!this.noSpawn && H - far >= this._gapAt[key]) for (let k = 0; k < 4; k++) { const c = this._spawnCar(true, f, pv, H); if (c) { this.cars.push(c); this._gapAt[key] = spacing * rand(0.8, 1.2); break; } }
+    });
     let tries = 0;
-    for (const f of foci) {
-      let n = 0; for (const c of this.cars) if (near(c.z, f)) n++;
-      tries = 0; while (n < want && tries++ < 6) { const c = this._spawnCar(true, f, pv); if (c) { this.cars.push(c); n++; } }
-    }
-    tries = 0;
     tries = 0; while (this.farCars.length < 8 && tries++ < 4) { const c = this._spawnCar(false, pz, pv); if (c) this.farCars.push(c); }
     const t = performance.now() / 1000, bl = (Math.floor(t * 3) % 2) ? 1 : 0;
     this.otCD = (this.otCD || 0) - dt;
@@ -2089,7 +2214,7 @@ class World {
         if (c.hit) { c.ot = null; c.blink = 0; }
         else if (o.ph === 'warn') { flash = bl; if (o.t > 1.0) { o.ph = 'out'; o.t = 0; } }
         else if (o.ph === 'out') { c.bx = lerp(o.from, o.tx, sstep(0, 1, o.t / 1.1)); flash = bl; if (o.t > 1.1) { o.ph = 'pass'; o.t = 0; c.blink = 0; } }
-        else if (o.ph === 'pass') { const passed = !this.cars.includes(o.lead) || (c.z - o.lead.z) * d > (o.lead.L + c.L) / 2 + 6; if (passed || o.t > 7) { o.ph = 'back'; o.t = 0; c.blink = o.from > c.bx ? 1 : -1; } }
+        else if (o.ph === 'pass') { const passed = !this.cars.includes(o.lead) || (c.z - o.lead.z) * d > (o.lead.L + c.L) / 2 + 6; const clear = !this.cars.some(q => q !== c && Math.abs(q.x - o.from) < 1.6 && (q.z - c.z) * d > -((q.L + c.L) / 2 + 7) && (q.z - c.z) * d < (q.L + c.L) / 2 + 12); if ((passed && clear) || o.t > 12) { o.ph = 'back'; o.t = 0; c.blink = o.from > c.bx ? 1 : -1; } }
         else { c.bx = lerp(o.tx, o.from, sstep(0, 1, o.t / 1.3)); if (o.t > 1.3) { c.bx = o.from; c.ot = null; c.blink = 0; } }
       }
       // ---- lane changes
@@ -2123,7 +2248,8 @@ class World {
       else if (c.hug) offT += tc * (0.3 + 0.75 * Math.max(0, Math.sin(t * 0.21 + c.hugPh)));
       if (c.ot || c.laneT < 1 || c.hit) offT = 0;
       c.off = damp(c.off, offT, 1.6, dt);
-      const nx = clamp(c.bx + c.off, -3.45 + c.W / 2, 3.45 - c.W / 2);
+      c.xb = clamp(c.bx + c.off, -3.45 + c.W / 2, 3.45 - c.W / 2);
+      const nx = clamp(c.xb + (c.gx || 0), -3.45 + c.W / 2, 3.45 - c.W / 2);
       c.steer = damp(c.steer, Math.atan2(nx - c.x, Math.max(c.v * dt, 0.001)) * 0.8, 8, dt); c.x = nx;
       c.node.mat[3] = flash;
       // lights: blink is a lane delta (+1 = toward +x); that's the car's left only when it drives +z
@@ -2134,6 +2260,7 @@ class World {
       else { c.node.lights[1] = leftSig ? bl : 0; c.node.lights[2] = rightSig ? bl : 0; }
       c.node.pos[0] = c.x; c.node.pos[2] = c.z; c.node.quat = qAxis([0, 1, 0], (d < 0 ? PI : 0) + d * c.steer);
     }
+    this._keepGaps(dt);
     for (const c of this.farCars) {
       c.z += c.v * c.dir * dt; c.node.pos[0] = c.x; c.node.pos[2] = c.z;
       c.node.lights[0] = 0; c.node.lights[1] = 0; c.node.lights[2] = 0;
@@ -2201,6 +2328,29 @@ class World {
       return [c.id, types.indexOf(c.type), r2(c.x), r2(c.z + zOff), Math.round(c.v * 10) / 10, c.dir, c.p0, c.p1, f, r2(c.steer || 0)];
     });
   }
+  // two cars side by side must always leave a gap a bike can squeeze through: push them apart sideways,
+  // easing in as they draw level so nobody jumps
+  _keepGaps(dt) {
+    const GAP = 1.55, L = this.cars, lo = -3.45, hi = 3.45;
+    for (const c of L) c.gw = 0;
+    for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) {
+      let a = L[i], b = L[j]; if (a.xb == null || b.xb == null) continue;
+      const near = (a.L + b.L) / 2, dz = Math.abs(a.z - b.z);
+      if (dz > near + 16) continue;
+      if (a.lane === b.lane && !a.ot && !b.ot && a.laneT >= 1 && b.laneT >= 1 && Math.abs(a.xb - b.xb) < 1) continue; // one behind the other in a lane: following, not side by side
+      if (a.xb > b.xb) { const t = a; a = b; b = t; } // a = the one further toward -x
+      const gap = (b.xb - b.W / 2) - (a.xb + a.W / 2);
+      if (gap >= GAP) continue;
+      const w = 1 - sstep(near + 6, near + 16, dz); // full push when level, easing in as they draw level
+      const need = (GAP - gap) * w; if (need <= 0.001) continue;
+      let da = need / 2, db = need / 2;
+      const roomA = Math.max(0, (a.xb - a.W / 2) - lo), roomB = Math.max(0, hi - (b.xb + b.W / 2));
+      if (da > roomA) { db += da - roomA; da = roomA; }
+      if (db > roomB) { da = Math.min(roomA, da + db - roomB); db = roomB; }
+      if (-da < a.gw) a.gw = -da; if (db > b.gw) b.gw = db;
+    }
+    for (const c of L) c.gx = damp(c.gx || 0, c.gw, 3.5, dt);
+  }
   _laneFree(c, lane, pRect, P) {
     const x = ROAD.lanes[lane];
     for (const o of this.cars) {
@@ -2267,7 +2417,7 @@ class Player {
     const s = bikeStats(this.def.id), G = this.G; this.st = s;
     // multiplayer "equal stats": both riders get the better top speed and acceleration of the two
     if (this.statBoost) { s.top = Math.max(s.top, this.statBoost.top); s.acc = Math.max(s.acc, this.statBoost.acc); }
-    this.thS = G.scrape; this.thB = G.scrape - 13 * DEG;
+    this.thS = G.scrape; this.thB = G.scrape - 13 * DEG; this.WBL = 1;
     this.thC = G.scrape + (this.def.kind === 'stunt' ? 7.5 : 9) * DEG;
     this.Gk = 11.5 / s.bal; this.Pk = 2.3 * this.Gk * Math.sin(this.thB); this.Dk = 1.2 + 0.9 * s.bal; this.Bk = 13;
     this.sweet = [this.thB - 11 * DEG, this.thB + 5 * DEG];
@@ -2327,6 +2477,9 @@ class Player {
     v = Math.max(0, v + a * dt);
     // pitch dynamics
     const lf = clamp((v - 1.2) / 3, 0, 1);
+    // Wheelie BUTTON: pure on/off lift, like Space - hold too long and you loop out, let go and gravity drops the
+    // front. Long wheelies come from feathering it (tap, release, tap) to sit in the balance zone.
+    if (I.wheelBtn) I.wheelie = this.WBL;
     const liftT = nh ? 0 : clamp(I.wheelie, 0, 1); // analog: pull the stick further back for more lift
     this.lift = damp(this.lift, liftT, liftT > this.lift ? 11 : 16, dt);
     const lean = clamp(I.fwd || 0, 0, 1); // stick pushed forward = lean forward
@@ -2760,7 +2913,7 @@ function spawnCrash(game, type, car, push) {
     side = Math.abs(car.x - P.x) > (car.W / 2) * 0.75 && (P.z + P.G.wb > car.z - car.L / 2 + 0.6);
     if (side) { extra[0] = (P.x - car.x > 0 ? 1 : -1) * (3 + rel * 0.12); extra[1] = 2.2 + rel * 0.1; }
   } else if (type === 'loop') { extra[1] = 1.0; extra[2] = -2.5; }
-  else if ((type === 'kick' || type === 'ram') && push) { extra[0] = push[0]; extra[1] = push[1]; extra[2] = push[2]; }
+  else if ((type === 'kick' || type === 'ram' || type === 'shot') && push) { extra[0] = push[0]; extra[1] = push[1]; extra[2] = push[2]; }
   else if (type === 'endo') { extra[1] = 3.0; extra[2] = 2.0; }
   const spin = rand(-1.5, 1.5);
   const idx = {};
@@ -2787,7 +2940,7 @@ function spawnCrash(game, type, car, push) {
   const G = P.G, pts = [[0, 0, 0], [0, 0, G.wb], G.grips[0], G.grips[1], [0, (G.seat[1] + 0.05), G.seat[2]], G.tail, [0, 0.08, G.wb * 0.5], G.head];
   const rads = [G.r, G.r, 0.06, 0.06, 0.1, 0.06, 0.12, 0.08];
   const bi = [];
-  const bExtra = type === 'car' ? [rand(-1.5, 1.5), 1.5, 0] : type === 'loop' ? [0, 0.5, 0] : (type === 'kick' || type === 'ram') && push ? [push[0] * 0.8, 1.2, 0] : [0, 1.5, 0];
+  const bExtra = type === 'car' ? [rand(-1.5, 1.5), 1.5, 0] : type === 'loop' ? [0, 0.5, 0] : (type === 'kick' || type === 'ram' || type === 'shot') && push ? [push[0] * 0.8, 1.2, 0] : [0, 1.5, 0];
   pts.forEach((lp, i) => {
     const wp = P.wpt(lp); const v = P.velAt(wp); vAdd(v, bExtra, v);
     if (type === 'car' && car) v[2] = lerp(v[2], car.v * car.dir, 0.75) - 1.5;
@@ -2808,13 +2961,15 @@ class CamCtl {
     this.onFP = null; this.shadowCenter = [0, 0, 0]; this.shadowRange = 30;
   }
   zoomBy(f) {
+    if (this.copLock) return; // driving a police car: always the driver's seat
+    if (this.chaseLock) { this.distT = clamp(this.distT * f, 9, this.maxD); return; } // police chase: stay in third person
     if (this.distT <= this.minD + 0.01 && f > 1) { this.distT = 2.4; }
     else this.distT = clamp(this.distT * f, this.minD, this.maxD);
     if (this.distT < 1.15 && f < 1) this.distT = this.minD;
     this.lastInput = performance.now() / 1000;
   }
   rotate(dx, dy) {
-    const s = SAVE.settings.sens || 1;
+    const s = (SAVE.settings.sens || 1) * (this.sensMul || 1);
     this.yaw += dx * 0.0058 * s; this.pitch += dy * 0.0048 * s;
     if (this.fp) { this.yaw = clamp(wrapAng(this.yaw), -2.3, 2.3); this.pitch = clamp(this.pitch, -1.0, 1.35); }
     else { this.yaw = wrapAng(this.yaw); this.pitch = clamp(this.pitch, -0.45, 1.4); }
@@ -2836,10 +2991,10 @@ class CamCtl {
     this.sm[0] = damp(this.sm[0], f[0], 14, dt); this.sm[1] = damp(this.sm[1], f[1], 9, dt); this.sm[2] = subj.mode === 'rag' ? damp(this.sm[2], f[2], 10, dt) : f[2];
     const sh = this.shake; this.shake = Math.max(0, this.shake - dt * 2.5);
     const j = () => (Math.random() - 0.5) * sh * 0.12;
-    const fovT = (fp ? 80 : 60) + clamp((subj.speed - 15) / 70, 0, 1) * 16;
+    const fovT = subj.fovT != null ? subj.fovT : (fp ? 92 : 60) + clamp((subj.speed - 15) / 70, 0, 1) * 16;
     this.fov = damp(this.fov, fovT * DEG, 4, dt);
     if (fp) {
-      const e = subj.eye; const fpP = this.pitch - this.defPitch + 0.13 - clamp(subj.bikePitch || 0, -0.6, 1.2) * 0.18;
+      const e = subj.eye; const fpP = this.pitch - this.defPitch + (subj.fpTilt != null ? subj.fpTilt : 0.24) - clamp(subj.bikePitch || 0, -0.6, 1.2) * 0.18;
       const fy = this.yaw - (subj.bikeYaw || 0) * 0.85; const dir = [-Math.sin(fy) * Math.cos(fpP), -Math.sin(fpP), Math.cos(fy) * Math.cos(fpP)];
       vSet(this.pos, e[0] + j(), e[1] + j(), e[2]);
       vAdd(this.pos, dir, this.target);
@@ -2872,7 +3027,7 @@ const INPUT = {
     const kd = e => {
       if (e.target && e.target.tagName === 'INPUT') return;
       const c = e.code;
-      if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(c)) e.preventDefault();
+      if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(c) || (c === 'Tab' && CPLAY.on)) e.preventDefault();
       if (!e.repeat) {
         if (c === 'Escape' || c === 'KeyP') onEdge('pause');
         if (c === 'KeyR') onEdge('respawn');
@@ -2880,6 +3035,7 @@ const INPUT = {
         if (c === 'Comma') cam.rotate(-80, 0); if (c === 'Period') cam.rotate(80, 0);
         if (keyTrick[c]) onEdge('trick', keyTrick[c]);
         if (c === 'KeyQ' || c === 'KeyK') onEdge('kick');
+        if (c === 'Space') onEdge('shoot'); if (c === 'KeyC') onEdge('scope'); if (c === 'KeyT' || c === 'Tab') onEdge('target'); // Cops & Bikers (only does anything as a cop)
       }
       this.keys.add(c);
     };
@@ -2891,6 +3047,7 @@ const INPUT = {
       if (e.pointerType === 'touch') this.usedTouch = true;
       try { canvas.setPointerCapture(e.pointerId); } catch (er) { }
       this.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, t: e.pointerType });
+      if (e.button === 2) CPLAY.rmb = true; // right mouse: hold to scope
       if (this.ptrs.size === 2) this.pinchD = this._span();
       AUD.init();
     });
@@ -2900,7 +3057,7 @@ const INPUT = {
       if (this.ptrs.size === 1) { cam.rotate(dx, dy); }
       else if (this.ptrs.size === 2) { const d = this._span(); if (this.pinchD > 10 && d > 10) cam.zoomBy(Math.pow(this.pinchD / d, 1.25)); this.pinchD = d; }
     });
-    const up = e => { this.ptrs.delete(e.pointerId); if (this.ptrs.size === 2) this.pinchD = this._span(); };
+    const up = e => { if (e.button === 2 || e.type !== 'pointerup') CPLAY.rmb = false; this.ptrs.delete(e.pointerId); if (this.ptrs.size === 2) this.pinchD = this._span(); };
     canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('lostpointercapture', up);
     canvas.addEventListener('wheel', e => { e.preventDefault(); cam.zoomBy(Math.pow(1.0018, clamp(e.deltaY * (e.deltaMode === 1 ? 30 : 1), -240, 240))); }, { passive: false });
     window.addEventListener('contextmenu', e => e.preventDefault());
@@ -2926,6 +3083,7 @@ const INPUT = {
     const kb = document.getElementById('kickhud');
     kb.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); try { kb.setPointerCapture(e.pointerId); } catch (er) { } onEdge('kick'); });
     kb.addEventListener('contextmenu', e => e.preventDefault());
+    for (const [id, ev] of [['t-shoot', 'shoot'], ['t-scope', 'scope'], ['t-next', 'target']]) { const b = document.getElementById(id); b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); AUD.init(); this.usedTouch = true; try { b.setPointerCapture(e.pointerId); } catch (er) { } onEdge(ev); }); b.addEventListener('contextmenu', e => e.preventDefault()); }
     // ---- right side: GAS, BRAKE and trick toggles. Each button owns its own pointers -> never feeds the camera
     const tg = document.getElementById('t-tricks');
     const items = TRICKS.map(t => [t.id, t.btn]);
@@ -2967,11 +3125,19 @@ const INPUT = {
     o.brake = (K.has('KeyS') || K.has('ArrowDown') || T.brake) ? 1 : 0;
     o.steer = clamp(((K.has('KeyD') || K.has('ArrowRight')) ? 1 : 0) - ((K.has('KeyA') || K.has('ArrowLeft')) ? 1 : 0) + ax, -1, 1);
     // curve: about half-way back holds the balance point, all the way back pops it / loops it
-    o.wheelie = Math.max(K.has('Space') ? 1 : 0, Math.pow(clamp(back, 0, 1), 2.1));
-    o.fwd = clamp(fwd, 0, 1);
+    // 'Button Wheelie' mode: the stick only steers; the WHEELIE button / Space holds the wheelie
+    const btn = SAVE.settings.wheelCtl === 'button';
+    o.wheelBtn = btn && (K.has('Space') || T.wheelie) ? 1 : 0;
+    o.wheelie = btn ? 0 : Math.max(K.has('Space') ? 1 : 0, Math.pow(clamp(back, 0, 1), 2.1));
+    o.fwd = btn ? 0 : clamp(fwd, 0, 1);
     o.stoppie = 0;
     o.trick = this.active;
     return o;
+  },
+  applyWheelMode() {
+    const btn = SAVE.settings.wheelCtl === 'button';
+    document.body.classList.toggle('wbtn', btn); document.getElementById('t-wheelie').classList.toggle('hidden', !btn);
+    if (!btn) this.touch.wheelie = 0; this.layoutTouch();
   },
   layoutTouch() {
     const W = innerWidth, H = innerHeight, u = Math.min(W, H), land = W >= H;
@@ -2992,14 +3158,25 @@ const INPUT = {
     const gs = s * 1.12, bs = s * 0.86;
     pos('t-gas', Rr, bot, gs, gs, true, gs * 0.2);
     pos('t-brake', Rr + (gs - bs) / 2, bot + gs + g, bs, bs, true, bs * 0.18);
-    const kb = document.getElementById('kickhud'), ks = s * 0.86;
+    const kb = document.getElementById('kickhud'), ks = s * 0.86, ws = s * 0.95;
+    // WHEELIE button (button mode): left = just above where the stick rests; right = next to GAS/BRAKE.
+    // Free right-side spots, nearest the thumb first; the duel KICK button takes the next free one.
+    const ts0 = s * 0.68, tg0 = Math.max(6, ts0 * 0.12), aboveY = bot + gs + g + bs + g * 1.2;
+    const spots = land ? [...(H - (aboveY + ws) > 170 ? [[Rr + (gs - ws) / 2, aboveY]] : []), [Rr + gs + g * 1.5 + 2 * (ts0 + tg0) + g, bot], [Rr + gs + g * 2.5 + 2 * (ts0 + tg0) + ws, bot]]
+      : [[Rr + gs + g * 1.5, bot + (gs - ws) / 2], [Rr + gs + g * 2.5 + ws, bot + (gs - ws) / 2]];
+    const wRight = SAVE.settings.wheelCtl === 'button' && SAVE.settings.wheelSide === 'right';
+    if (wRight) { const [x, y] = spots.shift(); pos('t-wheelie', x, y, ws, ws, true, ws * 0.19); }
+    else pos('t-wheelie', sl + 10 + R - ws / 2, bot + 8 + 2 * R + g * 1.4, ws, ws, false, ws * 0.19);
     if (document.body.classList.contains('touchmode')) {
-      const ts0 = s * 0.68, tg0 = Math.max(6, ts0 * 0.12), aboveY = bot + gs + g + bs + g * 1.2;
-      if (land && H - (aboveY + ks) > 200) pos(kb, Rr + (gs - ks) / 2, aboveY, ks, ks, true, ks * 0.2); // above BRAKE
-      else if (land) pos(kb, Rr + gs + g * 1.5 + 2 * (ts0 + tg0) + g, bot, ks, ks, true, ks * 0.2); // left of the trick toggles
-      else pos(kb, Rr + gs + g * 1.5, bot + (gs - ks) / 2, ks, ks, true, ks * 0.2);
+      const [kx, ky] = spots[0]; pos(kb, kx, ky, ks, ks, true, ks * 0.2);
       kb.style.position = 'fixed';
     } else { for (const k of ['width', 'height', 'bottom', 'left', 'right', 'fontSize', 'position']) kb.style[k] = ''; }
+    // Cops & Bikers: SHOOT beside GAS, SCOPE above it (only shown while you're a cop)
+    // (cops don't drive, so GAS/BRAKE and the stick are hidden: SHOOT takes the GAS corner, SCOPE the BRAKE spot)
+    const scs = s * 0.86, nxs = s * 0.72;
+    pos('t-shoot', Rr, bot, gs, gs, true, gs * 0.18);
+    pos('t-scope', Rr + (gs - scs) / 2, bot + gs + g, scs, scs, true, scs * 0.17);
+    pos('t-next', Rr + gs + g * 1.5, bot + (gs - nxs) / 2, nxs, nxs, true, nxs * 0.17);
     const btns = [...document.querySelectorAll('#t-tricks .tb')];
     const cols = land ? 2 : 3, rows = Math.ceil(btns.length / cols);
     const ts = s * 0.68, tg = Math.max(6, ts * 0.12);
@@ -3091,7 +3268,7 @@ const UI = {
   // ---------- settings ----------
   renderSettings() {
     const S = SAVE.settings;
-    const seg = (key, opts) => `<div class="seg">${opts.map(([v, n]) => `<button data-set="${key}" data-val="${v}" class="${S[key] === v ? 'on' : ''}">${n}</button>`).join('')}</div>`;
+    const seg = (key, opts, off) => `<div class="seg"${off ? ' style="opacity:.4"' : ''}>${opts.map(([v, n]) => `<button data-set="${key}" data-val="${v}" class="${(S[key] || opts[0][0]) === v ? 'on' : ''}"${off ? ' disabled' : ''}>${n}</button>`).join('')}</div>`;
     $('set-body').innerHTML = `
       <label>Camera${seg('camMode', [['follow', 'Follow (auto-centers)'], ['classic', 'Classic (stays put)']])}</label>
       <label>Camera sensitivity <input type="range" min="0.4" max="2" step="0.1" value="${S.sens}" data-range="sens"></label>
@@ -3099,6 +3276,8 @@ const UI = {
       <label>Speed units${seg('units', [['mph', 'MPH'], ['kmh', 'KM/H']])}</label>
       <label>Volume <input type="range" min="0" max="1" step="0.05" value="${S.vol}" data-range="vol"></label>
       <label>Touch controls${seg('touch', [['auto', 'Auto'], ['on', 'On'], ['off', 'Off']])}</label>
+      <label>Wheelie control${seg('wheelCtl', [['stick', 'Analog stick'], ['button', 'Wheelie button']])}<small style="display:block;font-weight:700;font-size:12px;opacity:.85;margin-top:4px">${S.wheelCtl === 'button' ? 'Stick only steers. WHEELIE (or Space) lifts the front as long as you hold it: feather it (tap, let go, tap) to balance, or you loop out.' : 'Pull the stick back to wheelie, push forward to lean.'}</small></label>
+      <label${S.wheelCtl === 'button' ? '' : ' style="opacity:.55"'}>Wheelie button side${seg('wheelSide', [['left', 'Left'], ['right', 'Right']], S.wheelCtl !== 'button')}${S.wheelCtl === 'button' ? '' : '<small style="display:block;font-weight:700;font-size:12px;margin-top:4px">Turn on Wheelie button to choose</small>'}</label>
       <label>FPS counter${seg('showFps', [[false, 'Off'], [true, 'On']])}</label>
       <button class="sbtn r sm" id="set-reset">Reset all progress <span class="arr">⟲</span></button>`;
   },
@@ -3148,11 +3327,12 @@ const UI = {
 
 // ---- 96_net.js ----
 // ================= MULTIPLAYER TRANSPORTS =================
-// Every transport speaks one tiny protocol: each player keeps ONE state object ("card") and the other side always
-// sees the latest copy of it. Absolute state, never deltas, so a dropped update never matters.
-//  - RoomTransport: inside claude.ai (the artifact's realtime room; state rides in room presence)
-//  - PeerTransport: anywhere else (PeerJS / WebRTC with PeerJS's free signalling server)
-//  - LocalTransport: two tabs of the same browser (BroadcastChannel) - used for testing
+// Every player keeps ONE state object (a "card": position, pose, score, …). Absolute state, never deltas, so a
+// dropped packet never matters. Each transport turns that into: `players` = Map(id -> latest card) of everyone else.
+//  - PeerTransport (websites): host-authoritative STAR. Guests connect only to the host and send their card; the
+//    host relays ONE combined world packet (every card, incl. its own + traffic) to each guest at a fixed tick.
+//  - RoomTransport (inside claude.ai): the platform room is already a hub; each card rides in room presence.
+//  - LocalTransport (tests): BroadcastChannel between tabs of one browser.
 const NET_ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 function netCode() { let s = ''; for (let i = 0; i < 5; i++) s += NET_ABC[Math.floor(Math.random() * NET_ABC.length)]; return s; }
 function netCleanCode(s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5); }
@@ -3161,56 +3341,52 @@ function netKind() {
   if (NET_FORCE) return NET_FORCE;
   return (window.claude && typeof window.claude.use === 'function') ? 'room' : 'peer';
 }
-let NET_FORCE = null; // tests: 'local'
+let NET_FORCE = null; // tests: 'local' | 'peer'
+const okCard = c => c && typeof c === 'object' && !Array.isArray(c);
 
 class BaseTransport {
-  constructor(role) { this.role = role; this.card = null; this.dirty = false; this.opp = null; this.oppAt = 0; this.onOpp = null; this.onState = null; this.closed = false; this.lastTx = 0; }
+  constructor(role) { this.role = role; this.card = null; this.dirty = false; this.players = new Map(); this.seen = new Map(); this.myId = null; this.hostId = null; this.onChange = null; this.onState = null; this.closed = false; this.lastTx = 0; }
   set(card) { this.card = card; this.dirty = true; }
-  _gotOpp(card) { if (this.closed) return; this.opp = card; this.oppAt = performance.now(); if (this.onOpp) this.onOpp(card); }
+  _changed() { if (!this.closed && this.onChange) this.onChange(this.players); }
   _state(s, info) { if (this.onState && !this.closed) this.onState(s, info); }
+  ageOf(id) { const t = this.seen.get(id); return t ? (performance.now() - t) / 1000 : 9; }
 }
 
 // ---------- claude.ai room ----------
 class RoomTransport extends BaseTransport {
-  constructor(role) { super(role); this.kind = 'room'; this.oppPeer = null; }
+  constructor(role) { super(role); this.kind = 'room'; }
   async open(code) {
     const room = await withTimeout(window.claude.use('room'), 25000, 'unavailable');
     if (!room) throw new Error('unavailable');
-    let r;
-    try { r = this.r = await withTimeout(room.join('wc-' + code.toLowerCase()), 15000, 'upstream_error'); }
+    try { this.r = await withTimeout(room.join('wc-' + code.toLowerCase()), 15000, 'upstream_error'); }
     catch (e) { throw new Error(e && e.code ? e.code : (e && e.message) || 'upstream_error'); }
-    this.unP = r.onPeers(ch => this._peers(ch.peers), e => this._fail(e));
-    this.unC = r.onConnection(c => this._state(c ? 'ok' : 'flaky'), e => this._fail(e));
+    this.unP = this.r.onPeers(ch => this._peers(ch.peers), e => this._fail(e));
+    this.unC = this.r.onConnection(c => this._state(c ? 'ok' : 'flaky'), e => this._fail(e));
     return this;
   }
-  _fail(e) { if (this.closed) return; this._state('dead', e && e.code); }
-  hostsHere() { // other hosts already using this code
-    if (!this.r) return 0; let n = 0;
-    for (const p of this.r.peers()) if (!p.sameTab && p.presence && p.presence.wc === 1 && p.presence.s && p.presence.s.r === 'host') n++;
-    return n;
-  }
+  _fail(e) { if (!this.closed) this._state('dead', e && e.code); }
+  hostsHere() { let n = 0; if (this.r) for (const p of this.r.peers()) if (!p.sameTab && p.presence && p.presence.wc === 1 && okCard(p.presence.s) && p.presence.s.r === 'host') n++; return n; }
   _peers(list) {
     if (this.closed) return;
-    const want = this.role === 'host' ? 'guest' : 'host';
-    let cur = null, first = null;
+    const m = new Map(), now = performance.now(); let host = null;
     for (const p of list) {
-      if (p.sameTab || !p.presence || p.presence.wc !== 1 || !p.presence.s || p.presence.s.r !== want) continue;
-      if (p.peer === this.oppPeer) cur = p;
-      if (!first) first = p;
+      if (p.sameTab) { this.myId = p.peer; continue; }
+      if (!p.presence || p.presence.wc !== 1 || !okCard(p.presence.s)) continue;
+      m.set(p.peer, p.presence.s); if (this.players.get(p.peer) !== p.presence.s) this.seen.set(p.peer, now);
+      if (p.presence.s.r === 'host' && !host) host = p.peer;
     }
-    if (!cur && first && (this.role === 'guest' || !this.oppPeer || !list.some(p => p.peer === this.oppPeer))) { cur = first; this.oppPeer = first.peer; }
-    if (cur) { if (cur.presence.s !== this.opp) this._gotOpp(cur.presence.s); }
-    else if (this.opp) { this.oppPeer = null; this.opp = null; if (this.onOpp) this.onOpp(null); }
+    this.players = m; if (this.role === 'guest') this.hostId = host; else this.hostId = this.myId;
+    this._changed();
   }
   flush(now) {
-    if (this.closed || !this.r || (!this.dirty && now - this.lastTx < 1000) || !this.card) return;
+    if (this.closed || !this.r || !this.card || (!this.dirty && now - this.lastTx < 1000)) return;
     this.dirty = false; this.lastTx = now;
-    this.r.presence({ wc: 1, s: this.card }).catch(e => { if (e && e.code === 'invalid_argument') this.tooBig = true; });
+    this.r.presence({ wc: 1, s: this.card }).catch(() => { });
   }
   close() { if (this.closed) return; this.closed = true; try { this.unP && this.unP(); this.unC && this.unC(); } catch (e) { } if (this.r) this.r.leave().catch(() => { }); }
 }
 
-// ---------- PeerJS (outside claude.ai) ----------
+// ---------- PeerJS star (outside claude.ai) ----------
 const PEERJS_URL = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
 function loadScript(src) {
   return new Promise((res, rej) => {
@@ -3220,61 +3396,83 @@ function loadScript(src) {
   });
 }
 class PeerTransport extends BaseTransport {
-  constructor(role) { super(role); this.kind = 'peer'; this.conn = null; }
+  constructor(role) { super(role); this.kind = 'peer'; this.conns = new Map(); this.conn = null; this.full = false; }
   async open(code) {
     await withTimeout(loadScript(PEERJS_URL), 15000, 'nolib');
-    const id = 'wheeliecity-' + code;
-    const peer = this.peer = new window.Peer(this.role === 'host' ? id : undefined, { debug: 0 });
-    await withTimeout(new Promise((res, rej) => { peer.on('open', res); peer.on('error', e => rej(new Error(e && e.type === 'unavailable-id' ? 'taken' : (e && e.type) || 'network'))); }), 15000, 'network');
-    peer.on('error', e => { if (e && e.type === 'peer-unavailable' && this.role === 'guest') this._state('nohost'); else if (!this.conn) this._state('dead', e && e.type); });
+    const hid = 'wheeliecity-' + code;
+    const peer = this.peer = new window.Peer(this.role === 'host' ? hid : undefined, { debug: 0 });
+    this.myId = await withTimeout(new Promise((res, rej) => { peer.on('open', res); peer.on('error', e => rej(new Error(e && e.type === 'unavailable-id' ? 'taken' : (e && e.type) || 'network'))); }), 15000, 'network');
+    peer.on('error', e => { if (e && e.type === 'peer-unavailable' && this.role === 'guest') this._state('nohost'); });
     peer.on('disconnected', () => { try { if (!peer.destroyed) peer.reconnect(); } catch (er) { } });
     if (this.role === 'host') {
-      peer.on('connection', conn => {
-        if (this.conn && this.conn.open) { conn.on('open', () => { try { conn.send({ t: 'full' }); } catch (e) { } setTimeout(() => conn.close(), 400); }); return; }
-        this._bind(conn);
-      });
+      this.hostId = this.myId;
+      peer.on('connection', conn => this._bindGuest(conn));
     } else {
-      const conn = peer.connect(id, { reliable: true, serialization: 'json' });
-      this._bind(conn);
+      this.hostId = hid;
+      const conn = this.conn = peer.connect(hid, { reliable: true, serialization: 'json' });
+      conn.on('data', d => this._fromHost(d));
+      conn.on('close', () => { if (!this.closed) this._state('dead', 'closed'); });
       await withTimeout(new Promise((res, rej) => { conn.on('open', res); conn.on('error', rej); }), 12000, 'nohost');
     }
     return this;
   }
-  _bind(conn) {
-    this.conn = conn;
-    conn.on('data', d => { if (!d || typeof d !== 'object') return; if (d.t === 's' && d.s && typeof d.s === 'object') this._gotOpp(d.s); else if (d.t === 'full') this._state('full'); });
-    conn.on('close', () => { if (this.conn === conn) { this.conn = null; this.opp = null; if (this.onOpp) this.onOpp(null); if (this.role === 'guest') this._state('dead', 'closed'); } });
-    conn.on('open', () => { this.dirty = true; });
+  // host side: one connection per guest
+  _bindGuest(conn) {
+    const id = conn.peer;
+    conn.on('open', () => { if (this.full || this.closed) { try { conn.send({ t: 'full' }); } catch (e) { } setTimeout(() => conn.close(), 400); return; } this.conns.set(id, conn); this.dirty = true; });
+    conn.on('data', d => { if (!d || d.t !== 'c' || !okCard(d.s) || !this.conns.has(id)) return; this.players.set(id, d.s); this.seen.set(id, performance.now()); this._changed(); });
+    const gone = () => { if (this.conns.get(id) === conn) { this.conns.delete(id); this.players.delete(id); this.seen.delete(id); this._changed(); } };
+    conn.on('close', gone); conn.on('error', gone);
   }
-  flush(now) {
-    if (this.closed || !this.conn || !this.conn.open || !this.card || (!this.dirty && now - this.lastTx < 500)) return;
+  kick(id) { const c = this.conns.get(id); if (c) { try { c.send({ t: 'full' }); } catch (e) { } setTimeout(() => c.close(), 300); } }
+  // guest side: the host's combined world packet
+  _fromHost(d) {
+    if (!d || typeof d !== 'object') return;
+    if (d.t === 'full') { this._state('full'); return; }
+    if (d.t !== 'w' || !okCard(d.p)) return;
+    const m = new Map(), now = performance.now();
+    for (const id in d.p) { if (id === this.myId || !okCard(d.p[id])) continue; m.set(id, d.p[id]); if (this.players.get(id) !== d.p[id]) this.seen.set(id, now); }
+    this.players = m; this._changed();
+  }
+  flush(now, rate) {
+    if (this.closed || !this.card) return;
+    if (!this.dirty && now - this.lastTx < 500) return;
     this.dirty = false; this.lastTx = now;
-    try { this.conn.send({ t: 's', s: this.card }); } catch (e) { }
+    if (this.role === 'guest') { if (this.conn && this.conn.open) try { this.conn.send({ t: 'c', s: this.card }); } catch (e) { } return; }
+    // host: relay everybody's latest card (minus the recipient's own) in one packet per guest
+    const all = { [this.myId]: this.card }; for (const [id, c] of this.players) all[id] = c;
+    for (const [id, conn] of this.conns) {
+      if (!conn.open) continue;
+      const p = {}; for (const k in all) if (k !== id) p[k] = all[k];
+      try { conn.send({ t: 'w', p }); } catch (e) { }
+    }
   }
-  close() { if (this.closed) return; this.closed = true; try { this.conn && this.conn.close(); } catch (e) { } try { this.peer && this.peer.destroy(); } catch (e) { } }
+  close() { if (this.closed) return; this.closed = true; for (const c of this.conns.values()) try { c.close(); } catch (e) { } try { this.conn && this.conn.close(); } catch (e) { } try { this.peer && this.peer.destroy(); } catch (e) { } }
 }
 
 // ---------- same-browser tabs (testing) ----------
 class LocalTransport extends BaseTransport {
-  constructor(role) { super(role); this.kind = 'local'; this.me = Math.random().toString(36).slice(2); }
+  constructor(role) { super(role); this.kind = 'local'; this.myId = 'L' + Math.random().toString(36).slice(2, 9); }
   async open(code) {
     const ch = this.ch = new BroadcastChannel('wc-' + code);
-    ch.onmessage = e => { const d = e.data; if (!d || d.from === this.me || !d.s) return; if (d.s.r === (this.role === 'host' ? 'guest' : 'host')) { this.from = d.from; this._gotOpp(d.s); } };
-    this.hb = setInterval(() => { if (this.opp && performance.now() - this.oppAt > 4000) { this.opp = null; if (this.onOpp) this.onOpp(null); } }, 1000);
+    ch.onmessage = e => { const d = e.data; if (!d || d.from === this.myId || !okCard(d.s)) return; this.players.set(d.from, d.s); this.seen.set(d.from, performance.now()); if (d.s.r === 'host') this.hostId = d.from; this._changed(); };
+    if (this.role === 'host') this.hostId = this.myId;
+    this.hb = setInterval(() => { let ch2 = false; for (const id of [...this.players.keys()]) if (this.ageOf(id) > 4) { this.players.delete(id); ch2 = true; } if (ch2) this._changed(); }, 1000);
     return this;
   }
   hostsHere() { return 0; }
-  flush(now) { if (this.closed || !this.card || (!this.dirty && now - this.lastTx < 500)) return; this.dirty = false; this.lastTx = now; this.ch.postMessage({ from: this.me, s: this.card }); }
+  flush(now) { if (this.closed || !this.card || (!this.dirty && now - this.lastTx < 500)) return; this.dirty = false; this.lastTx = now; this.ch.postMessage({ from: this.myId, s: this.card }); }
   close() { if (this.closed) return; this.closed = true; clearInterval(this.hb); try { this.ch.close(); } catch (e) { } }
 }
 function makeTransport(role) { const k = netKind(); return k === 'room' ? new RoomTransport(role) : k === 'local' ? new LocalTransport(role) : new PeerTransport(role); }
 
 // ---- 97_duel.js ----
-// ================= ONLINE DUEL =================
-// Host-authoritative traffic, peer-authoritative riders: each player simulates their own bike and publishes it;
-// the host also publishes the cars around the guest. Coordinates on the wire are "shared": local z + zOff,
-// where both players start the round at shared z = 0.
-const DUEL_MODES = [['1v1', '1v1']]; // add more modes here later (2v2, free ride…)
+// ================= ONLINE MULTIPLAYER (1v1 · 2v2 · 3v3 · free-for-all) =================
+// Host-authoritative session + traffic, rider-authoritative bikes: each player simulates their own bike and
+// publishes it; the host runs the lobby (roster, teams, settings), the match clock and the cars around everyone.
+// Coordinates on the wire are "shared": local z + zOff, where the starting grid sits at shared z ≈ 0.
+const MP_MODES = { '1v1': { cap: 2, teams: false, label: '1v1' }, '2v2': { cap: 4, teams: true, label: '2v2' }, '3v3': { cap: 6, teams: true, label: '3v3' }, ffa: { cap: 999, teams: false, label: 'Free-for-all' }, cb: { cap: 8, teams: true, cb: true, label: 'Cops & Bikers' } };
+const TEAM_COL = ['#2a6cff', '#ff6a1a'];
 const DUEL_MAX_MIN = 60; // host can pick any whole number of minutes, 1..60
 const JOINT_ORDER = ['head', 'neck', 'pelvis', 'shL', 'shR', 'elL', 'elR', 'haL', 'haR', 'hiL', 'hiR', 'knL', 'knR', 'ftL', 'ftR'];
 const r2 = v => Math.round(v * 100) / 100, r3 = v => Math.round(v * 1000) / 1000;
@@ -3297,10 +3495,17 @@ class Ghost {
     this.rider.setGear({ helmet: gearItem('helmet', g[0]), top: gearItem('top', g[1]), pants: gearItem('pants', g[2]), shoes: gearItem('shoes', g[3]), gloves: gearItem('gloves', g[4]), skin: SKINS[clamp(g[5] | 0, 0, SKINS.length - 1)] || SKINS[1] });
     this.setVisible(this.vis);
   }
-  setVisible(v) { this.vis = v; if (this.bike) this.bike.root.visible = v; this.rider.setVisible(v); if (!v) this.init = false; }
+  setVisible(v) {
+    this.vis = v;
+    if (this.wasCop) { if (this.bike) this.bike.root.visible = false; this.rider.setVisible(false); if (this.copN) { this.copN.visible = v; if (!v) this.copL.visible = false; } }
+    else { if (this.bike) this.bike.root.visible = v; this.rider.setVisible(v); }
+    if (!v) this.init = false;
+  }
   // card = their latest state, age = seconds since it was sent (estimated), zOff = OUR shared-z offset
   update(dt, c, age, zOff) {
     if (!this.bike) return;
+    if (c.cp && c.al && Array.isArray(c.p) && c.p.length >= 8) { this.copUpdate(dt, c, age, zOff); return; } // Cops & Bikers: they're in a police car
+    this.uncop();
     const S = this.s, G = this.G;
     if (c.al && Array.isArray(c.p) && c.p.length >= 8) {
       const p = c.p.map(v => +v || 0);
@@ -3361,31 +3566,50 @@ function segDist(a, b) { // closest points between 2D segments a=[x0,z0,x1,z1], 
 }
 
 // ---------- session / match controller ----------
+const esc2 = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const cleanName = (s, n) => String(s || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, n);
 const DUEL = {
   on: false, role: null, code: '', t: null, phase: 'idle', // idle | connecting | lobby | cd | race | over
-  set: { mode: '1v1', col: true, kick: true, eq: false, time: 120 },
-  opp: null, oppAt: 0, oppSeen: false, mid: 0, zOff: 0, seq: 0, txT: 0, ghost: null,
-  kickCD: 0, kickDone: true, khSeq: 0, kh: null, lastKh: 0, ramT: 0, rsSeq: 0, rsZ: 0, lastRs: 0, hitCars: [], lastCh: '',
-  cdT: 0, raceT: 0, overT: 0, fin: null, paused: false, awarded: 0, msg: '',
+  set: { mode: '1v1', col: true, kick: true, ff: false, eq: false, time: 120 }, tn: ['', ''],
+  roster: [], pl: [], cards: new Map(), ghosts: new Map(), memo: new Map(), lastKh: new Map(), lastTw: new Map(), lastCh: new Map(),
+  mid: 0, zOff: 0, seq: 0, txT: 0, kickCD: 0, kickDone: true, khSeq: 0, kh: null, ramT: new Map(), hitCars: [], twSeq: 0, tw: null,
+  cdT: 0, raceT: 0, overT: 0, fin: null, paused: false, awarded: 0, resShown: false, lobKey: '',
   name() { const n = (SAVE.mpName || '').trim(); return n || 'Rider'; },
+  myId() { return this.t ? this.t.myId : null; },
   inMatch() { return this.on && (this.phase === 'cd' || this.phase === 'race' || this.phase === 'over'); },
   inRace() { return this.on && this.phase === 'race'; },
   freeze() { return this.on && (this.phase === 'cd' || this.phase === 'over' || this.paused); },
-  oppSet() { // host's settings as the guest sees them (sanitised)
-    const s = this.role === 'host' ? this.set : (this.opp && this.opp.set) || {};
-    const t = clamp(Math.round((+s.time || 120) / 60), 1, DUEL_MAX_MIN) * 60;
-    const col = s.col !== false;
-    return { mode: '1v1', col, kick: col && s.kick !== false, eq: !!s.eq, time: t };
+  hostCard() { return this.role === 'host' ? null : (this.t && this.t.hostId ? this.cards.get(this.t.hostId) : null); },
+  // the host's settings as everybody sees them (sanitised: anything can arrive over the wire)
+  rules() {
+    const s = this.role === 'host' ? this.set : ((this.hostCard() || {}).set || {});
+    const mode = MP_MODES[s.mode] ? s.mode : '1v1', M = MP_MODES[mode], col = s.col !== false && !M.cb; // Cops & Bikers: no ramming or kicking
+    const tn = M.cb ? CB.TEAMS : this.role === 'host' ? this.tn : ((this.hostCard() || {}).tn || []);
+    return { mode, M, col, kick: col && s.kick !== false, ff: col && !!s.ff, eq: M.cb ? true : !!s.eq, // Cops & Bikers always plays with equal stats
+      time: clamp(Math.round((+s.time || 120) / 60), 1, DUEL_MAX_MIN) * 60,
+      tn: [cleanName(tn[0], 16) || 'Team 1', cleanName(tn[1], 16) || 'Team 2'] };
   },
+  teamOf(id) { for (const r of this.pl.length && this.inMatch() ? this.pl : this.roster) if (r[0] === id) return r[1] | 0; return 0; },
+  // can I kick / ram this rider? (teammates are safe unless friendly fire is on)
+  // Cops & Bikers: team 0 are the cops in the first half, then the teams swap
+  isCb() { return this.rules().M.cb === true; },
+  roleOf(id) { return this.teamOf(id) === 0 ? 'cop' : 'biker'; }, // team 0 = Cops, team 1 = Bikers, for the whole match
+  copTop() { // the police car is a little faster than the fastest biker it's chasing
+    const R = this.rules(), me = this.myId(), mt = this.teamOf(me); let top = 0, all = 0;
+    const st = id => { if (id === me) return bikeStats(SAVE.bike).top; const c = this.cards.get(id); return c && Array.isArray(c.st) ? clamp(+c.st[0] || 0, 0, 200) : 0; };
+    for (const r of this.pl) { const t = st(r[0]); all = Math.max(all, t); if (r[1] !== mt) top = Math.max(top, t); }
+    return Math.max(16, (R.eq ? all : top || all) * 1.1);
+  },
+  foe(id) { const R = this.rules(); if (!R.M.teams) return true; return R.ff || this.teamOf(id) !== this.teamOf(this.myId()); },
   // ---------- screens ----------
   openMenu() {
     UI.only(['mp']); $('mp-name').value = SAVE.mpName || ''; $('mp-joinbox').classList.add('hidden'); this.say('mp-msg', '');
     $('mp-note').textContent = netKind() === 'room'
-      ? 'Online play runs through claude.ai. Your friend needs to be signed in and able to open this game (share it with them from claude.ai).'
-      : 'Online play connects the two devices directly over the internet (PeerJS).';
+      ? 'Online play runs through claude.ai. Friends need to be signed in and able to open this game (share it with them from claude.ai).'
+      : 'Online play connects everyone to the host over the internet (PeerJS). No accounts needed.';
   },
   say(id, t, err) { const e = $(id); e.textContent = t || ''; e.classList.toggle('err', !!err); },
-  saveName() { const v = $('mp-name').value.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 14); SAVE.mpName = v; storeSave(); },
+  saveName() { SAVE.mpName = cleanName($('mp-name').value, 14); storeSave(); },
   errText(code, joining) {
     return ({
       unavailable: 'Online play isn\'t available in this view. Open the game on claude.ai while signed in.',
@@ -3395,7 +3619,7 @@ const DUEL = {
       nolib: 'Couldn\'t load the multiplayer library. Check your internet connection.',
       network: 'Couldn\'t reach the matchmaking server. Check your internet connection.',
       nohost: 'No game found with that code. Check it with your friend.',
-      full: 'That game already has two riders.',
+      full: 'That game is full.',
       closed: 'The host closed the game.',
     })[code] || (joining ? 'Couldn\'t join that game. Try again.' : 'Couldn\'t start a game. Try again.');
   },
@@ -3410,7 +3634,7 @@ const DUEL = {
         this.t = t; this.code = code; break;
       }
       if (!this.on) { this.t && this.t.close(); return; }
-      this.bind(); this.phase = 'lobby'; this.lobbyScene(); this.renderLobby();
+      this.bind(); this.roster = [[this.myId(), 0]]; this.phase = 'lobby'; this.lobbyScene(); this.renderLobby();
     } catch (e) { this.fail(e.message, false); }
     finally { $('mp-host').disabled = false; }
   },
@@ -3421,143 +3645,338 @@ const DUEL = {
     this.say('mp-msg', 'Looking for game ' + code + '…'); $('mp-join').disabled = true;
     try {
       const t = makeTransport('guest'); this.t = t;
-      await t.open(code); this.bind();
-      this.publish(true);
-      const ok = await new Promise(res => { const t0 = performance.now(); const iv = setInterval(() => { if (!this.on) { clearInterval(iv); res(false); } else if (this.opp) { clearInterval(iv); res(true); } else if (performance.now() - t0 > 12000) { clearInterval(iv); res(false); } else this.publish(true); }, 250); });
-      if (!this.on) return;
-      if (!ok) throw new Error('nohost');
-      this.phase = 'lobby'; this.lobbyScene(); this.renderLobby();
+      await t.open(code); this.bind(); this.publish(true);
+      // wait until the host lists us in its roster (or says the room is full)
+      const res = await new Promise(res => { const t0 = performance.now(); const iv = setInterval(() => {
+        if (!this.on) { clearInterval(iv); res('gone'); return; }
+        const h = this.hostCard(), me = this.myId();
+        if (h && Array.isArray(h.ro) && h.ro.some(r => Array.isArray(r) && r[0] === me)) { clearInterval(iv); res('ok'); }
+        else if (h && performance.now() - t0 > 6000) { clearInterval(iv); res('full'); }
+        else if (performance.now() - t0 > 12000) { clearInterval(iv); res('nohost'); }
+        else this.publish(true);
+      }, 250); });
+      if (res === 'gone') return;
+      if (res !== 'ok') throw new Error(res);
+      this.phase = 'lobby'; this.syncFromHost(); this.lobbyScene(); this.renderLobby();
     } catch (e) { this.fail(e.message, true); }
     finally { $('mp-join').disabled = false; }
   },
   fail(code, joining) { this.cleanup(); UI.only(['mp']); this.say('mp-msg', this.errText(code, joining), true); },
   bind() {
     const t = this.t;
-    t.onOpp = c => this.gotOpp(c);
+    t.onChange = m => this.gotCards(m);
     t.onState = (s, info) => {
-      if (s === 'dead') { if (this.role === 'guest') { const was = this.phase; this.cleanup(); goMenu(); UI.toast(info === 'closed' || was !== 'connecting' ? 'The host closed the game' : 'Connection lost'); } else UI.toast('Connection lost'); }
+      if (s === 'dead') { if (this.role === 'guest') { const was = this.phase; this.cleanup(); goMenu(); if (was !== 'connecting') UI.toast(info === 'closed' ? 'The host closed the game' : 'Connection lost'); } else UI.toast('Connection lost'); }
       else if (s === 'full') { this.cleanup(); UI.only(['mp']); this.say('mp-msg', this.errText('full', true), true); }
-      else if (s === 'flaky') this.flakyAt = performance.now();
+      else if (s === 'nohost' && this.phase === 'connecting') { this.cleanup(); UI.only(['mp']); this.say('mp-msg', this.errText('nohost', true), true); }
     };
   },
   reset() {
     if (this.t) this.t.close();
-    Object.assign(this, { t: null, opp: null, oppAt: 0, oppSeen: false, phase: 'idle', mid: 0, kickCD: 0, kickDone: true, khSeq: 0, kh: null, lastKh: 0, ramT: 0, rsSeq: 0, lastRs: 0, hitCars: [], fin: null, paused: false, code: '', lastCards: null });
+    for (const g of this.ghosts.values()) g.setVisible(false);
+    Object.assign(this, { t: null, phase: 'idle', mid: 0, roster: [], pl: [], kickCD: 0, kickDone: true, kh: null, hitCars: [], fin: null, paused: false, code: '', tw: null, resShown: false, lobKey: '', half: 1, hz: null, sb: null, lastWh: 0 });
+    this.lastSh = new Map(); this.lastSb = new Map(); this.lastCr = new Map(); this.cards = new Map(); this.memo = new Map(); this.lastKh = new Map(); this.lastTw = new Map(); this.lastCh = new Map(); this.ramT = new Map();
+    this.tn = ['', ''];
   },
   cleanup() { // leave the session entirely (no screen change)
     if (this.t) this.t.close();
     this.reset(); this.on = false; this.role = null;
-    const W = game.world, P = game.player; W.remote = false; W.clearRemote(); W.foci = [];
-    if (this.ghost) this.ghost.setVisible(false);
-    P.statBoost = null; P.refreshStats();
-    document.body.classList.remove('duel'); for (const id of ['duelbar', 'cd', 'tag', 'kickhud']) $(id).classList.add('hidden');
+    const W = game.world, P = game.player; W.remote = false; W.clearRemote(); W.foci = []; W.noPolice = false;
+    CPLAY.exit(); P.statBoost = null; P.refreshStats(); this.hudOff();
   },
+  hudOff() { document.body.classList.remove('duel'); for (const id of ['duelbar', 'cd', 'kickhud', 'cbwarn', 'wanted', 'cleanride']) $(id).classList.add('hidden'); AUD.siren(0); $('tags').innerHTML = ''; this.tagEls = []; },
   leave() { this.cleanup(); goMenu(); },
   lobbyScene() { // the showroom scene behind the lobby
     const W = game.world, P = game.player;
-    document.body.classList.remove('duel'); for (const id of ['duelbar', 'cd', 'tag', 'kickhud']) $(id).classList.add('hidden');
-    W.remote = false; W.clearRemote(); W.foci = []; if (this.ghost) this.ghost.setVisible(false);
+    this.hudOff(); CPLAY.exit(); W.remote = false; W.clearRemote(); W.foci = []; W.noPolice = false; for (const g of this.ghosts.values()) g.setVisible(false);
     P.statBoost = null; P.refreshStats();
     goMenu(true); UI.only(['lobby']);
   },
-  gotOpp(c) {
-    const was = this.opp; this.opp = c; this.oppAt = performance.now();
-    if (!c) { this.oppGone(); return; }
-    this.oppSeen = true;
-    if (!this.ghost) this.ghost = new Ghost(game.R, game.scene);
-    this.ghost.setLook(c);
-    if (this.role === 'guest') {
-      // follow the host's phase
-      if ((c.ph === 'cd' || c.ph === 'race') && c.mid && c.mid !== this.mid && (this.phase === 'lobby' || this.phase === 'over')) this.begin(c.mid);
-      else if (c.ph === 'lobby' && (this.phase === 'over' || this.phase === 'cd' || this.phase === 'race')) { this.phase = 'lobby'; this.lobKey = ''; this.lobbyScene(); this.renderLobby(); }
-      else if (this.phase === 'lobby') { const k = JSON.stringify([c.n, c.b, c.set]); if (k !== this.lobKey) { this.lobKey = k; this.renderLobby(); } }
-      if (this.inMatch() && Array.isArray(c.cars)) game.world.applyRemoteCars(c.cars, this.zOff, 0.06);
-    } else {
-      if (this.phase === 'lobby' && (!was || was.n !== c.n || was.b !== c.b)) this.renderLobby();
-      // guest crashed into cars we drive / respawned somewhere: keep our traffic consistent
-      if (this.inMatch()) {
-        if (Array.isArray(c.ch)) for (const id of c.ch.slice(0, 6)) { const car = game.world.cars.find(x => x.id === id); if (car) car.hit = true; }
-      }
-    }
-    // kicked?
-    if (Array.isArray(c.kh) && (c.kh[0] | 0) > this.lastKh) { const fresh = this.lastKhInit; this.lastKh = c.kh[0] | 0; this.lastKhInit = true; if (fresh && this.inRace() && c.mid === this.mid) this.gotKicked(c.kh); }
-    if (c.fin != null && this.phase === 'over') this.maybeResults();
-  },
-  oppGone() {
+  // ---------- incoming cards ----------
+  gotCards(m) {
+    this.cards = m;
     if (!this.on) return;
-    if (this.role === 'guest') { if (this.phase !== 'connecting') { this.cleanup(); goMenu(); UI.toast('The host left the game'); } return; }
-    if (this.ghost) this.ghost.setVisible(false);
-    if (this.inMatch()) { this.phase = 'lobby'; this.lobbyScene(); this.renderLobby(); UI.toast('Your opponent left'); }
-    else if (this.phase === 'lobby') this.renderLobby();
+    for (const [id, c] of m) { if (!this.ghosts.has(id)) this.ghosts.set(id, new Ghost(game.R, game.scene)); this.ghosts.get(id).setLook(c); }
+    for (const [id, g] of this.ghosts) if (!m.has(id)) { g.setVisible(false); if (this.ghosts.size > 12) { g.setVisible(false); this.ghosts.delete(id); } }
+    if (this.role === 'guest') {
+      const h = this.hostCard();
+      if (!h) { if (this.phase !== 'connecting' && this.t.kind !== 'peer') { this.hostLostAt = this.hostLostAt || performance.now(); } return; }
+      this.hostLostAt = 0;
+      this.syncFromHost();
+      const me = this.myId(), inPl = this.pl.some(r => r[0] === me);
+      if ((h.ph === 'cd' || h.ph === 'race') && h.mid && h.mid !== this.mid && inPl && (this.phase === 'lobby' || this.phase === 'over')) this.begin(h.mid);
+      else if (h.ph === 'lobby' && this.inMatch()) { this.phase = 'lobby'; this.lobKey = ''; this.lobbyScene(); this.renderLobby(); }
+      else if (this.phase === 'lobby') { const k = JSON.stringify([h.set, h.tn, h.ro, h.ph, [...m.values()].map(c => [c.n, c.b])]); if (k !== this.lobKey) { this.lobKey = k; this.renderLobby(); } }
+      if (this.inMatch() && Array.isArray(h.cars)) game.world.applyRemoteCars(h.cars, this.zOff, 0.06);
+    } else {
+      // host: guests' requests
+      for (const [id, c] of m) {
+        if (Array.isArray(c.tw) && (c.tw[0] | 0) > (this.lastTw.get(id) || 0)) { this.lastTw.set(id, c.tw[0] | 0); if (this.phase === 'lobby') this.switchTeam(id, c.tw[1] | 0); }
+        if (this.inMatch() && Array.isArray(c.ch)) for (const cid of c.ch.slice(0, 6)) { const car = game.world.cars.find(x => x.id === cid); if (car) car.hit = true; }
+      }
+      this.updateRoster();
+    }
+    // kicks aimed at me
+    const me = this.myId();
+    for (const [id, c] of m) if (Array.isArray(c.kh)) {
+      const seq = c.kh[0] | 0, prev = this.lastKh.get(id);
+      if (prev == null) { this.lastKh.set(id, seq); continue; } // first sight: never replay an old kick
+      if (seq > prev) { this.lastKh.set(id, seq); if (this.inRace() && c.mid === this.mid && c.kh[3] === me && this.foe(id)) this.gotKicked(c.kh); }
+    }
+    if (this.inMatch() && this.isCb()) this.cbCards(m);
+    if (this.phase === 'over') this.maybeResults();
+  },
+  // ---------- Cops & Bikers ----------
+  // can I be shot right now? only while wheelieing (or just after dropping it)
+  wanted(now = performance.now()) { return this.wantedLeft(now) > 0; },
+  // seconds left of being shootable: full while you're up, then counting down for CB.GRACE s after you drop it
+  // (so a quick tap-up-and-drop wheelie can't farm points before a cop has time to lock on)
+  wantedLeft(now = performance.now()) {
+    const P = game.player; if (CPLAY.on || !P.alive || game.state !== 'play') return 0;
+    if (P.pitch > 8 * DEG) return CB.GRACE;
+    return Math.max(0, CB.GRACE - (now - this.lastWh) / 1000);
+  },
+  cbCards(m) {
+    const me = this.myId();
+    for (const [id, c] of m) {
+      if (c.mid !== this.mid) continue;
+      // shots (first sight of a card only records where it's at, so nothing old is ever replayed)
+      const seq = c.cp && Array.isArray(c.sh) && c.sh.length >= 8 ? c.sh[0] | 0 : 0;
+      if (!this.lastSh.has(id)) this.lastSh.set(id, seq);
+      else if (seq > this.lastSh.get(id)) { this.lastSh.set(id, seq); this.gotShot(id, c); }
+      // takedowns: a biker tells everyone which cop shot them
+      const cr = Array.isArray(c.cr) ? c.cr[0] | 0 : 0;
+      if (!this.lastCr.has(id)) this.lastCr.set(id, cr);
+      else if (cr > this.lastCr.get(id)) { this.lastCr.set(id, cr); if (CPLAY.on && !c.cp) this.crashBonus(c); }
+      const k = Array.isArray(c.sb) ? c.sb.join(',') : '';
+      if (!this.lastSb.has(id)) this.lastSb.set(id, k);
+      else if (k && k !== this.lastSb.get(id)) { this.lastSb.set(id, k); if (c.sb[1] === me) this.takedown(c); }
+    }
+  },
+  gotShot(id, c) {
+    const P = game.player, sh = c.sh, age = this.t.ageOf(id) + 0.05;
+    const o = [+sh[1] || 0, +sh[2] || 0, (+sh[3] || 0) - this.zOff + clamp(+sh[7] || 0, 0, 160) * age]; let d = vNorm([+sh[4] || 0, +sh[5] || 0, +sh[6] || 1]);
+    const J0 = game.rider.J, bz = (J0.pelvis[2] + J0.neck[2]) / 2;
+    if (sh[8] && sh[8] === this.myId() && bz > o[2] + 2) d = vNorm(vSub([clamp(+sh[9] || 0, -6, 6), clamp(+sh[10] || 0, 0, 4), bz], o)); // locked on me: fired at the spot it locked, level with me
+    if (Math.abs(o[2] - P.z) < 220) { CPLAY.tracer(o, d); AUD.shot(); }
+    if (CPLAY.on || !this.inRace() || !P.alive || game.state !== 'play' || P.protect > 0 || this.teamOf(id) === this.teamOf(this.myId())) return;
+    const J = game.rider.J, pts = [J.pelvis, J.neck, J.head, vLerp(J.pelvis, J.neck, 0.5), P.wpt([0, P.G.r, P.G.wb * 0.5])];
+    const dist = Math.min(...pts.map(p => rayDist(o, d, p)));
+    if (dist >= CB.HIT_R) { if (sh[8] === this.myId() || dist < 2.2) game.popup(sh[8] === this.myId() ? 'DODGED!' : 'MISSED YOU!', 'nm'); return; }
+    if (!this.wanted()) { game.popup('SAFE — NO WHEELIE', 'chip'); return; }
+    const lost = Math.round(P.trick && P.trick.t > 0.3 ? P.trick.pts : 0); // the wheelie in progress is lost too
+    game.popup('SHOT DOWN −' + CB.PEN, 'bad'); game.cam.shake = 1;
+    P.crash('shot', null, [d[0] * 6, 2.4, d[2] * 6]);
+    game.runPts = Math.max(0, game.runPts - CB.PEN);
+    this.sb = [sh[0] | 0, id, lost]; this.publish(true);
+  },
+  // ---------- distance scoring (every mode except Cops & Bikers) ----------
+  // every metre counts, and a clean-ride multiplier grows the longer you go without crashing (+0.25 every 250 m, up to x3)
+  DIST_PTS: 2, cleanMult() { return Math.min(3, 1 + 0.25 * Math.floor(this.clean / 250)); },
+  cleanReset() { if (this.inMatch() && !this.isCb() && this.clean > 100) game.popup('CLEAN RIDE OVER · ' + Math.round(this.clean) + ' m', 'bad'); this.clean = 0; },
+  distTick() {
+    const P = game.player, d = P.dist - (this.lastDist == null ? P.dist : this.lastDist); this.lastDist = P.dist;
+    if (!this.inRace() || this.isCb() || !P.alive || game.state !== 'play' || !(d > 0) || d > 50) return;
+    const m0 = this.cleanMult(); this.clean += d; this.distM += d;
+    game.runPts += d * this.DIST_PTS * this.cleanMult();
+    const m1 = this.cleanMult(); if (m1 > m0) { game.popup(Math.round(this.clean) + ' m CLEAN  x' + m1.toFixed(2), 'chip'); AUD.chime(false); }
+  },
+  // Cops & Bikers: a biker who wipes out on their own (traffic, looping out…) gives the cops a smaller bonus
+  bikerCrashed() { if (!this.isCb() || !this.inRace() || CPLAY.on) return; this.crSeq = (this.crSeq || 0) + 1; this.cr = [this.crSeq]; this.publish(true); },
+  crashBonus(c) {
+    const cops = this.pl.filter(r => r[1] === 0).length || 1, pts = Math.round(CB.CRASH / cops); // split between the cops
+    game.runPts += pts; game.popup((cleanName(c.n, 14) || 'Rider').toUpperCase() + ' CRASHED +' + fmt(pts), 'chip');
+  },
+  takedown(c) { // the cop scores a bounty plus the wheelie points the biker was carrying
+    const pts = CB.BOUNTY + clamp(Math.round(+c.sb[2] || 0), 0, 50000);
+    CPLAY.td++; game.runPts += pts; AUD.chime(true); game.cam.shake = Math.max(game.cam.shake, 0.3);
+    game.popup('TAKEDOWN! ' + (cleanName(c.n, 14) || 'Rider').toUpperCase() + ' +' + fmt(pts), 'chip'); game.addTokens(25, true);
+    this.publish(true);
+  },
+  cbTick(real, now) {
+    const P = game.player, me = this.myId(), J = game.rider.J, body = vLerp(J.pelvis, J.neck, 0.4);
+    if (P.alive && game.state === 'play' && !CPLAY.on && P.pitch > 8 * DEG) this.lastWh = now;
+    if (CPLAY.tracerT > 0) { CPLAY.tracerT -= real; if (CPLAY.tracerT <= 0) COP.tracer.visible = false; }
+    let warn = 0, sir = 0;
+    for (const [id, g] of this.ghosts) {
+      if (!g.vis || !g.wasCop) continue;
+      sir = Math.max(sir, clamp(1 - Math.hypot(g.s.x - P.x, g.s.z - P.z) / 140, 0, 1));
+      if (g.beam && !CPLAY.on && P.alive && this.teamOf(id) !== this.teamOf(me) && rayDist(g.beam[0], g.beam[1], body) < 1.8) warn = Math.max(warn, g.beam[2]);
+    }
+    AUD.siren(this.phase === 'race' ? (CPLAY.on ? 0.25 : sir * 0.8) : 0);
+    const el = $('cbwarn'); el.classList.toggle('hidden', !warn); el.classList.toggle('lock', warn === 2);
+    // biker: how long you can still be shot
+    const wl = this.phase === 'race' && !CPLAY.on ? this.wantedLeft(now) : 0, we = $('wanted');
+    we.classList.toggle('hidden', !(wl > 0)); if (wl > 0) { const up = game.player.pitch > 8 * DEG; we.classList.toggle('up', up); $('wd-s').textContent = up ? 'WHEELIEING' : wl.toFixed(1) + 's'; we.style.setProperty('--wl', (wl / CB.GRACE).toFixed(3)); }
+    if (warn) { $('cbw-t').textContent = warn === 2 ? 'LOCKED ON — SWERVE NOW!' : 'COP LASER ON YOU'; $('cbw-s').textContent = this.wanted(now) ? 'Swerve!' : 'You\'re safe: not wanted'; }
+  },
+  syncFromHost() {
+    const h = this.hostCard(); if (!h) return;
+    if (Array.isArray(h.ro)) this.roster = h.ro.filter(r => Array.isArray(r) && typeof r[0] === 'string').map(r => [r[0], r[1] ? 1 : 0]).slice(0, 64);
+    if (Array.isArray(h.pl) && h.mid !== this.plMid) { this.pl = h.pl.filter(r => Array.isArray(r) && typeof r[0] === 'string').map(r => [r[0], r[1] ? 1 : 0, clamp(+r[2] || 0, -3, 3), clamp(+r[3] || 0, -200, 10)]).slice(0, 64); this.plMid = h.mid; }
+  },
+  // host: keep the roster in line with who is actually connected; enforce caps; balance teams
+  updateRoster() {
+    if (this.role !== 'host') return;
+    const R = this.rules(), me = this.myId(), here = new Set([me, ...this.cards.keys()]);
+    const before = JSON.stringify(this.roster);
+    this.roster = this.roster.filter(r => here.has(r[0]));
+    for (const id of here) {
+      if (this.roster.some(r => r[0] === id)) continue;
+      if (this.roster.length >= R.M.cap) { if (this.t.kick) this.t.kick(id); continue; } // room is full
+      this.roster.push([id, R.M.teams ? this.lighterTeam() : 0]);
+    }
+    if (JSON.stringify(this.roster) !== before) {
+      if (this.phase === 'lobby') this.renderLobby();
+      // everybody else left mid-match: back to the lobby
+      if (this.inMatch() && !this.pl.some(r => r[0] !== me && here.has(r[0]))) { this.phase = 'lobby'; this.lobbyScene(); this.renderLobby(); UI.toast('Everyone else left the match'); }
+      this.publish(true);
+    }
+  },
+  lighterTeam() { const n = [0, 0]; for (const r of this.roster) n[r[1]]++; return n[1] < n[0] ? 1 : 0; },
+  teamCount(t) { return this.roster.filter(r => r[1] === t).length; },
+  switchTeam(id, team) {
+    const R = this.rules(); if (!R.M.teams) return;
+    const r = this.roster.find(x => x[0] === id); if (!r || r[1] === team) return;
+    if (this.teamCount(team) >= R.M.cap / 2) {
+      // full: the host swaps them with the last rider on that team; a guest's own request just can't go through
+      if (!this.hostSwap) { if (id === this.myId()) UI.toast('That team is full'); return; }
+      const other = [...this.roster].reverse().find(x => x[1] === team && x[0] !== id); if (other) other[1] = r[1];
+    }
+    r[1] = team; this.renderLobby(); this.publish(true);
+  },
+  requestSwitch() { // guest asks the host to move them
+    const t = 1 - this.teamOf(this.myId());
+    if (this.role === 'host') { this.switchTeam(this.myId(), t); return; }
+    this.tw = [++this.twSeq, t]; this.publish(true);
+  },
+  setMode(mode) {
+    const M = MP_MODES[mode]; if (!M || this.roster.length > M.cap) return;
+    this.set.mode = mode;
+    if (M.teams) this.roster.forEach((r, i) => { r[1] = i % 2; }); // fresh, balanced teams
+    else this.roster.forEach(r => { r[1] = 0; });
   },
   // ---------- lobby ----------
   renderLobby() {
     if (!this.on) return;
-    const host = this.role === 'host', o = this.opp, st = this.oppSet();
+    const host = this.role === 'host', R = this.rules(), me = this.myId(), M = R.M;
     $('lb-code').textContent = this.code || '·····';
     $('lb-via').textContent = !this.t ? '' : this.t.kind === 'room' ? 'via claude.ai' : this.t.kind === 'peer' ? 'via PeerJS' : 'local';
-    $('lb-melab').textContent = host ? 'You · host' : 'You';
-    $('lb-me').textContent = this.name(); $('lb-mebike').textContent = bikeDef(SAVE.bike).name;
-    $('lb-opplab').textContent = host ? 'Opponent' : 'Host';
-    $('lb-oppbox').classList.toggle('wait', !o); $('lb-oppbox').classList.toggle('on', !!o);
-    $('lb-opp').textContent = o ? String(o.n || 'Rider').slice(0, 14) : 'Waiting…';
-    $('lb-oppbike').textContent = o ? bikeDef(String(o.b)).name : 'Send them the code';
-    const row = (lab, sub, key, opts, locked) => `<div class="lrow ${locked ? 'locked' : ''}"><span>${lab}${sub ? `<small>${sub}</small>` : ''}</span><div class="seg">${opts.map(([v, t]) => `<button data-lset="${key}" data-val="${v}" class="${String(st[key]) === String(v) ? 'on' : ''}" ${!host || locked ? 'disabled' : ''}>${t}</button>`).join('')}</div></div>`;
+    $('lb-title').textContent = M.cb ? 'COPS & BIKERS' : (M.teams ? M.label + ' ' : M.label === '1v1' ? '1V1 ' : '') + 'LOBBY';
+    // team names (inputs keep focus: only refresh their values when not being typed in)
+    $('lb-tnrow').classList.toggle('hidden', !M.teams || !!M.cb); // Cops & Bikers keeps fixed team names
+    for (let i = 0; i < 2; i++) { const inp = $('lb-tn' + (i + 1)); inp.disabled = !host; if (document.activeElement !== inp) inp.value = host ? this.tn[i] : R.tn[i]; inp.placeholder = 'Team ' + (i + 1); }
+    // rosters
+    const card = id => id === me ? { n: this.name(), b: SAVE.bike } : (this.cards.get(id) || {});
+    const hostId = host ? me : this.t.hostId;
+    const row = (id, team) => {
+      const c = card(id), tags = [id === me ? 'you' : '', id === hostId ? 'host' : ''].filter(Boolean).join(' · ');
+      const full = this.teamCount(1 - team) >= M.cap / 2, can = host || !full; // the host can always swap people around
+      const btn = M.teams && ((id === me) || host) ? `<button class="sw" data-sw="${esc2(id)}" title="${full ? 'Swap with the other team' : 'Switch team'}" ${can ? '' : 'disabled'}>⇄</button>` : '';
+      return `<div class="rrow"><b>${esc2(cleanName(c.n, 14) || 'Rider')}</b><span>${esc2(bikeDef(String(c.b)).name)}${tags ? ' · ' + tags : ''}</span>${btn}</div>`;
+    };
+    let html = '';
+    if (M.teams) {
+      const per = M.cap / 2;
+      html = [0, 1].map(t => { const mem = this.roster.filter(r => r[1] === t); return `<div class="tcol" style="--tc:${TEAM_COL[t]}"><div class="th"><b>${esc2(R.tn[t])}${M.cb ? `<small>${t === 0 ? 'aim & shoot' : 'wheelie & dodge'}</small>` : ''}</b><span>${mem.length}/${per}</span></div>${mem.map(r => row(r[0], t)).join('') || '<div class="rrow empty">Nobody yet</div>'}</div>`; }).join('');
+    } else {
+      html = `<div class="tcol solo"><div class="th"><b>Riders</b><span>${this.roster.length}${M.cap < 99 ? '/' + M.cap : ''}</span></div>${this.roster.map(r => row(r[0], 0)).join('')}${this.roster.length < 2 ? '<div class="rrow empty">Send your friends the code</div>' : ''}</div>`;
+    }
+    $('lb-roster').innerHTML = html; $('lb-roster').classList.toggle('two', M.teams);
+    // settings
+    const seg = (lab, sub, key, opts, locked, cur) => `<div class="lrow ${locked ? 'locked' : ''}"><span>${lab}${sub ? `<small>${sub}</small>` : ''}</span><div class="seg">${opts.map(([v, t, dis]) => `<button data-lset="${key}" data-val="${v}" class="${String(cur) === String(v) ? 'on' : ''}" ${!host || locked || dis ? 'disabled' : ''}>${t}</button>`).join('')}</div></div>`;
+    const n = this.roster.length;
     $('lb-set').innerHTML = [
-      row('Mode', '', 'mode', DUEL_MODES),
-      row('Player collision', 'Ram each other off balance', 'col', [[true, 'ON'], [false, 'OFF']]),
-      row('Kick', st.col ? 'Q / KICK button · 5 s cooldown' : 'Needs player collision', 'kick', [[true, 'ON'], [false, 'OFF']], !st.col),
-      row('Equal stats', 'Both get the faster top speed and acceleration', 'eq', [[true, 'ON'], [false, 'OFF']]),
-      `<div class="lrow"><span>Round length<small>Any number of minutes (1–${DUEL_MAX_MIN})</small></span><div class="seg"><button data-lset="time" data-val="-1" ${!host || st.time <= 60 ? 'disabled' : ''} aria-label="One minute less">−</button><button class="on" disabled style="opacity:1;min-width:76px">${st.time / 60} min</button><button data-lset="time" data-val="1" ${!host || st.time >= DUEL_MAX_MIN * 60 ? 'disabled' : ''} aria-label="One minute more">+</button></div></div>`,
+      seg('Mode', M.cb ? 'Cops & Bikers' : n > 2 ? `${n} riders here` : '', 'mode', Object.entries(MP_MODES).map(([k, m]) => [k, k === 'ffa' ? 'FFA' : k === 'cb' ? 'C&B' : m.label, n > m.cap]), false, R.mode),
+      M.cb ? `<div class="lrow cbinfo"><span>How it works<small>Pick your side with ⇄. Cops ride along behind the bikers (no driving, no traffic) and shoot the laser at anyone wheelieing, or who dropped a wheelie less than ${CB.GRACE} s ago. Bikers score with wheelies and lose ${fmt(CB.PEN)} when shot; cops score ${fmt(CB.BOUNTY)} per takedown plus the wheelie points they shoot down, and ${fmt(CB.CRASH)} (split between them) when a biker crashes on their own. Most points wins.</small></span></div>` : '',
+      M.cb ? '' : seg('Player collision', 'Ram each other off balance', 'col', [[true, 'ON'], [false, 'OFF']], false, R.col),
+      M.cb ? '' : seg('Kick', R.col ? 'Q / KICK button · 5 s cooldown' : 'Needs player collision', 'kick', [[true, 'ON'], [false, 'OFF']], !R.col, R.kick),
+      M.teams && !M.cb ? seg('Friendly fire', R.col ? 'Kick and ram your own teammates' : 'Needs player collision', 'ff', [[true, 'ON'], [false, 'OFF']], !R.col, R.ff) : '',
+      M.cb ? '' : seg('Equal stats', 'Everyone gets the fastest top speed and acceleration in the room', 'eq', [[true, 'ON'], [false, 'OFF']], false, R.eq),
+      `<div class="lrow"><span>Round length<small>Any number of minutes (1–${DUEL_MAX_MIN})</small></span><div class="seg"><button data-lset="time" data-val="-1" ${!host || R.time <= 60 ? 'disabled' : ''} aria-label="One minute less">−</button><button class="on" disabled style="opacity:1;min-width:76px">${R.time / 60} min</button><button data-lset="time" data-val="1" ${!host || R.time >= DUEL_MAX_MIN * 60 ? 'disabled' : ''} aria-label="One minute more">+</button></div></div>`,
     ].join('');
-    $('lb-start').classList.toggle('hidden', !host); $('lb-start').disabled = !o;
-    this.say('lb-msg', host ? (o ? 'Ready when you are.' : 'Waiting for a rider to join with your code…') : 'Waiting for the host to start the duel…');
+    // start conditions
+    const ready = M.teams ? this.teamCount(0) >= 1 && this.teamCount(1) >= 1 : R.mode === '1v1' ? n === 2 : n >= 2;
+    $('lb-start').classList.toggle('hidden', !host); $('lb-start').disabled = !ready;
+    const inMatch = !host && this.hostCard() && (this.hostCard().ph === 'cd' || this.hostCard().ph === 'race') && !this.pl.some(r => r[0] === me);
+    this.say('lb-msg', host ? (ready ? 'Ready when you are.' : M.teams ? 'Each team needs at least one rider.' : 'Waiting for riders to join with your code…')
+      : inMatch ? 'A match is in progress — you\'ll ride in the next round.' : 'Waiting for the host to start…');
   },
   lobbyClick(b) {
+    if (b.dataset.sw != null) { if (b.disabled) return; const id = b.dataset.sw; if (this.role === 'host') { this.hostSwap = true; this.switchTeam(id, 1 - this.teamOf(id)); this.hostSwap = false; } else if (id === this.myId()) this.requestSwitch(); return; }
     if (this.role !== 'host' || b.disabled) return;
-    const k = b.dataset.lset; let v = b.dataset.val; if (v === 'true') v = true; else if (v === 'false') v = false; else if (k === 'time') v = clamp(Math.round((this.set.time || 120) / 60) + (+v), 1, DUEL_MAX_MIN) * 60;
-    this.set[k] = v; if (k === 'col' && !v) this.set.kick = false; // kick is locked OFF without collision
+    const k = b.dataset.lset; let v = b.dataset.val; if (v === 'true') v = true; else if (v === 'false') v = false;
+    if (k === 'mode') this.setMode(v);
+    else if (k === 'time') this.set.time = clamp(Math.round((this.set.time || 120) / 60) + (+v), 1, DUEL_MAX_MIN) * 60;
+    else { this.set[k] = v; if (k === 'col' && !v) { this.set.kick = false; this.set.ff = false; } } // kick + friendly fire need collision
     this.renderLobby(); this.publish(true);
   },
+  teamName(i, v) { if (this.role !== 'host') return; this.tn[i] = cleanName(v, 16); this.renderLobby(); this.publish(true); },
   copyCode() {
     const c = this.code; if (!c) return;
     const done = () => UI.toast('Code ' + c + ' copied');
     try { navigator.clipboard.writeText(c).then(done, () => UI.toast('Copy blocked: the code is ' + c)); } catch (e) { UI.toast('Copy blocked: the code is ' + c); }
   },
-  start() { if (this.role !== 'host' || !this.opp || (this.phase !== 'lobby' && this.phase !== 'over')) return; this.begin(((Date.now() % 1e9) | 0) + 1); },
+  start() {
+    if (this.role !== 'host' || (this.phase !== 'lobby' && this.phase !== 'over')) return;
+    this.updateRoster();
+    const R = this.rules();
+    // starting grid: two lanes, rows 9 m apart; in team modes each team gets its own lane
+    const lanes = ROAD.lanes, pl = [], row = [0, 0];
+    this.roster.forEach((r, i) => { const lane = R.M.teams ? r[1] : i % 2, k = row[lane]++; pl.push([r[0], r[1], lanes[lane], -k * 9]); });
+    this.pl = pl; this.plMid = 0;
+    this.begin(((Date.now() % 1e9) | 0) + 1);
+  },
   backToLobby() { if (this.role !== 'host') return; this.phase = 'lobby'; this.lobbyScene(); this.renderLobby(); this.publish(true); },
   // ---------- match ----------
   begin(mid) {
-    const P = game.player, W = game.world, st = this.oppSet();
-    this.lobKey = ''; this.mid = mid; this.phase = 'cd'; this.cdT = 3.0; this.raceT = st.time; this.fin = null; this.overT = 0; this.kickCD = 0; this.kickDone = true; this.paused = false; this.resShown = false;
-    this.lastKhInit = true; this.hitCars = [];
-    UI.only([]); $('modal').classList.add('hidden');
+    const P = game.player, W = game.world, R = this.rules(), me = this.myId();
+    const slot = this.pl.find(r => r[0] === me); if (!slot) return;
+    this.lobKey = ''; this.mid = mid; this.phase = 'cd'; this.cdT = 3.0; this.raceT = R.time; this.fin = null; this.overT = 0; this.kickCD = 0; this.kickDone = true; this.paused = false; this.resShown = false;
+    this.hitCars = []; this.memo = new Map(); if (this.role === 'host') this.plMid = mid;
+    UI.only([]); $('modal').classList.add('hidden'); COP.reset();
     W.menuMode = false; game.verlet.clear(); W.obstacles.length = 0; game.rider.setVisible(true);
-    // equal stats: both riders get the better top speed / acceleration of the two bikes
-    const mine = bikeStats(SAVE.bike), theirs = this.opp && Array.isArray(this.opp.st) ? { top: clamp(+this.opp.st[0] || 0, 0, 200), acc: clamp(+this.opp.st[1] || 0, 0, 40) } : mine;
-    P.statBoost = st.eq ? { top: Math.max(mine.top, theirs.top), acc: Math.max(mine.acc, theirs.acc) } : null;
+    // equal stats: everyone gets the best top speed / acceleration in the room
+    const mine = bikeStats(SAVE.bike); let top = mine.top, acc = mine.acc;
+    for (const r of this.pl) { const c = this.cards.get(r[0]); if (c && Array.isArray(c.st)) { top = Math.max(top, clamp(+c.st[0] || 0, 0, 200)); acc = Math.max(acc, clamp(+c.st[1] || 0, 0, 40)); } }
+    P.statBoost = R.eq ? { top, acc } : null;
     P.setBike(SAVE.bike); game.rider.setGear(equippedGear());
-    P.reset(P.z, this.role === 'host' ? ROAD.lanes[0] : ROAD.lanes[1], 0);
-    this.zOff = -P.z;
-    if (this.role === 'host') { W.remote = false; W.clearRemote(); clearCarsNear(P.z, 40, 230); }
+    P.reset(P.z, slot[2], 0);
+    this.zOff = slot[3] - P.z;
+    this.sb = null; this.lastWh = -1e9; this.clean = 0; this.distM = 0; this.lastDist = null; this.lastSh = new Map(); this.lastSb = new Map(); this.lastCr = new Map(); this.cr = null; CPLAY.td = 0; W.noPolice = !!R.M.cb;
+    const cop = !!R.M.cb && this.roleOf(me) === 'cop';
+    if (cop) P.z -= CB.BEHIND; // cops start behind the bikers
+    if (this.role === 'host') { W.remote = false; W.clearRemote(); clearCarsNear(P.z - 60, 40, 290); W.seedTraffic(P.z + 40, P); }
     else { W.remote = true; for (let i = W.cars.length - 1; i >= 0; i--) if (!W.cars[i].remote) { W.scene.remove(W.cars[i].node); W.cars.splice(i, 1); } }
     game.runPts = 0; game.runTokens = 0; game.runLongest = 0; game.runTop = 0; game.runT = 0; game.lost = 0;
     const c = game.cam; c.yaw = 0; c.pitch = c.defPitch; c.distT = c.fp ? c.distT : 6.5; c.lastInput = -99;
     UI.buildGauge(P); INPUT.clearTrick();
     game.state = 'play'; game.timeScale = 1; game.slow = 0; setHUD(true); UI.tokens(); focusGame();
+    if (cop) CPLAY.enter(); else CPLAY.exit();
+    if (R.M.cb) game.popup(cop ? 'YOU\'RE A COP — SHOOT WHEELIEING BIKERS' : 'YOU\'RE A BIKER — WHEELIE, DODGE THE LASER', 'nm');
     document.body.classList.add('duel'); $('duelbar').classList.remove('hidden');
-    $('kickhud').classList.toggle('hidden', !st.kick); INPUT.layoutTouch();
+    $('kickhud').classList.toggle('hidden', !R.kick); INPUT.layoutTouch();
     this.showCd('3'); AUD.chime(false);
     this.publish(true);
   },
   showCd(t) { const e = $('cd'), b = $('cd-n'); e.classList.remove('hidden'); if (b.textContent !== t) { b.textContent = t; b.classList.toggle('go', t === 'GO!'); b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; } },
   score() { const P = game.player; return Math.round(game.runPts + (P.alive && P.trick ? P.trick.pts : 0)); },
+  // everyone's latest score this match (riders who left keep what they had)
+  standings() {
+    const me = this.myId(), out = [];
+    for (const r of this.pl) {
+      const id = r[0], c = this.cards.get(id);
+      if (id === me) out.push({ id, n: this.name(), team: r[1], sc: this.fin != null ? this.fin : this.score(), fin: this.fin != null, me: true, here: true, td: CPLAY.td, dm: this.distM || 0 });
+      else if (c && c.mid === this.mid) { const sc = Math.round(+(c.fin != null ? c.fin : c.sc) || 0), td = clamp(+c.td || 0, 0, 999) | 0, dm = clamp(+c.dm || 0, 0, 1e6); this.memo.set(id, { n: c.n, sc, td, dm }); out.push({ id, n: cleanName(c.n, 14) || 'Rider', team: r[1], sc, fin: c.fin != null, here: true, td, dm }); }
+      else if (this.memo.has(id)) { const m = this.memo.get(id); out.push({ id, n: cleanName(m.n, 14) || 'Rider', team: r[1], sc: m.sc, fin: true, here: false, td: m.td || 0, dm: m.dm || 0 }); }
+    }
+    return out.sort((a, b) => b.sc - a.sc);
+  },
   respawn() {
     const P = game.player, V = game.verlet, W = game.world;
     let z = P.z; if (game.bikeIdx && V.P.length) z = Math.max(z, V.P[game.bikeIdx[0]].p[2]); z += 6;
     V.clear(); W.obstacles.length = 0; game.rider.setVisible(true);
-    // traffic is shared, so a respawn must never delete cars (that reset the road for the rider still going);
-    // instead you ride through cars for a few seconds, blinking
+    // traffic is shared, so a respawn never deletes cars; you ride through them for a few seconds, blinking
     P.setBike(SAVE.bike); P.reset(z, ROAD.lanes[randi(0, 1)], Math.min(P.st.top * 0.35, 11)); P.protect = 2.5;
     INPUT.clearTrick(); game.state = 'play'; game.timeScale = 1; game.slow = 0; UI.only([]); setHUD(true);
     this.publish(true);
@@ -3571,52 +3990,79 @@ const DUEL = {
     this.showCd('TIME!'); AUD.chime(true); $('kickhud').classList.add('hidden');
     this.publish(true);
   },
+  distStr(m) { return SAVE.settings.units === 'kmh' ? (m / 1000).toFixed(2) + ' km' : (m / 1609.34).toFixed(2) + ' mi'; },
   maybeResults() {
     if (this.resShown || this.phase !== 'over') return;
-    const o = this.opp; if (!(o && o.fin != null && o.mid === this.mid) && this.overT < 4) return;
+    const st = this.standings();
+    if (!st.every(s => s.fin) && this.overT < 4) return; // wait for everyone's final score (max 4 s)
     this.resShown = true; $('cd').classList.add('hidden');
-    const me = this.fin || 0, them = o && o.fin != null ? Math.round(+o.fin || 0) : Math.round(+(o && o.sc) || 0);
-    const res = me > them ? 'win' : me < them ? 'lose' : 'draw';
-    let bonus = 0; if (this.awarded !== this.mid) { this.awarded = this.mid; bonus = res === 'win' ? 100 : res === 'draw' ? 40 : 0; if (bonus) game.addTokens(bonus, true); }
-    $('rs-sign').className = 'sign res ' + res; $('rs-title').textContent = res === 'win' ? 'YOU WIN' : res === 'lose' ? 'YOU LOSE' : 'DRAW';
-    const on = o ? String(o.n || 'Rider').slice(0, 14) : 'Rival';
-    $('rs-stats').innerHTML = `<div class="${res === 'win' ? 'hl' : ''}"><small>You</small><b>${fmt(me)}</b></div><div class="${res === 'lose' ? 'hl' : ''}"><small>${esc(on)}</small><b>${fmt(them)}</b></div>
-      <div><small>Tokens from riding</small><b>+${fmt(Math.max(0, game.runTokens - bonus))}</b></div><div><small>${res === 'win' ? 'Winner bonus' : res === 'draw' ? 'Draw bonus' : 'Longest wheelie'}</small><b>${res === 'lose' ? game.runLongest.toFixed(1) + 's' : '+' + fmt(bonus)}</b></div>`;
+    const R = this.rules(), me = st.find(s => s.me) || { sc: 0, team: 0 };
+    let title, cls, bonus = 0, rows = '';
+    if (R.M.teams) {
+      const tot = [0, 0]; for (const s of st) tot[s.team] += s.sc;
+      const win = tot[0] === tot[1] ? -1 : tot[0] > tot[1] ? 0 : 1;
+      title = win < 0 ? 'Tie Game!' : R.tn[win] + (R.M.cb ? ' Win!' : ' Wins!');
+      cls = win < 0 ? 'draw' : win === me.team ? 'win' : 'lose';
+      bonus = win < 0 ? 40 : win === me.team ? 100 : 0;
+      rows = [0, 1].map(t => `<div class="rteam ${win === t ? 'won' : ''}" style="--tc:${TEAM_COL[t]}"><div class="th"><b>${esc2(R.tn[t])}</b><b>${fmt(tot[t])}</b></div>${st.filter(s => s.team === t).map(s => `<div class="rrow ${s.me ? 'me' : ''}"><span>${esc2(s.n)}${s.me ? ' (you)' : ''}${s.here ? '' : ' · left'}${R.M.cb ? ` <small>· ${s.td} takedown${s.td === 1 ? '' : 's'}</small>` : ` <small>· ${this.distStr(s.dm)}</small>`}</span><b>${fmt(s.sc)}</b></div>`).join('')}</div>`).join('');
+    } else {
+      const myRank = st.findIndex(s => s.me) + 1, tie = st.length > 1 && st[0].sc === st[1].sc;
+      title = st.length > 1 && st[0].sc === st[st.length - 1].sc ? 'Tie Game!' : myRank === 1 && !tie ? 'YOU WIN' : R.mode === '1v1' ? 'YOU LOSE' : 'YOU PLACED #' + myRank;
+      cls = title === 'YOU WIN' ? 'win' : title === 'Tie Game!' ? 'draw' : 'lose';
+      bonus = title === 'Tie Game!' ? 40 : [100, 50, 25][myRank - 1] || 0;
+      rows = `<div class="rteam solo">${st.map((s, i) => `<div class="rrow ${s.me ? 'me' : ''}"><span><i>${i + 1}</i>${esc2(s.n)}${s.me ? ' (you)' : ''}${s.here ? '' : ' · left'} <small>· ${this.distStr(s.dm)}</small></span><b>${fmt(s.sc)}</b></div>`).join('')}</div>`;
+    }
+    if (this.awarded !== this.mid) { this.awarded = this.mid; if (bonus) game.addTokens(bonus, true); } else bonus = 0;
+    $('rs-sign').className = 'sign res ' + cls; $('rs-title').textContent = title;
+    $('rs-stats').innerHTML = rows + `<div class="rfoot"><span>Tokens this round</span><b>+${fmt(game.runTokens)}${bonus ? ' (incl. +' + bonus + ' bonus)' : ''}</b></div>`;
     const host = this.role === 'host';
     $('rs-hostbtns').classList.toggle('hidden', !host);
-    this.say('rs-msg', host ? (this.opp ? '' : 'Your opponent left.') : 'Waiting for the host to start a rematch…');
+    this.say('rs-msg', host ? '' : 'Waiting for the host to start the next round…');
     UI.only(['results']); setHUD(false); $('touch').classList.add('hidden');
   },
+  // ---------- other riders on track ----------
+  live() { // ghosts I can currently interact with: in this match, alive, on screen
+    const out = [];
+    for (const [id, g] of this.ghosts) { const c = this.cards.get(id); if (g.vis && g.alive && g.init && c && c.al && !c.cp && c.mid === this.mid && !c.pr) out.push([id, g]); }
+    return out;
+  },
   // ---------- kick ----------
-  ghostLive() { const g = this.ghost; return g && g.vis && g.alive && g.init && this.opp && this.opp.al; },
   tryKick() {
-    const st = this.oppSet(), P = game.player;
-    if (!this.inRace() || !st.kick || !P.alive || this.kickCD > 0 || this.paused) return;
-    let side = this.lastSide || 1;
-    let aim = 0;
-    if (this.ghostLive()) {
-      const g = this.ghost.s, wb = this.ghost.G.wb, gx = g.x + Math.sin(g.yaw) * wb * 0.45, gz = g.z + Math.cos(g.yaw) * wb * 0.45;
-      const lat = (gx - P.x) * Math.cos(P.yaw) - (gz - P.z) * Math.sin(P.yaw); side = lat >= 0 ? 1 : -1; // bike +x = rider's LEFT
-      const fw = (gx - P.x) * Math.sin(P.yaw) + (gz - P.z) * Math.cos(P.yaw); aim = clamp(fw - P.G.seat[2], -0.35, 0.6); // swing the boot toward them
+    const R = this.rules(), P = game.player;
+    if (!this.inRace() || !R.kick || !P.alive || this.kickCD > 0 || this.paused) return;
+    // the nearest valid opponent decides which way you kick (bike +x = the rider's LEFT)
+    let best = null, bd = 1e9;
+    for (const [id, g] of this.live()) { if (!this.foe(id)) continue; const d = Math.hypot(g.s.x - P.x, g.s.z - P.z); if (d < bd) { bd = d; best = [id, g]; } }
+    let side = this.lastSide || 1, aim = 0, target = null;
+    if (best && bd < 8) {
+      const g = best[1].s, wb = best[1].G.wb, gx = g.x + Math.sin(g.yaw) * wb * 0.45, gz = g.z + Math.cos(g.yaw) * wb * 0.45;
+      const lat = (gx - P.x) * Math.cos(P.yaw) - (gz - P.z) * Math.sin(P.yaw); side = lat >= 0 ? 1 : -1;
+      const fw = (gx - P.x) * Math.sin(P.yaw) + (gz - P.z) * Math.cos(P.yaw); aim = clamp(fw - P.G.seat[2], -0.35, 0.6);
+      target = best[0];
     }
-    this.lastSide = side;
+    this.lastSide = side; this.kickTarget = target;
     P.kick.t = 0; P.kick.side = side; P.kick.aim = aim; this.kickCD = 5; this.kickDone = false;
     AUD.whoosh(); $('kickhud').classList.remove('go');
   },
   checkKick() {
     const P = game.player; if (this.kickDone || !P.alive) return;
     if (P.kick.t > 0.34) { this.kickDone = true; return; }
-    if (P.kick.t < 0.05 || !this.ghostLive()) return;
-    const J = game.rider.J, foot = P.kick.side > 0 ? J.ftL : J.ftR, knee = P.kick.side > 0 ? J.knL : J.knR, g = this.ghost;
-    const sg = g.seg(); let hit = false;
-    for (const p of [foot, knee]) {
-      if (p[1] > 1.7) continue;
-      const d = segDist([p[0], p[2], p[0], p[2]], sg).d;
-      const gp = g.rider.J.pelvis, dp = Math.hypot(p[0] - gp[0], p[1] - gp[1], p[2] - gp[2]);
-      if (d < 0.6 || dp < 0.6) hit = true;
+    if (P.kick.t < 0.05) return;
+    const J = game.rider.J, foot = P.kick.side > 0 ? J.ftL : J.ftR, knee = P.kick.side > 0 ? J.knL : J.knR;
+    let hitId = null;
+    for (const [id, g] of this.live()) {
+      if (!this.foe(id)) continue;
+      const lat = (g.s.x - P.x) * Math.cos(P.yaw) - (g.s.z - P.z) * Math.sin(P.yaw); if (Math.sign(lat) !== P.kick.side) continue; // only on the side you kicked
+      const sg = g.seg();
+      for (const p of [foot, knee]) {
+        if (p[1] > 1.7) continue;
+        const d = segDist([p[0], p[2], p[0], p[2]], sg).d, gp = g.rider.J.pelvis, dp = Math.hypot(p[0] - gp[0], p[1] - gp[1], p[2] - gp[2]);
+        if (d < 0.6 || dp < 0.6) { hitId = id; break; }
+      }
+      if (hitId) break;
     }
-    if (!hit) return;
-    this.kickDone = true; this.khSeq++; this.kh = [this.khSeq, P.kick.side, 1, r3(P.yaw)];
+    if (!hitId) return;
+    this.kickDone = true; this.khSeq++; this.kh = [this.khSeq, P.kick.side, r3(P.yaw), hitId];
     AUD.hit(0.95, false); game.cam.shake = Math.max(game.cam.shake, 0.5);
     sparks(foot, [0, 0, P.speed * 0.5], 6, 1.5);
     if (P.trick) P.trick.pts += 500; else game.runPts += 500;
@@ -3624,45 +4070,45 @@ const DUEL = {
   },
   gotKicked(kh) {
     const P = game.player; if (!P.alive || P.protect > 0) return;
-    const side = (+kh[1] || 1) > 0 ? 1 : -1, ay = clamp(+kh[3] || 0, -1, 1);
+    const side = (+kh[1] || 1) > 0 ? 1 : -1, ay = clamp(+kh[2] || 0, -1, 1);
     const dir = [side * Math.cos(ay), 0, -side * Math.sin(ay)]; // the attacker's leg pushes along ITS sideways axis
     AUD.hit(1, false); game.cam.shake = Math.max(game.cam.shake, 0.9);
-    const chance = 0.1; // 1 in 10 kicks knocks them clean off; the rest throw them off balance
-    if (Math.random() < chance) { game.popup('KICKED OFF!', 'bad'); P.crash('kick', null, [dir[0] * 5.5, 2.6, dir[2] * 5.5]); }
+    if (Math.random() < 0.1) { game.popup('KICKED OFF!', 'bad'); P.crash('kick', null, [dir[0] * 5.5, 2.6, dir[2] * 5.5]); } // 1 in 10 knocks you clean off
     else { game.popup('KICKED! HOLD ON', 'bad'); P.knock(dir[0] * 4.5, 1); }
   },
-  // ---------- player collision (ramming) ----------
+  // ---------- ramming ----------
   checkRam(dt) {
-    const P = game.player; this.ramT -= dt;
-    if (!this.oppSet().col || !P.alive || !this.ghostLive() || P.protect > 0 || (this.opp && this.opp.pr)) return;
-    const g = this.ghost, gs = g.s;
+    const P = game.player;
+    if (!this.rules().col || !P.alive || P.protect > 0) return;
     const mine = bikeSeg(P.x, P.z, P.yaw, P.pitch, P.G);
-    const R = 0.62, h = segDist(mine, g.seg()); if (h.d >= R) return;
-    let n = [h.c1[0] - h.c2[0], h.c1[1] - h.c2[1]]; const nl = Math.hypot(n[0], n[1]);
-    n = nl > 1e-3 ? [n[0] / nl, n[1] / nl] : [P.x >= gs.x ? 1 : -1, 0];
-    P.x = clamp(P.x + n[0] * (R - h.d) * 0.5, ROAD.xMin, ROAD.xMax); // each side pushes itself half the overlap
-    const mv = [P.vx, P.speed * Math.cos(P.yaw)], gv = [gs.vx, gs.speed * Math.cos(gs.yaw)];
-    const vn = (mv[0] - gv[0]) * n[0] + (mv[1] - gv[1]) * n[1];
-    if (vn > -0.4 || this.ramT > 0) return;
-    const impact = -vn; this.ramT = 0.4;
-    // who drove into whom: the rider moving toward the other gets knocked about less
-    const myIn = Math.max(0, -(mv[0] * n[0] + mv[1] * n[1])), theirIn = Math.max(0, gv[0] * n[0] + gv[1] * n[1]);
-    const share = myIn + theirIn > 0.1 ? theirIn / (myIn + theirIn) : 0.5; // 1 = it was all them
-    P.xPush += n[0] * (1 + impact * 0.5 * (0.4 + share));
-    if (Math.abs(n[1]) > 0.3) P.speed = Math.max(0, P.speed + n[1] * impact * 0.45);
-    P.knock(0, clamp(impact / 7, 0.25, 1) * (0.5 + share));
-    AUD.hit(clamp(impact / 9, 0.3, 1), false); AUD.metal(clamp(impact / 10, 0.2, 1));
-    sparks([(h.c1[0] + h.c2[0]) / 2, 0.5, (h.c1[1] + h.c2[1]) / 2], [0, 0, P.speed * 0.5], 8, 2);
-    game.cam.shake = Math.max(game.cam.shake, clamp(impact / 12, 0.2, 0.8));
-    const crashP = impact < 6 ? 0 : clamp((impact - 6) / 7, 0, 0.85) * (P.pitch > 0.25 ? 1.4 : 1) * (0.35 + share);
-    if (Math.random() < crashP) { game.popup('RAMMED OFF!', 'bad'); P.crash('ram', null, [n[0] * (2 + impact * 0.35), 2.2, n[1] * impact * 0.3]); }
-    else if (impact > 3) game.popup(share > 0.5 ? 'RAMMED!' : 'BUMP!', 'nm');
+    for (const [id, g] of this.live()) {
+      if (!this.foe(id)) continue; // teammates ride through each other unless friendly fire is on
+      const gs = g.s, R = 0.62, h = segDist(mine, g.seg()); if (h.d >= R) continue;
+      let n = [h.c1[0] - h.c2[0], h.c1[1] - h.c2[1]]; const nl = Math.hypot(n[0], n[1]);
+      n = nl > 1e-3 ? [n[0] / nl, n[1] / nl] : [P.x >= gs.x ? 1 : -1, 0];
+      P.x = clamp(P.x + n[0] * (R - h.d) * 0.5, ROAD.xMin, ROAD.xMax); // each side pushes itself half the overlap
+      const mv = [P.vx, P.speed * Math.cos(P.yaw)], gv = [gs.vx, gs.speed * Math.cos(gs.yaw)];
+      const vn = (mv[0] - gv[0]) * n[0] + (mv[1] - gv[1]) * n[1];
+      if (vn > -0.4 || (this.ramT.get(id) || 0) > performance.now()) continue;
+      const impact = -vn; this.ramT.set(id, performance.now() + 400);
+      const myIn = Math.max(0, -(mv[0] * n[0] + mv[1] * n[1])), theirIn = Math.max(0, gv[0] * n[0] + gv[1] * n[1]);
+      const share = myIn + theirIn > 0.1 ? theirIn / (myIn + theirIn) : 0.5; // 1 = it was all them
+      P.xPush += n[0] * (1 + impact * 0.5 * (0.4 + share));
+      if (Math.abs(n[1]) > 0.3) P.speed = Math.max(0, P.speed + n[1] * impact * 0.45);
+      P.knock(0, clamp(impact / 7, 0.25, 1) * (0.5 + share));
+      AUD.hit(clamp(impact / 9, 0.3, 1), false); AUD.metal(clamp(impact / 10, 0.2, 1));
+      sparks([(h.c1[0] + h.c2[0]) / 2, 0.5, (h.c1[1] + h.c2[1]) / 2], [0, 0, P.speed * 0.5], 8, 2);
+      game.cam.shake = Math.max(game.cam.shake, clamp(impact / 12, 0.2, 0.8));
+      const crashP = impact < 6 ? 0 : clamp((impact - 6) / 7, 0, 0.85) * (P.pitch > 0.25 ? 1.4 : 1) * (0.35 + share);
+      if (Math.random() < crashP) { game.popup('RAMMED OFF!', 'bad'); P.crash('ram', null, [n[0] * (2 + impact * 0.35), 2.2, n[1] * impact * 0.3]); return; }
+      else if (impact > 3) game.popup(share > 0.5 ? 'RAMMED!' : 'BUMP!', 'nm');
+    }
   },
   // ---------- per-frame ----------
   tick(real, now) {
     if (!this.on || !this.t) return;
     const P = game.player, W = game.world;
-    // phase timers
+    if (this.role === 'guest' && this.hostLostAt && now - this.hostLostAt > 6000) { this.cleanup(); goMenu(); UI.toast('The host left the game'); return; }
     if (this.phase === 'cd') {
       this.cdT -= real;
       this.showCd(this.cdT > 2 ? '3' : this.cdT > 1 ? '2' : this.cdT > 0 ? '1' : 'GO!');
@@ -3673,66 +4119,91 @@ const DUEL = {
       if (this.kickCD === 0 && !this.kickReady) { this.kickReady = true; $('kickhud').classList.add('go'); } else if (this.kickCD > 0) this.kickReady = false;
       if (this.raceT <= 0) this.end();
     } else if (this.phase === 'over') { this.overT += real; if (this.overT > 1.6) $('cd').classList.add('hidden'); this.maybeResults(); }
-    // opponent timeouts (peer-to-peer and local only; the room reports leavers itself)
-    if (this.opp && this.t.kind !== 'room' && now - this.oppAt > 8000) { this.t.opp = null; this.gotOpp(null); }
+    // peer-to-peer guests that go quiet count as gone (the room / connection report leavers too)
+    if (this.role === 'host' && this.t.kind !== 'room') { let ch = false; for (const id of [...this.cards.keys()]) if (this.t.ageOf(id) > 8) { this.t.players.delete(id); ch = true; } if (ch) this.gotCards(this.t.players); }
     if (!this.on) return;
-    // the other rider
-    const o = this.opp, g = this.ghost, show = this.inMatch() && o && o.mid === this.mid && (o.ph === 'cd' || o.ph === 'race' || o.ph === 'over');
-    if (g) {
+    // the other riders
+    const foci = [];
+    for (const [id, g] of this.ghosts) {
+      const c = this.cards.get(id), show = this.inMatch() && c && c.mid === this.mid && (c.ph === 'cd' || c.ph === 'race' || c.ph === 'over') && this.pl.some(r => r[0] === id);
       if (show && !g.vis) g.setVisible(true); else if (!show && g.vis) g.setVisible(false);
-      if (show) g.update(real, o, (now - this.oppAt) / 1000 + 0.05, this.zOff);
+      if (show) { g.update(real, c, this.t.ageOf(id) + 0.05, this.zOff); if (this.role === 'host' && !foci.some(z => Math.abs(z - g.s.z) < 150) && Math.abs(g.s.z - P.z) > 150) foci.push(g.s.z); }
     }
-    // host keeps traffic alive around the guest too
-    W.foci = this.role === 'host' && show ? [g ? g.s.z : P.z] : [];
+    W.foci = this.role === 'host' ? foci : [];
     if (this.inRace()) { this.checkKick(); this.checkRam(real); }
+    if (this.inMatch() && this.isCb()) this.cbTick(real, now);
+    this.distTick();
+    if (this.inMatch() && !this.isCb()) { const el = $('cleanride'), on = this.phase === 'race' && game.state === 'play'; el.classList.toggle('hidden', !on); if (on) { const k = Math.round(this.clean) + ' m · x' + this.cleanMult().toFixed(2); if ($('cr-v').textContent !== k) $('cr-v').textContent = k; } }
     const blink = Math.floor(now / 110) % 2 === 0;
     const meVis = !(P.alive && P.protect > 0 && this.inMatch()) || blink;
-    if (P.bike && P.bike.root.visible !== meVis) { P.bike.root.visible = meVis; game.rider.setVisible(meVis); }
-    if (g && g.vis && g.bike) { const gv = !(o && o.al && o.pr) || blink; if (g.bike.root.visible !== gv) { g.bike.root.visible = gv; g.rider.setVisible(gv); g.vis = true; } }
+    if (!CPLAY.on && P.bike && P.bike.root.visible !== meVis) { P.bike.root.visible = meVis; game.rider.setVisible(meVis); }
+    for (const [id, g] of this.ghosts) if (g.vis && g.bike && !g.wasCop) { const c = this.cards.get(id); const gv = !(c && c.al && c.pr) || blink; if (g.bike.root.visible !== gv) { g.bike.root.visible = gv; g.rider.setVisible(gv); g.vis = true; } }
+    if (this.role === 'host') this.updateRoster();
     this.publish(false, now);
   },
   hud(now) {
-    if (!this.inMatch()) { $('tag').classList.add('hidden'); return; }
-    const o = this.opp, st = this.oppSet();
-    $('db-me').textContent = this.name(); $('db-mesc').textContent = fmt(this.score());
-    $('db-op').textContent = o ? String(o.n || 'Rival').slice(0, 14) : 'Rival';
-    $('db-opsc').textContent = fmt(o ? (o.fin != null ? +o.fin : +o.sc || 0) : 0);
-    $('db-opst').textContent = !o ? 'GONE' : o.al ? '' : 'WIPED';
-    const t = Math.max(0, this.phase === 'cd' ? st.time : this.phase === 'over' ? 0 : this.raceT);
+    if (!this.inMatch()) return;
+    const R = this.rules(), st = this.standings(), me = st.find(s => s.me) || { sc: this.score(), team: 0 };
+    const L = $('db-l'), Rt = $('db-r');
+    if (R.M.teams) {
+      const tot = [0, 0]; for (const s of st) tot[s.team] += s.sc; const mt = me.team, ot = 1 - mt;
+      $('db-me').textContent = R.tn[mt] + ' (you)'; $('db-mesc').textContent = fmt(tot[mt]);
+      $('db-op').textContent = R.tn[ot]; $('db-opsc').textContent = fmt(tot[ot]);
+      L.style.setProperty('--tc', TEAM_COL[mt]); Rt.style.setProperty('--tc', TEAM_COL[ot]); $('db-opst').textContent = '';
+    } else if (R.mode === '1v1') {
+      const o = st.find(s => !s.me);
+      $('db-me').textContent = this.name(); $('db-mesc').textContent = fmt(me.sc);
+      $('db-op').textContent = o ? o.n : 'Rival'; $('db-opsc').textContent = fmt(o ? o.sc : 0);
+      const oc = o && this.cards.get(o.id); $('db-opst').textContent = !o || !o.here ? 'GONE' : oc && !oc.al ? 'WIPED' : '';
+      L.style.removeProperty('--tc'); Rt.style.removeProperty('--tc');
+    } else {
+      const rank = st.findIndex(s => s.me) + 1, lead = st.find(s => !s.me && s.sc === Math.max(...st.filter(x => !x.me).map(x => x.sc)));
+      $('db-me').textContent = `You · #${rank} of ${st.length}`; $('db-mesc').textContent = fmt(me.sc);
+      $('db-op').textContent = rank === 1 ? (st[1] ? '2nd · ' + st[1].n : 'Leader') : 'Leader · ' + st[0].n; $('db-opsc').textContent = fmt(rank === 1 ? (st[1] ? st[1].sc : 0) : st[0].sc);
+      $('db-opst').textContent = ''; L.style.removeProperty('--tc'); Rt.style.removeProperty('--tc');
+    }
+    const t = Math.max(0, this.phase === 'cd' ? R.time : this.phase === 'over' ? 0 : this.raceT);
     $('db-time').textContent = Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+    $('db-mode').textContent = R.M.cb ? (CPLAY.on ? 'COPS & BIKERS · YOU\'RE A COP' : 'COPS & BIKERS · YOU\'RE A BIKER')
+      : R.mode === 'ffa' ? 'FREE-FOR-ALL' : R.M.label.toUpperCase() + (R.M.teams ? ' TEAMS' : ' DUEL');
     $('db-time').parentElement.classList.toggle('low', t < 10 && this.phase === 'race');
-    // kick button: conic cooldown ring
     const kb = $('kickhud');
-    if (st.kick && this.phase === 'race') { kb.style.setProperty('--cd', (this.kickCD / 5).toFixed(3)); kb.classList.toggle('cool', this.kickCD > 0); $('kick-s').textContent = this.kickCD > 0 ? '' : 'Q'; kb.querySelector('b').textContent = this.kickCD > 0 ? this.kickCD.toFixed(1) : 'KICK'; }
-    // name tag over their head
-    const g = this.ghost, tag = $('tag');
-    if (g && g.vis && g.bike) {
-      const h = g.alive ? g.rider.J.head : g.rider.J.pelvis, p = [h[0], h[1] + 0.42, h[2]], m = game.R.vp;
+    if (R.kick && this.phase === 'race') { kb.style.setProperty('--cd', (this.kickCD / 5).toFixed(3)); kb.classList.toggle('cool', this.kickCD > 0); $('kick-s').textContent = this.kickCD > 0 ? '' : 'Q'; kb.querySelector('b').textContent = this.kickCD > 0 ? this.kickCD.toFixed(1) : 'KICK'; }
+    // name tags (with team labels) over everyone else's head
+    const box = $('tags'); this.tagEls = this.tagEls || []; let k = 0; const m = game.R.vp;
+    for (const [id, g] of this.ghosts) {
+      if (!g.vis || !g.bike) continue;
+      const h = g.wasCop ? [g.s.x, 1.7, g.s.z] : g.alive ? g.rider.J.head : g.rider.J.pelvis, p = [h[0], h[1] + 0.42, h[2]];
       const cx = m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12], cy = m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13], cw = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15];
-      const dist = Math.hypot(p[0] - game.cam.pos[0], p[2] - game.cam.pos[2]);
-      if (cw > 0.1 && Math.abs(cx / cw) < 1.1 && Math.abs(cy / cw) < 1.1) {
-        tag.classList.remove('hidden'); $('tag-n').textContent = o ? String(o.n || 'Rival').slice(0, 14) : 'Rival';
-        $('tag-d').textContent = dist > 40 ? Math.round(dist) + ' m' : '';
-        tag.style.transform = `translate(${((cx / cw) * 0.5 + 0.5) * innerWidth}px, ${(1 - ((cy / cw) * 0.5 + 0.5)) * innerHeight}px) translate(-50%,-100%)`;
-      } else tag.classList.add('hidden');
-    } else tag.classList.add('hidden');
+      if (!(cw > 0.1 && Math.abs(cx / cw) < 1.1 && Math.abs(cy / cw) < 1.1)) continue;
+      let el = this.tagEls[k]; if (!el) { el = document.createElement('div'); el.className = 'tag'; el.innerHTML = '<em></em><b></b><small></small>'; box.appendChild(el); this.tagEls[k] = el; }
+      k++; el.style.display = '';
+      const c = this.cards.get(id) || {}, team = this.teamOf(id), dist = Math.hypot(p[0] - game.cam.pos[0], p[2] - game.cam.pos[2]);
+      const wl = R.M.cb && !c.cp ? CPLAY.wantedLeft(id) : 0, wanted = wl > 0 && this.teamOf(id) !== this.teamOf(this.myId());
+      el.classList.toggle('wanted', wanted);
+      el.querySelector('em').textContent = R.M.cb ? (c.cp ? 'COP' : wanted ? (wl >= CB.GRACE ? 'WANTED' : 'WANTED ' + wl.toFixed(1) + 's') : 'BIKER') : R.M.teams ? R.tn[team] : ''; el.querySelector('b').textContent = cleanName(c.n, 14) || 'Rider';
+      el.querySelector('small').textContent = dist > 40 ? Math.round(dist) + ' m' : '';
+      el.style.background = wanted ? '#e01b24' : R.M.teams ? TEAM_COL[team] : 'var(--stop)';
+      el.style.transform = `translate(${((cx / cw) * 0.5 + 0.5) * innerWidth}px, ${(1 - ((cy / cw) * 0.5 + 0.5)) * innerHeight}px) translate(-50%,-100%)`;
+    }
+    for (; k < this.tagEls.length; k++) this.tagEls[k].style.display = 'none';
   },
-  // ---------- publishing our card ----------
+  // ---------- publishing my card (the host's also carries the lobby, the clock phase and the traffic) ----------
   publish(force, now = performance.now()) {
     if (!this.t) return;
-    const rate = this.inMatch() ? 50 : 400;
+    const rate = this.inMatch() ? 50 : 250;
     if (!force && now - this.txT < rate) return;
     this.txT = now;
     const P = game.player, e = SAVE.gear.eq, st = bikeStats(SAVE.bike);
     const c = { r: this.role, n: this.name(), t: ++this.seq, b: SAVE.bike, pt: (SAVE.bikes[SAVE.bike] && SAVE.bikes[SAVE.bike].paint) || 0,
       g: [e.helmet, e.top, e.pants, e.shoes, e.gloves, e.skin], st: [r2(st.top), r2(st.acc)], ph: this.phase === 'connecting' ? 'lobby' : this.phase, mid: this.mid };
-    if (this.role === 'host') c.set = Object.assign({}, this.set);
+    if (this.role === 'host') { c.set = Object.assign({}, this.set); c.tn = this.tn.slice(); c.ro = this.roster.map(r => [r[0], r[1]]); c.pl = this.pl.map(r => r.slice()); }
+    else if (this.tw) c.tw = this.tw;
     if (this.inMatch()) {
-      c.sc = this.score(); c.fin = this.fin; c.pr = P.alive && P.protect > 0 ? 1 : 0; c.al = P.alive && game.state === 'play' ? 1 : 0;
+      c.sc = this.score(); c.fin = this.fin; if (!this.isCb()) c.dm = Math.round(this.distM || 0); c.al = P.alive && game.state === 'play' ? 1 : 0; c.pr = P.alive && P.protect > 0 ? 1 : 0;
       if (c.al) {
         c.p = [r2(P.x), r2(P.z + this.zOff), r3(P.yaw), r3(P.pitch), r3(P.lean), r3(P.steerVis), r2(P.speed), r2(P.vx)];
-        const J = game.rider.J, j = []; for (const n of JOINT_ORDER) { const l = m4pt(P.Minv, J[n]); j.push(r3(l[0]), r3(l[1]), r3(l[2])); }
-        c.j = j;
+        if (!CPLAY.on) { const J = game.rider.J, j = []; for (const n of JOINT_ORDER) { const l = m4pt(P.Minv, J[n]); j.push(r3(l[0]), r3(l[1]), r3(l[2])); } c.j = j; }
       } else if (game.ragIdx && game.verlet.P.length) {
         const V = game.verlet, rag = [];
         for (const n of JOINT_ORDER) { const q = V.P[game.ragIdx[n]].p; rag.push(r2(q[0]), r2(q[1]), r2(q[2] + this.zOff)); }
@@ -3740,16 +4211,381 @@ const DUEL = {
         c.rag = rag;
       }
       if (this.kh) c.kh = this.kh;
-      c.rs = [this.rsSeq, r2(this.rsZ)];
+      if (this.isCb()) {
+        c.td = CPLAY.td; if (this.sb) c.sb = this.sb; if (this.cr) c.cr = this.cr;
+        if (CPLAY.on) { c.cp = 1; const lz = CPLAY.laserState(); if (lz) c.lz = lz; if (CPLAY.sh) c.sh = CPLAY.sh; }
+        else { const wl = this.wantedLeft(now); if (wl > 0) c.wh = Math.round(wl * 10) / 10; } // seconds you can still be shot
+      }
       if (this.role === 'guest' && this.hitCars.length) c.ch = this.hitCars.slice();
-      if (this.role === 'host' && this.opp && this.ghost) {
-        const gz = this.ghost.s.z;
-        let max = 22; c.cars = game.world.carRows(gz - 150, gz + 680, this.zOff, max);
+      if (this.role === 'host') {
+        // the cars around every other rider (merged, nearest first), capped to keep packets small
+        const zs = []; for (const [id, g] of this.ghosts) if (g.vis) zs.push(g.s.z);
+        const rows = new Map(); let max = this.t.kind === 'room' ? 22 : 40;
+        const collect = () => { rows.clear(); const per = Math.max(6, Math.floor(max / Math.max(1, zs.length))); for (const z of zs) for (const r of game.world.carRows(z - 150, z + 680, this.zOff, per)) rows.set(r[0], r); c.cars = [...rows.values()].slice(0, max); };
+        collect();
         // the claude.ai room caps one card at 4 KiB: trim cars until it fits
-        if (this.t.kind === 'room') while (JSON.stringify(c).length > 3900 && max > 4) { max -= 3; c.cars = game.world.carRows(gz - 150, gz + 680, this.zOff, max); }
+        if (this.t.kind === 'room') while (JSON.stringify(c).length > 3900 && max > 4) { max -= 3; collect(); }
       }
     }
     this.t.set(c); this.t.flush(now);
+  },
+};
+
+// ---- 97b_cops.js ----
+// ================= COPS & BIKERS (multiplayer mode) =================
+// Two teams swap sides at halftime. Bikers score with wheelies like normal; cops drive a police car in first
+// person, aim with a scope and fire the same telegraphed laser as the solo cops (track -> lock -> fire).
+// Only biker points count, so a team's score is whatever it earned while it was the bikers.
+// Shots are checked by the biker who was shot at (what YOU see on your screen is what decides a hit), and only
+// a biker who is wheelieing (or dropped it less than CB.GRACE s ago) can be shot down.
+// Cops don't drive: the car tails a biker on its own (TRAIL m back, following their line) and cops never see or hit
+// traffic, so all a cop does is aim and shoot. Bikers still have to dodge the traffic.
+const CB = { TRAIL: 11, TRACK: 0.6, LOCK: 0.85, RELOAD: 3.5, PEN: 750, BOUNTY: 1500, CRASH: 500, GRACE: 3, HIT_R: 0.45, BEHIND: 28, TEAMS: ['Cops', 'Bikers'] };
+const COP_EYE = [0.38, 1.3, -0.28], COP_GUN = [1.05, 1.32, 0.3]; // car-local (+x = driver's side, +z = forward)
+function copMat(x, z, yaw, M = m4()) { return m4compose(M, [x, 0, z], qAxis([0, 1, 0], yaw), [1, 1, 1]); }
+function mkBeam(R, scene, col) { const g = new GB(); g.box(1, 1, 1, col, 4); const n = new Node(g.build(R)); n.manual = true; n.visible = false; n.castShadow = false; n.noCull = true; n.mat = [0, 0, 0, 0.6]; scene.add(n); return n; }
+// distance from point p to the ray o + d*t (t >= 0)
+function rayDist(o, d, p) { const r = vSub(p, o), t = vDot(r, d); if (t < 0) return 1e9; return vLen(vAddS(r, d, -t)); }
+
+const CPLAY = {
+  on: false, scopeT: false, rmb: false, aimT: -1, locked: false, dir: [0, 0, 1], reload: 0, shSeq: 0, sh: null, td: 0,
+  top: 30, steerVis: 0, aimId: null, M: m4(), tracerT: 0, tid: null, hist: [],
+  get scoped() { return this.on && (this.scopeT || this.rmb); },
+  init(R, scene) {
+    const info = game.world.carGeos.police, S = CAR_TYPES.police;
+    const n = this.node = new Node(info.geo); n.mat = [0.3, 1.0, 0.2, 0]; n.setPaint(0x121214, 0xf2f2f2, 0x121214); n.visible = false; scene.add(n);
+    // the inside (only you ever see it): dashboard, door cards, seats, floor
+    const g = new GB(), dz = S.hood - 0.42;
+    g.box(S.W - 0.26, 0.22, 0.55, 0x1b1c1f, 0, m4trs(0, S.belt + 0.0, dz));
+    g.box(0.46, 0.1, 0.2, 0x0f1012, 0, m4trs(COP_EYE[0], S.belt + 0.14, dz - 0.12));
+    g.box(0.22, 0.13, 0.03, 0x1d4a30, 0, m4trs(-0.12, S.belt + 0.17, dz - 0.26, -0.5, 0, 0)); // laptop screen
+    for (const s of [1, -1]) g.box(0.05, 0.5, 2.5, 0x2b2c30, 0, m4trs(s * (S.W / 2 - 0.14), S.belt - 0.18, -0.35));
+    g.box(S.W - 0.3, 0.05, 2.6, 0x202124, 0, m4trs(0, 0.42, -0.35));
+    for (const s of [1, -1]) { g.box(0.5, 0.75, 0.14, 0x1a1a1c, 0, m4trs(s * 0.38, 0.85, -0.95, -0.12, 0, 0)); g.box(0.5, 0.14, 0.55, 0x1a1a1c, 0, m4trs(s * 0.38, 0.55, -0.62)); }
+    g.box(0.1, 0.3, 0.7, 0x151517, 0, m4trs(0, 0.6, -0.4)); // console
+    n.add(new Node(g.build(R)));
+    // steering wheel: turns with your steering
+    const w = new GB();
+    w.torus(0.17, 0.022, 6, 20, 0x111214, 0, m4trs(0, 0, 0, 0, PI / 2, 0));
+    w.box(0.34, 0.035, 0.03, 0x111214, 0); w.box(0.035, 0.17, 0.03, 0x111214, 0, m4trs(0, -0.085, 0)); w.box(0.09, 0.09, 0.05, 0x2a2b2f, 0);
+    w.cyl(0.03, 0.03, 0.35, 8, 0x111214, 0, m4trs(0, 0, 0.18, PI / 2, 0, 0));
+    const wn = this.wheelN = new Node(w.build(R)); wn.pos = [COP_EYE[0], S.belt + 0.02, dz - 0.55]; n.add(wn);
+    this.laser = mkBeam(R, scene, 0xff1010);
+  },
+  // become a cop (or stop being one)
+  enter() {
+    const P = game.player, c = game.cam;
+    this.on = true; this.scopeT = false; this.rmb = false; this.aimT = -1; this.locked = false; this.reload = 1.5; this.sh = null; this.tid = null; this.hist = [];
+    P.trick = null; P.pitch = 0; P.pitchV = 0; P.lean = 0; P.steerVis = 0; P.yaw = 0;
+    this.node.visible = true; if (P.bike) P.bike.root.visible = false; game.rider.setVisible(false);
+    document.body.classList.add('copmode'); document.body.classList.remove('scoped');
+    this.top = DUEL.copTop();
+    c.copLock = true; c.distT = c.minD; c.dist = c.minD; c.yaw = 0; c.pitch = c.defPitch; c.lastInput = -99;
+    INPUT.clearTrick(); INPUT.layoutTouch();
+    if (!this.keysHtml) this.keysHtml = $('keys').innerHTML;
+    $('keys').innerHTML = 'Your car follows a biker for you<br>drag the mouse to aim · <kbd>C</kbd>/right-click scope<br><kbd>Space</kbd>shoot · <kbd>T</kbd>/<kbd>Tab</kbd>follow another biker';
+    game.runT = Math.min(game.runT || 0, 10);
+  },
+  exit() {
+    if (!this.on) return;
+    this.on = false; this.node.visible = false; this.laser.visible = false; this.scopeT = false; this.rmb = false; this.aimT = -1; this.locked = false;
+    document.body.classList.remove('copmode', 'scoped');
+    const c = game.cam; c.copLock = false; c.sensMul = 1; if (c.distT < 1) c.distT = 6.5;
+    const P = game.player; if (P.bike) P.bike.root.visible = true; game.rider.setVisible(true);
+    for (const c of game.world.cars) c.node.visible = true; // traffic is back
+    if (this.keysHtml) $('keys').innerHTML = this.keysHtml;
+    $('xh').className = ''; INPUT.layoutTouch(); AUD.siren(0);
+  },
+  toggleScope() { if (!this.on) return; this.scopeT = !this.scopeT; AUD.click(); },
+  trigger() {
+    if (!this.on || DUEL.phase !== 'race' || DUEL.paused) return;
+    if (this.aimT >= 0) return;
+    if (this.reload > 0) { AUD.deny(); return; }
+    this.aimT = 0; this.locked = false; AUD.beep(880, 0.08);
+  },
+  // ---- which biker your car follows: spread the cops over the bikers; T / Tab / the ⇄ button picks the next one ----
+  bikers() {
+    const D = DUEL, me = D.myId(), mt = D.teamOf(me), out = [];
+    for (const r of D.pl) { if (r[1] === mt) continue; const g = D.ghosts.get(r[0]), c = D.cards.get(r[0]); if (g && g.vis && c && c.mid === D.mid && !c.cp) out.push(r[0]); }
+    return out.sort();
+  },
+  target() {
+    const L = this.bikers(); if (!L.length) { this.tid = null; return null; }
+    if (!this.tid || !L.includes(this.tid)) {
+      const D = DUEL, me = D.myId(), mt = D.teamOf(me), cops = D.pl.filter(r => r[1] === mt).map(r => r[0]).sort();
+      this.tid = L[Math.max(0, cops.indexOf(me)) % L.length]; this.hist = [];
+    }
+    return DUEL.ghosts.get(this.tid);
+  },
+  nextTarget() {
+    if (!this.on) return; const L = this.bikers(); if (L.length < 2) { AUD.deny(); return; }
+    this.tid = L[(L.indexOf(this.tid) + 1) % L.length]; this.hist = []; AUD.click();
+    const c = DUEL.cards.get(this.tid); game.popup('FOLLOWING ' + (cleanName(c && c.n, 14) || 'RIDER').toUpperCase(), 'chip');
+  },
+  // ---- the car drives itself: tails your biker along their line (fixed step) ----
+  step(dt) {
+    const P = game.player; P.lifeT += dt; if (P.protect > 0) P.protect -= dt;
+    const g = this.target(); let v = P.speed;
+    if (DUEL.phase === 'cd') v = 0;
+    else if (!g) v = damp(v, 0, 1, dt);
+    else {
+      const S = g.s, t = performance.now() / 1000;
+      if (S.z - P.z > 220) { P.z = S.z - 45; this.hist = []; } // fell way behind (their respawn etc.): catch up
+      this.hist.push([t, S.x]); while (this.hist.length > 2 && this.hist[0][0] < t - 0.6) this.hist.shift();
+      let tx = S.x; for (const h of this.hist) if (h[0] <= t - 0.4) tx = h[1];
+      const err = (S.z - CB.TRAIL) - P.z, sv = S.speed * Math.cos(S.yaw || 0);
+      v = damp(v, Math.max(0, sv + clamp(err * 1.4, -15, 30)), 3, dt);
+      const xl = ROAD.edge - CAR_TYPES.police.W / 2 - 0.08, nx = damp(P.x, clamp(tx, -xl, xl), 2.6, dt);
+      P.yaw = clamp(Math.atan2(nx - P.x, Math.max(v * dt, 0.01)), -0.35, 0.35); P.vx = (nx - P.x) / dt; P.x = nx;
+    }
+    v = clamp(v, 0, 170);
+    P.z += v * dt; if (g && DUEL.phase !== 'cd' && P.z > g.s.z - 5) P.z = g.s.z - 5;
+    P.dist += v * dt; P.speed = v; P.pitch = 0; P.pitchV = 0; P.lean = 0;
+    this.steerVis = damp(this.steerVis, clamp(-P.yaw * 3, -1, 1), 6, dt);
+  },
+  eye() { const P = game.player; copMat(P.x, P.z, P.yaw, this.M); return m4pt(this.M, COP_EYE); },
+  // ---- every frame, after the camera moved ----
+  frame(dt, now) {
+    if (!this.on) return;
+    const P = game.player, cam = game.cam, n = this.node;
+    n.pos[0] = P.x; n.pos[1] = 0; n.pos[2] = P.z; n.quat = qAxis([0, 1, 0], P.yaw);
+    const bl = Math.floor(now / 170) % 2; n.lights[0] = P.inp.brake ? 1 : 0; n.lights[1] = bl; n.lights[2] = 1 - bl;
+    this.wheelN.quat = qMul(qAxis([1, 0, 0], 0.42), qAxis([0, 0, 1], this.steerVis * 1.7), [0, 0, 0, 1]);
+    document.body.classList.toggle('scoped', this.scoped); cam.sensMul = this.scoped ? 0.3 : 1;
+    if (!DUEL.freeze()) this.reload = Math.max(0, this.reload - dt);
+    for (const c of game.world.cars) c.node.visible = false; // cops don't see traffic (and drive and shoot straight through it)
+    copMat(P.x, P.z, P.yaw, this.M);
+    const gun = m4pt(this.M, COP_GUN), eye = cam.pos, look = vNorm(vSub(cam.target, cam.pos));
+    const tg = this.pick(eye, look); this.aimId = tg ? tg.id : null; this.tg = tg;
+    let want = vNorm(vSub(vAddS(eye, look, tg ? tg.along : 45), gun));
+    if (this.aimT >= 0 && DUEL.phase === 'race') {
+      this.aimT += dt;
+      if (this.aimT < CB.TRACK) { // the laser follows your crosshair (with a little help when it's right on a wanted biker)
+        if (tg && tg.wanted && tg.ang < 0.06) want = vNorm(vLerp(want, vNorm(vSub(tg.p, gun)), 0.35));
+        this.dir = want;
+      } else if (!this.locked) {
+        // lock: freeze the biker's sideways position + height (the beam keeps up with them going forward, like a solo
+        // cop holding your gap), so the way out is to swerve or drop the wheelie
+        this.locked = true; AUD.beep(1320, 0.12);
+        this.lockT = tg && tg.ang < 0.1 ? { id: tg.id, x: tg.p[0], y: tg.p[1] } : null;
+      }
+      if (this.locked && this.lockT) { const g = DUEL.ghosts.get(this.lockT.id); if (g && g.vis && !g.wasCop) { const J = g.rider.J, z = (J.pelvis[2] + J.neck[2]) / 2; this.dir = vNorm(vSub([this.lockT.x, this.lockT.y, Math.max(z, gun[2] + 2)], gun)); } }
+      COP.drawLine(this.laser, gun, this.dir, 70, this.locked ? 0.045 : 0.025);
+      this.laser.visible = !this.locked || Math.floor(this.aimT * 14) % 2 === 0;
+      if (this.aimT >= CB.TRACK + CB.LOCK) this.fire(gun);
+    } else { if (this.aimT >= 0) this.aimT = -1; this.locked = false; this.laser.visible = false; }
+    this.hud(tg);
+  },
+  // the biker nearest your crosshair
+  pick(eye, look) {
+    let best = null;
+    for (const [id, g] of DUEL.ghosts) {
+      const c = DUEL.cards.get(id); if (!g.vis || !g.alive || !c || c.cp || !c.al || c.mid !== DUEL.mid || DUEL.teamOf(id) === DUEL.teamOf(DUEL.myId())) continue;
+      const J = g.rider.J, p = vLerp(J.pelvis, J.neck, 0.4), r = vSub(p, eye), along = vDot(r, look);
+      if (along < 2) continue;
+      const ang = vLen(vAddS(r, look, -along)) / along;
+      if (ang < 0.22 && (!best || ang < best.ang)) best = { id, p, along, ang, wanted: this.wantedLeft(id) > 0, wl: this.wantedLeft(id), n: cleanName(c.n, 14) || 'Rider', d: vLen(r) };
+    }
+    return best;
+  },
+  fire(gun) {
+    const P = game.player, d = this.dir;
+    this.aimT = -1; this.locked = false; this.laser.visible = false; this.reload = CB.RELOAD;
+    AUD.shot(); CPLAY.tracer(gun, d); sparks(gun, [0, 0, P.speed], 6, 1.2); game.cam.shake = Math.max(game.cam.shake, 0.35);
+    const L = this.lockT; this.lockT = null;
+    this.shSeq++; this.sh = [this.shSeq, r2(gun[0]), r2(gun[1]), r2(gun[2] + DUEL.zOff), r3(d[0]), r3(d[1]), r3(d[2]), r2(P.speed * Math.cos(P.yaw)), L ? L.id : '', L ? r2(L.x) : 0, L ? r2(L.y) : 0];
+    DUEL.publish(true);
+  },
+  tracer(o, d) { COP.drawLine(COP.tracer, o, d, 70, 0.05); COP.tracer.visible = true; this.tracerT = 0.1; },
+  // a biker's wanted time as you see it (their card says how long was left when they sent it)
+  wantedLeft(id) { const c = DUEL.cards.get(id); if (!c || !(+c.wh > 0)) return 0; const w = clamp(+c.wh, 0, CB.GRACE); return w >= CB.GRACE ? w : Math.max(0, w - DUEL.t.ageOf(id)); },
+  laserState() { if (this.aimT < 0) return null; const d = this.dir; return [this.locked ? 2 : 1, r3(d[0]), r3(d[1]), r3(d[2])]; },
+  hud(tg) {
+    const xh = $('xh'), cls = (tg && tg.wanted ? 'hot ' : '') + (this.locked ? 'lock' : this.aimT >= 0 ? 'aim' : '');
+    if (xh.className !== cls) xh.className = cls;
+    const t = tg ? (tg.wanted ? 'WANTED · ' + tg.n + (tg.wl < CB.GRACE ? ' · ' + tg.wl.toFixed(1) + 's left' : '') : tg.n + ' · not wanted') + ' · ' + Math.round(tg.d) + ' m' : '';
+    if ($('xh-t').textContent !== t) $('xh-t').textContent = t;
+    const fc = this.tid && DUEL.cards.get(this.tid), fol = fc ? ' · following ' + (cleanName(fc.n, 14) || 'Rider') : '';
+    const st = (this.aimT >= 0 ? (this.locked ? 'LOCKED — FIRING' : 'AIMING… keep the laser on them') : this.reload > 0 ? 'RELOADING ' + this.reload.toFixed(1) + 's' : (isTouch() ? 'READY — tap SHOOT' : 'READY — Space to shoot')) + fol;
+    if ($('cbstat').textContent !== st) $('cbstat').textContent = st;
+    $('cbstat').classList.toggle('ready', this.reload <= 0 && this.aimT < 0);
+    const b = $('t-shoot'); b.style.setProperty('--cd', (this.reload / CB.RELOAD).toFixed(3)); b.classList.toggle('cool', this.reload > 0 || this.aimT >= 0);
+    $('t-scope').classList.toggle('lit', this.scoped);
+  },
+};
+
+// ---------- the other players' police cars ----------
+Ghost.prototype.copUpdate = function (dt, c, age, zOff) {
+  const S = this.s;
+  if (!this.copN) {
+    const info = game.world.carGeos.police; const n = this.copN = new Node(info.geo); n.mat = [0.3, 1.0, 0.2, 0]; n.setPaint(0x121214, 0xf2f2f2, 0x121214); this.scene.add(n);
+    this.copL = mkBeam(this.R, this.scene, 0xff1010); this.copM = m4();
+  }
+  if (!this.wasCop) { this.wasCop = true; this.init = false; }
+  if (this.bike) this.bike.root.visible = false; this.rider.setVisible(false);
+  this.copN.visible = this.vis;
+  const p = c.p.map(v => +v || 0), yaw = clamp(p[2], -1, 1), speed = clamp(p[6], 0, 160), vx = clamp(p[7], -30, 30);
+  const tz = p[1] - zOff + speed * Math.cos(yaw) * age, tx = clamp(p[0] + vx * age, -3.4, 3.4);
+  if (!this.init || Math.abs(tz - S.z) > 14) { S.z = tz; S.x = tx; S.yaw = yaw; this.init = true; }
+  else { S.z += S.speed * Math.cos(S.yaw) * dt; S.z = damp(S.z, tz, 7, dt); S.x = damp(S.x, tx, 9, dt); S.yaw = damp(S.yaw, yaw, 12, dt); }
+  S.speed = speed; S.vx = vx; S.pitch = 0; this.alive = true; this.rag = null;
+  const n = this.copN; n.pos[0] = S.x; n.pos[2] = S.z; n.quat = qAxis([0, 1, 0], S.yaw);
+  const bl = Math.floor(performance.now() / 170) % 2; n.lights[1] = bl; n.lights[2] = 1 - bl;
+  // their laser
+  const lz = Array.isArray(c.lz) ? c.lz : null;
+  if (lz && this.vis) {
+    copMat(S.x, S.z, S.yaw, this.copM); const gun = m4pt(this.copM, COP_GUN), d = vNorm([+lz[1] || 0, +lz[2] || 0, +lz[3] || 1]);
+    this.beam = [gun, d, lz[0] | 0];
+    COP.drawLine(this.copL, gun, d, 70, lz[0] === 2 ? 0.045 : 0.025);
+    this.copL.visible = lz[0] !== 2 || Math.floor(performance.now() / 70) % 2 === 0;
+  } else { this.beam = null; this.copL.visible = false; }
+};
+Ghost.prototype.uncop = function () {
+  if (!this.wasCop) return;
+  this.wasCop = false; this.init = false; this.beam = null;
+  if (this.copN) { this.copN.visible = false; this.copL.visible = false; }
+  if (this.vis && this.bike) { this.bike.root.visible = true; this.rider.setVisible(true); }
+};
+
+// ---- 98_police.js ----
+// ================= POLICE CHASES =================
+// A cop who sees you wheelie U-turns and tails you for 10 s (any wheelie resets the clock). While tailing, it
+// aims a red laser at you, locks it a moment before firing, then shoots along that exact line. Hit = ragdoll.
+const COP = {
+  car: null, phase: 'idle', // idle | pass | turn | chase | leave
+  timer: 0, aimT: -1, nextShot: 0, dir: null, laser: null, tracer: null, tracerT: 0, hist: [], turnT: 0,
+  CHASE: 10, AIM: 1.85, LOCK: 0.7, TRAIL: 7.5, // aim: track 0.7 s, then the laser is frozen for 1.15 s before the shot
+  init(R, scene) {
+    const mk = (col) => { const g = new GB(); g.box(1, 1, 1, col, 4); const n = new Node(g.build(R)); n.manual = true; n.visible = false; n.castShadow = false; n.noCull = true; n.mat = [0, 0, 0, 0.6]; scene.add(n); return n; };
+    this.laser = mk(0xff1010); this.tracer = mk(0xffd24a); this.scene = scene;
+  },
+  on() { return this.phase === 'pass' || this.phase === 'turn' || this.phase === 'chase'; },
+  reset() {
+    if (this.car) this.scene.remove(this.car.node);
+    this.car = null; this.phase = 'idle'; this.warn(null); this.aimT = -1; this.tracerT = 0; this.hist.length = 0;
+    if (this.laser) { this.laser.visible = false; this.tracer.visible = false; }
+    $('chase').classList.add('hidden'); document.body.classList.remove('chased'); AUD.siren(0);
+    this.release(false);
+  },
+  // chase over: traffic comes back (already on the road ahead, not just at the horizon) and the camera unlocks
+  release(seed) {
+    const W = game.world, cam = game.cam;
+    if (W.chaseThin) { W.chaseThin = false; if (seed) { const P = game.player; W.seedTraffic(P.z + 60, P, 44); } } // back to normal density right away
+    if (cam.chaseLock) { cam.chaseLock = false; if (this.camPrev != null) cam.distT = this.camPrev; this.camPrev = null; }
+  },
+  // a passing cop who sees you wheelie starts a chase
+  detect(P, W) {
+    if (this.phase !== 'idle' || DUEL.on || !P.alive || P.pitch < 8 * DEG) return;
+    for (const c of W.cars) {
+      if (!c.police || c.hit || c.dir > 0 || c.remote) continue;
+      const dz = c.z - P.z; if (dz > 60 || dz < -18 || Math.abs(c.x - P.x) > 9) continue;
+      W.cars.splice(W.cars.indexOf(c), 1); // the cop leaves normal traffic
+      this.car = c; c.ot = null; c.blink = 0; this.phase = dz > -4 ? 'pass' : 'turn'; this.turnT = 0; c.yaw = PI;
+      this.timer = this.CHASE; this.nextShot = rand(2.2, 3.2); this.aimT = -1; this.hist.length = 0;
+      $('chase').classList.remove('hidden'); document.body.classList.add('chased');
+      game.popup('COPS SAW THAT!', 'bad'); AUD.horn(true); this.warn(null);
+      // thin civilian traffic to roughly a quarter while the chase is on: keep every 4th car ahead
+      W.chaseThin = true; let k = 0;
+      for (const o of W.cars.filter(o => o.z > P.z - 4).sort((a, b) => a.z - b.z)) if (k++ % 4 !== 1) { W.scene.remove(o.node); W.cars.splice(W.cars.indexOf(o), 1); }
+      // third person (locked) so you can see the cop and its laser behind you
+      const cam = game.cam; this.camPrev = cam.distT; cam.chaseLock = true; cam.distT = Math.max(cam.distT, 11); cam.yaw = 0;
+      return;
+    }
+  },
+  // early warning: nearest cop heading your way (before it can see you), with a live distance
+  scan(P, W) {
+    if (DUEL.on || !P.alive) { this.warn(null); return; }
+    let best = null;
+    for (const c of W.cars) { if (!c.police || c.hit || c.dir > 0 || c.remote) continue; const dz = c.z - P.z; if (dz > -6 && dz < 320 && (!best || dz < best)) best = dz; }
+    this.warn(best);
+  },
+  warn(dz) {
+    const el = $('copwarn');
+    if (dz == null) { if (!el.classList.contains('hidden')) { el.classList.add('hidden'); document.body.classList.remove('copwarn'); } return; }
+    if (el.classList.contains('hidden')) { el.classList.remove('hidden'); document.body.classList.add('copwarn'); AUD.beep(660, 0.1); }
+    const m = SAVE.settings.units === 'kmh' ? Math.max(0, Math.round(dz)) + ' m' : Math.max(0, Math.round(dz * 3.281)) + ' ft';
+    $('cw-d').textContent = dz < 2 ? 'PASSING' : m;
+    el.classList.toggle('hot', game.player.pitch > 8 * DEG);
+  },
+  muzzle(c) { return [c.x + 0.55, 1.38, c.z + 0.9]; }, // driver's window, gun out
+  update(dt, P, W) {
+    if (this.tracerT > 0) { this.tracerT -= dt; if (this.tracerT <= 0) this.tracer.visible = false; }
+    if (this.phase === 'idle') { if (game.state === 'play') { this.scan(P, W); this.detect(P, W); } else this.warn(null); return; }
+    const c = this.car, t = performance.now() / 1000, bl = Math.floor(t * 6) % 2;
+    const alive = P.alive && game.state === 'play';
+    if (!alive && this.phase !== 'leave') this.drop(false);
+    // keep a short history of where the rider was, so the cop follows your line instead of cutting through cars
+    this.hist.push([t, P.x]); while (this.hist.length > 2 && this.hist[0][0] < t - 1) this.hist.shift();
+    if (this.phase === 'pass') { // still coming at you: brake hard, then turn once past
+      c.z -= c.v * dt;
+      if (c.z < P.z - 5) { this.phase = 'turn'; this.turnT = 0; }
+    } else if (this.phase === 'turn') { // handbrake U-turn
+      this.turnT += dt; c.v = Math.max(0, c.v - 18 * dt); c.z -= c.v * dt;
+      c.yaw = PI * (1 - sstep(0, 1, this.turnT / 1.0)); c.x = damp(c.x, clamp(P.x, -2.4, 2.4), 2, dt);
+      if (this.turnT >= 1.0) { this.phase = 'chase'; c.yaw = 0; c.v = 6; }
+    } else if (this.phase === 'chase' || this.phase === 'leave') {
+      const pv = P.alive ? P.speed * Math.cos(P.yaw) : 0;
+      if (this.phase === 'chase') {
+        const err = (P.z - this.TRAIL) - c.z;
+        c.v = damp(c.v, Math.max(0, pv + clamp(err * 1.4, -12, 22)), 3, dt);
+      } else c.v = damp(c.v, Math.max(0, pv - 14), 1.2, dt);
+      c.z += c.v * dt; if (this.phase === 'chase' && c.z > P.z - 5) c.z = P.z - 5;
+      // steer: your line from ~0.5 s ago, around any car about to be in the way
+      let tx = P.x; for (const h of this.hist) if (h[0] <= t - 0.5) tx = h[1];
+      for (const o of W.cars) { const ahead = o.z - c.z; if (ahead > 0 && ahead < 22 + o.L / 2 && Math.abs(o.x - tx) < (o.W + c.W) / 2 + 0.3) { const s = o.x > 0 ? -1 : 1; tx = o.x + s * ((o.W + c.W) / 2 + 0.5); } }
+      const nx = damp(c.x, clamp(tx, -3.45 + c.W / 2, 3.45 - c.W / 2), 2.6, dt);
+      c.yaw = clamp(Math.atan2(nx - c.x, Math.max(c.v * dt, 0.01)), -0.35, 0.35); c.x = nx;
+      if (this.phase === 'leave' && (P.z - c.z > 170 || (!P.alive && c.v < 0.3 && t - this.leftAt > 8))) { this.reset(); return; }
+    }
+    // looks + siren
+    const n = c.node; n.pos[0] = c.x; n.pos[2] = c.z; n.quat = qAxis([0, 1, 0], c.yaw);
+    n.lights[0] = c.v < 3 ? 1 : 0; const lit = this.phase !== 'leave'; n.lights[1] = lit ? bl : 0; n.lights[2] = lit ? 1 - bl : 0;
+    AUD.siren(lit ? clamp(1 - Math.abs(P.z - c.z) / 120, 0.2, 1) : 0);
+    if (this.phase !== 'chase' && this.phase !== 'pass' && this.phase !== 'turn') { this.laser.visible = false; return; }
+    // ---- 10 s chase clock: any wheelie puts it back to 10
+    if (P.pitch > 8 * DEG || this.phase !== 'chase') this.timer = this.CHASE; else this.timer -= dt; // clock runs once it's on your tail
+    if (this.timer <= 0) { this.drop(true); return; }
+    // ---- shooting: aim (laser follows you) -> lock (laser freezes + flashes) -> fire along the locked line
+    if (this.phase !== 'chase') return;
+    if (this.aimT < 0) { this.nextShot -= dt; if (this.nextShot <= 0 && P.z - c.z < 30) { this.aimT = 0; AUD.beep(880, 0.08); } }
+    if (this.aimT >= 0) {
+      this.aimT += dt;
+      const m = this.muzzle(c), J = game.rider.J, body = vLerp(J.pelvis, J.neck, 0.4);
+      if (this.aimT < this.LOCK || !this.dir) this.dir = vNorm(vSub(body, m));
+      else if (!this.locked) { this.locked = true; AUD.beep(1320, 0.12); }
+      this.drawLine(this.laser, m, this.dir, 60, this.locked ? 0.045 : 0.025);
+      this.laser.visible = !this.locked || Math.floor(this.aimT * 14) % 2 === 0;
+      if (this.aimT >= this.AIM) this.fire(P, c, m);
+    }
+  },
+  drawLine(node, from, dir, len, w) {
+    const up = Math.abs(dir[1]) < 0.95 ? [0, 1, 0] : [1, 0, 0], x = vScl(vNorm(vCross(up, dir)), w), y = vScl(vNorm(vCross(dir, x)), w);
+    m4basis(node.local, x, y, vScl(dir, len), vAddS(from, dir, len / 2));
+  },
+  fire(P, c, m) {
+    const d = this.dir; this.aimT = -1; this.locked = false; this.laser.visible = false; this.nextShot = rand(2.6, 4.2);
+    AUD.shot(); this.drawLine(this.tracer, m, d, 60, 0.05); this.tracer.visible = true; this.tracerT = 0.09;
+    sparks(m, [0, 0, c.v], 5, 1.2);
+    // did the locked line pass through the rider (or the bike)?
+    const J = game.rider.J, pts = [J.pelvis, J.neck, J.head, vLerp(J.pelvis, J.neck, 0.5), P.wpt([0, P.G.r, P.G.wb * 0.5])];
+    let hit = false;
+    for (const p of pts) { const r = vSub(p, m), along = vDot(r, d); if (along < 0) continue; const off = vLen(vAddS(r, d, -along)); if (off < 0.42) { hit = true; break; } }
+    if (!hit || !P.alive) { game.popup('MISSED YOU!', 'nm'); return; }
+    game.popup('SHOT DOWN!', 'bad'); game.cam.shake = 1;
+    P.crash('shot', null, [d[0] * 6, 2.4, d[2] * 6]);
+  },
+  drop(escaped) {
+    if (this.phase === 'leave' || this.phase === 'idle') return;
+    this.phase = 'leave'; this.leftAt = performance.now() / 1000; this.aimT = -1; this.locked = false; this.laser.visible = false;
+    $('chase').classList.add('hidden'); document.body.classList.remove('chased');
+    this.release(true);
+    if (escaped) { game.popup('LOST THE COPS +50 TOKENS', 'chip'); game.addTokens(50, true); }
+  },
+  hud() {
+    if (!this.on() || game.state !== 'play') return;
+    $('ch-t').textContent = Math.max(0, this.timer).toFixed(1);
+    const aiming = this.aimT >= 0; $('chase').classList.toggle('aim', aiming);
+    $('ch-s').textContent = aiming ? (this.locked ? 'LOCKED ON — SWERVE NOW!' : 'COP IS AIMING — WATCH THE RED LINE') : 'Wheelie resets the clock';
   },
 };
 
@@ -3810,6 +4646,8 @@ const game = {
     spawnCrash(this, type, car, push);
     AUD.crash(); AUD.silence(); this.cam.shake = 1.2;
     if (car) DUEL.noteCarHit(car);
+    if (type !== 'shot') DUEL.bikerCrashed();
+    DUEL.cleanReset();
     if (car) { car.hit = true; AUD.horn(true); AUD.hit(clamp(Math.abs(P.speed - car.v * car.dir) / 25, 0.6, 1), true); this.bodyT = 0.15; }
     this.state = 'crashed'; this.crashT = 0; this.crashAt = performance.now(); this.slow = DUEL.inMatch() ? 0 : 1.0; // no slow-mo online: the other rider keeps going
     $('hud').classList.add('crashed'); UI.hide('touch');
@@ -3828,9 +4666,10 @@ function boot() {
   game.world = new World(R, scene);
   game.rider = new Rider(R, scene); game.rider.setGear(equippedGear());
   game.player = new Player(game); game.player.setBike(SAVE.bike);
+  COP.init(R, scene); CPLAY.init(R, scene);
   game.verlet = new Verlet();
   const cam = game.cam = new CamCtl(); cam.onFP = fp => game.rider.setFirstPerson(fp);
-  INPUT.init(canvas, cam, onEdge);
+  INPUT.init(canvas, cam, onEdge); INPUT.applyWheelMode();
   for (const ev of ['touchend', 'click', 'keydown']) document.addEventListener(ev, () => AUD.init(), { passive: true });
   AUD.vol = SAVE.settings.vol;
   game.world.reset(0); game.world.menuMode = true;
@@ -3849,15 +4688,19 @@ function applyGfx() {
   const R = game.R; let g = SAVE.settings.gfx;
   if (g === 'auto') g = (matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 1) ? 'medium' : 'high';
   game.gfx = g;
-  const dpr = window.devicePixelRatio || 1;
-  game.dprMax = g === 'high' ? Math.min(dpr, 2) : g === 'medium' ? Math.min(dpr, 1.5) : Math.min(dpr, 1);
+  game.dprCap = g === 'high' ? 3 : g === 'medium' ? 2 : 1;
+  game.pxBudget = g === 'high' ? 4.2e6 : g === 'medium' ? 2.6e6 : 1.2e6;
+  game.scaleLock = false; game.scaleTry = null;
   R.shadowOn = g !== 'low'; R.setShadowSize(g === 'high' ? 2048 : 1024);
   game.cam.shadowRange = g === 'high' ? 34 : 26;
   game.renderScale = 1; resize();
 }
 function resize() {
   const R = game.R; if (!R) return;
-  const s = game.dprMax * game.renderScale;
+  // sharpness: up to the screen's own pixel density, limited by a pixel budget (small phone screens get full sharpness)
+  const dpr = window.devicePixelRatio || 1, area = Math.max(1, innerWidth * innerHeight);
+  game.dprMax = Math.max(1, Math.min(dpr, game.dprCap || 2, Math.sqrt((game.pxBudget || 2.6e6) / area)));
+  const s = Math.max(Math.min(1, game.dprMax), game.dprMax * game.renderScale);
   R.resize(Math.max(1, Math.round(innerWidth * s)), Math.max(1, Math.round(innerHeight * s)));
   INPUT.layoutTouch();
 }
@@ -3868,6 +4711,9 @@ function onEdge(e, arg) {
   if (e === 'pause') { if (DUEL.inMatch()) { if (DUEL.paused) resume(); else pause(); } else if (st === 'play') pause(); else if (st === 'paused') resume(); }
   if (e === 'respawn' && st === 'crashed' && !DUEL.inMatch()) respawn();
   if (e === 'kick') DUEL.tryKick();
+  if (e === 'shoot') CPLAY.trigger();
+  if (e === 'scope') CPLAY.toggleScope();
+  if (e === 'target') CPLAY.nextTarget();
 }
 // ---------- state transitions ----------
 function setHUD(on) {
@@ -3877,6 +4723,7 @@ function setHUD(on) {
 }
 function goMenu(keepDuel) {
   if (!keepDuel && DUEL.on) DUEL.cleanup();
+  COP.reset(); CPLAY.exit();
   const P = game.player;
   if (game.state === 'play' || game.state === 'paused') { SAVE.stats.best = Math.max(SAVE.stats.best, game.runPts); storeSave(); }
   game.state = 'menu'; game.world.menuMode = true;
@@ -3909,7 +4756,7 @@ function startRun() {
   if (P.def.id !== SAVE.bike) P.setBike(SAVE.bike);
   P.refreshStats();
   P.reset(P.z, ROAD.lanes[0], 0);
-  clearCarsNear(P.z, 30, 160);
+  COP.reset(); clearCarsNear(P.z, 30, 160); W.seedTraffic(P.z, P);
   game.runPts = 0; game.runTokens = 0; game.runLongest = 0; game.runTop = 0; game.runT = 0; game.lost = 0;
   const c = game.cam; c.yaw = 0; c.pitch = c.defPitch; c.distT = c.fp ? c.distT : 6.5; c.lastInput = -99;
   UI.buildGauge(P);
@@ -3922,7 +4769,7 @@ function respawn() {
   z += 6;
   V.clear(); W.obstacles.length = 0; game.rider.setVisible(true);
   const lane = ROAD.lanes[randi(0, 1)];
-  clearCarsNear(z, 45, 170);
+  COP.reset(); clearCarsNear(z, 45, 170); game.world.seedTraffic(z, P);
   P.setBike(SAVE.bike); P.reset(z, lane, Math.min(P.st.top * 0.35, 11));
   game.runPts = 0; game.runTokens = 0; game.runLongest = 0; game.runTop = 0; game.lost = 0;
   UI.buildGauge(P);
@@ -3988,6 +4835,8 @@ function bindUI() {
   click('lb-start', () => DUEL.start());
   click('lb-leave', () => DUEL.leave());
   $('lb-set').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { AUD.click(); DUEL.lobbyClick(b); } });
+  $('lb-roster').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { AUD.click(); DUEL.lobbyClick(b); } });
+  for (const i of [0, 1]) $('lb-tn' + (i + 1)).addEventListener('input', e => DUEL.teamName(i, e.target.value));
   click('rs-again', () => DUEL.start()); click('rs-lobby', () => DUEL.backToLobby()); click('rs-leave', () => DUEL.leave()); click('b-custom', goCustom); click('b-settings', () => { UI.prevScreen = 'menu'; UI.renderSettings(); UI.only(['settings']); });
   click('b-help', () => { game.helpThenPlay = false; UI.only(['help']); });
   click('help-ok', () => { if (game.helpThenPlay) { game.helpThenPlay = false; startRun(); } else goMenu(); });
@@ -4026,6 +4875,7 @@ function bindUI() {
     if (b.id === 'set-reset') { UI.confirm('Reset progress?', 'This wipes your tokens, bikes, upgrades and gear on this device.', () => { const s = SAVE.settings; SAVE = defaultSave(); SAVE.settings = s; SAVE.seenHelp = true; storeSave(); game.player.setBike('bmx'); game.rider.setGear(equippedGear()); UI.toast('Progress reset'); UI.menuInfo(); }); return; }
     const k = b.dataset.set; if (!k) return; let v = b.dataset.val; if (v === 'true') v = true; if (v === 'false') v = false;
     SAVE.settings[k] = v; storeSave();
+    if (k === 'wheelCtl' || k === 'wheelSide') INPUT.applyWheelMode();
     if (k === 'gfx') applyGfx(); if (k === 'showFps') $('fps').classList.toggle('hidden', !v);
     UI.renderSettings();
   });
@@ -4040,7 +4890,7 @@ function bindUI() {
 const STEP = 1 / 120;
 let acc = 0;
 const boxes = [];
-const ghostBox = { ghost: true, x: 0, z: 0, W: 0.8, L: 2, H: 1.3, v: 0, dir: 1 };
+const ghostBoxes = Array.from({ length: 12 }, () => ({ ghost: true, x: 0, z: 0, W: 0.8, L: 2, H: 1.3, v: 0, dir: 1 }));
 function loop(now) {
   requestAnimationFrame(loop);
   const real = Math.min(0.05, (now - game.last) / 1000); game.last = now;
@@ -4055,9 +4905,9 @@ function loop(now) {
     acc += dt; let n = 0;
     W.allBoxes(boxes);
     // online: your ragdoll can slam into the other rider's bike too
-    if (DUEL.inMatch() && DUEL.oppSet().col && DUEL.ghostLive()) { const g = DUEL.ghost.s, wb = DUEL.ghost.G.wb; ghostBox.x = g.x + Math.sin(g.yaw) * wb / 2; ghostBox.z = g.z + Math.cos(g.yaw) * wb / 2; ghostBox.L = wb + 0.5; ghostBox.v = g.speed * Math.cos(g.yaw); boxes.push(ghostBox); }
+    if (DUEL.inMatch() && DUEL.rules().col) { let k = 0; for (const [id, gh] of DUEL.live()) { if (!DUEL.foe(id) || k >= ghostBoxes.length) continue; const g = gh.s, wb = gh.G.wb, bx = ghostBoxes[k++]; bx.x = g.x + Math.sin(g.yaw) * wb / 2; bx.z = g.z + Math.cos(g.yaw) * wb / 2; bx.L = wb + 0.5; bx.v = g.speed * Math.cos(g.yaw); boxes.push(bx); } }
     while (acc >= STEP && n < 10) {
-      if (st === 'play') P.step(STEP);
+      if (st === 'play') { if (CPLAY.on) CPLAY.step(STEP); else P.step(STEP); }
       if (game.state === 'crashed') V.step(STEP, boxes);
       acc -= STEP; n++;
     }
@@ -4070,14 +4920,16 @@ function loop(now) {
     if (pel.p[0] < ROAD.edge) W.obstacles.push({ x: pel.p[0], z: pel.p[2], w: 0.9, v: (pel.p[2] - pel.o[2]) / STEP });
     if (bk.p[0] < ROAD.edge) W.obstacles.push({ x: bk.p[0], z: bk.p[2] + 0.6, w: 1.1, v: (bk.p[2] - bk.o[2]) / STEP });
   }
-  if (DUEL.role === 'host' && DUEL.inMatch() && DUEL.ghost && DUEL.ghost.vis && !DUEL.ghost.alive && DUEL.ghost.rag) { const R = DUEL.ghost.rag; if (R[6] < ROAD.edge) W.obstacles.push({ x: R[6], z: R[8], w: 0.9, v: 0 }); if (R[45] < ROAD.edge) W.obstacles.push({ x: R[45], z: R[47] + 0.6, w: 1.1, v: 0 }); }
+  if (DUEL.role === 'host' && DUEL.inMatch()) for (const gh of DUEL.ghosts.values()) { if (!gh.vis || gh.alive || !gh.rag) continue; const R = gh.rag; if (R[6] < ROAD.edge) W.obstacles.push({ x: R[6], z: R[8], w: 0.9, v: 0 }); if (R[45] < ROAD.edge) W.obstacles.push({ x: R[45], z: R[47] + 0.6, w: 1.1, v: 0 }); }
   // focus
   let focusZ = P.z;
   if (game.state === 'crashed' && game.ragIdx) focusZ = V.P[game.ragIdx.pelvis].p[2];
   if (sim) W.update(dt, focusZ, game.state === 'play' ? P : null, game.state === 'play');
+  if ((game.state === 'play' || game.state === 'crashed') && !DUEL.on) COP.update(dt, P, W);
   // menu traffic: keep lane 0 free near the showroom bike
   if (st === 'menu' || st === 'custom') for (const c of W.cars) if (c.lane === 0 && c.laneT >= 1 && c.blink === 0 && c.z > P.z + 60) { c.tLane = 1; c.fromX = c.bx; c.laneT = 0; c.blink = 1; }
-  if (game.state === 'play') {
+  if (game.state === 'play' && CPLAY.on) { game.runTop = Math.max(game.runTop, P.speed); }
+  else if (game.state === 'play') {
     P.updateVisual(dt);
     game.runTop = Math.max(game.runTop, P.speed); if (P.speed > SAVE.stats.topSpeed) SAVE.stats.topSpeed = P.speed;
     // near misses
@@ -4131,8 +4983,11 @@ function loop(now) {
   PARTS.update(dt);
   // camera
   const subj = { focus: [P.x, 1.25, P.z + 0.6], eye: null, bikePitch: 0, lean: 0, speed: P.speed, mode: 'ride' };
-  if (game.state === 'play' || st === 'paused') {
-    const h = game.rider.J.head, hf = game.rider.headFwd; subj.eye = [h[0] + hf[0] * 0.12, h[1] + 0.04 + hf[1] * 0.12, h[2] + hf[2] * 0.12];
+  if (CPLAY.on && (game.state === 'play' || st === 'paused')) { // police car: driver's seat, scope narrows the view
+    subj.eye = CPLAY.eye(); subj.bikeYaw = P.yaw; subj.fpTilt = 0.07; subj.fovT = CPLAY.scoped ? 24 : 78 + clamp((P.speed - 15) / 60, 0, 1) * 10;
+    subj.focus = [P.x, 1.3, P.z]; subj.mode = 'cop'; // your view stays where you aimed it
+  } else if (game.state === 'play' || st === 'paused') {
+    const h = game.rider.J.head, hf = game.rider.headFwd; subj.eye = [h[0] - hf[0] * 0.12, h[1] + 0.13 - hf[1] * 0.12, h[2] - hf[2] * 0.12]; // first person sits a touch behind/above the head so your arms and bars are in view
     subj.bikePitch = P.pitch; subj.lean = P.lean; subj.bikeYaw = P.yaw; subj.focus[1] = 1.2 + (P.pw.seatStand || 0) * 0.35;
   } else if (game.state === 'crashed') {
     const pel = V.P[game.ragIdx.pelvis].p; subj.focus = [pel[0], pel[1] + 0.4, pel[2]]; subj.mode = 'rag'; subj.speed = 0;
@@ -4151,29 +5006,40 @@ function loop(now) {
   // rebase far coordinates
   if (focusZ > REBASE) {
     const s = REBASE; P.z -= s; W.rebase(s); V.shift(s); PARTS.shift(s); cam.sm[2] -= s; cam.pos[2] -= s; cam.target[2] -= s;
-    DUEL.zOff += s; if (DUEL.ghost) { DUEL.ghost.s.z -= s; if (DUEL.ghost.rag) for (let i = 2; i < 69; i += 3) DUEL.ghost.rag[i] -= s; }
+    if (COP.car) COP.car.z -= s;
+    DUEL.zOff += s; for (const gh of DUEL.ghosts.values()) { gh.s.z -= s; if (gh.rag) for (let i = 2; i < 69; i += 3) gh.rag[i] -= s; }
     for (const o of W.obstacles) o.z -= s;
   }
+  CPLAY.frame(real, now);
   // audio
-  const k = P.def.sound;
-  AUD.update({ kind: k, speed: P.alive ? P.speed : 0, top: P.st.top, throttle: P.thr || 0, pedal: (P.thr || 0) > 0.1, scrape: P.scraping ? 1 : 0, drag: P.footTouch ? 1 : 0, smoke: P.burn > 0.5 ? 1 : 0, active: game.state === 'play', wheelie: P.pitch > 0.1, idle: P.def.idle || 30, rev: P.def.rev || 150 }, real);
+  const k = CPLAY.on ? 'twin' : P.def.sound;
+  if (CPLAY.on) AUD.update({ kind: 'twin', speed: P.speed, top: CPLAY.top * 1.6, throttle: 0.4, pedal: false, scrape: 0, drag: 0, smoke: 0, active: game.state === 'play', wheelie: false, idle: 16, rev: 85 }, real);
+  else AUD.update({ kind: k, speed: P.alive ? P.speed : 0, top: P.st.top, throttle: P.thr || 0, pedal: (P.thr || 0) > 0.1, scrape: P.scraping ? 1 : 0, drag: P.footTouch ? 1 : 0, smoke: P.burn > 0.5 ? 1 : 0, active: game.state === 'play', wheelie: P.pitch > 0.1, idle: P.def.idle || 30, rev: P.def.rev || 150 }, real);
   // render
   game.R.time = now / 1000;
   game.R.render(game.scene, cam, PARTS);
   if (game.state === 'play') UI.hud(P, game);
   if (DUEL.inMatch()) DUEL.hud(now);
+  COP.hud();
   // fps + adaptive resolution
   game.fpsT += real; game.fpsN++;
   if (game.fpsT > 0.5) {
     game.fps = game.fpsN / game.fpsT; game.fpsT = 0; game.fpsN = 0;
     if (SAVE.settings.showFps) $('fps').textContent = Math.round(game.fps) + ' fps · ' + game.R.stats.calls + ' draws · ' + game.R.canvas.width + 'x' + game.R.canvas.height;
     if (SAVE.settings.gfx === 'auto') {
-      if (game.fps < 42) game.lowT += 0.5; else game.lowT = Math.max(0, game.lowT - 0.25);
-      if (game.lowT > 3 && game.renderScale > 0.6) { game.renderScale -= 0.15; game.lowT = 0; resize(); }
+      // only lower resolution if it actually helps: a phone in Low Power Mode is locked to 30 fps no matter what
+      const T = game.scaleTry;
+      if (T) { T.t += 0.5; if (T.t >= 3) { if (game.fps < T.fps + 4) { game.renderScale = T.from; game.scaleLock = true; resize(); } game.scaleTry = null; game.lowT = 0; } }
+      else if (game.state === 'play') {
+        if (game.fps < 42) game.lowT += 0.5; else game.lowT = Math.max(0, game.lowT - 0.25);
+        if (game.fps > 57) game.highT = (game.highT || 0) + 0.5; else game.highT = 0;
+        if (!game.scaleLock && game.lowT > 3 && game.renderScale > 0.7) { game.scaleTry = { from: game.renderScale, fps: game.fps, t: 0 }; game.renderScale -= 0.15; game.lowT = 0; resize(); }
+        else if (game.highT > 6 && game.renderScale < 1) { game.renderScale = Math.min(1, game.renderScale + 0.15); game.highT = 0; resize(); }
+      }
     }
   }
 }
-window.__wc = { game, SAVE: () => SAVE, INPUT, UI, N3: Node, qAxis, AUD, DUEL, setNet: k => { NET_FORCE = k; } };
+window.__wc = { game, SAVE: () => SAVE, INPUT, UI, N3: Node, qAxis, AUD, DUEL, COP, CPLAY, CB, setNet: k => { NET_FORCE = k; } };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 
 })();
