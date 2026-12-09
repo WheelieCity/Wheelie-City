@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Wheelie City">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAKk0lEQVR42u2deVRU1x3H7zy2gUEWEZEIohBJBBU1ImAqasqRo4lVDqYopbGtcSkSpW7RGs3xxOJWYghqjMtpjIobBWKIJZqIG0s1irKj7CCOICAw7ML0D09zRue98c0CzNz3/f7Feb/37gz3fub3+93l3SuSrJxKIIhNDKoAAhwQ4IAABwQ4IMABAQ4IcECAA6Jdxn1RqGxfGmq2/2UZ8bZuCxTpcPgcTFBGiQ7gABO0UsKADIqlZeto7jmABfUuhAEZcCG6hANkCIQPBmSAD93kHPxL13mfG+r/plEDDj4fDyYMghKezWSst8NzkDYNoZPoz+iER5BhWH1XnugwIAN89NUIKcjA8DnIECIfDAY20K/RveeA26DeeWAlGKQpHIgpQo4sDGIKIgvCCgQ4IMABAQ4IcECAAwIcEOCAAAcEOCAIcECAAwIcEOCAAAcEOCDAAQEOCHBAgpOx4hLTs79c/Ms324hGC1N9oj7IqylRvJK67rD3SA/lZysbpB5bg1/5EWG+cw6GbWY1BR1Yeyk/U/k61yeqpQNXzm6Ij2E19Wn5WlYXlzT7zs+fesFz+Ll5afYNmttlBY/K8FOjOaw42zoMtxmqQSmZZbm98l7UJuU5h5/beE3gKMlGVQoADldN4EgvBRzwHGzq7nl2uzwfVUn/xvhjh7sNEktaOlr5F3G36n57d6c+/5NaJvwDXr6+eA5GxEwZ5alewoGYQmtYKZSWa5l2ZCAbpRWO2J9PaZl2ZMBz0ArHpYL/vnRp8khPY8aI5/MldVV1LY2oRzrhqHlaV1H/SPGSxFTs5ezOO6bkoBJp7soqxwVf3mlHRsk9VCLNXdmMkuyF3oGKV6e6jd+feoZfwqG25xgxeFg/bxjE/xOTs68vPLRR38ofSM+RVnxXyXOM4/Nwvazp/uMK/MJoDitFjysaWpsUrzpY2Y0aMpzHfBsSDtrhkMvlmaW5GnRokXAIYm5FuZn5DIVh+EsQcChPq059lefo6O7KqixCDdI/8ZZVUdje3WluYvarwd3BxdbCSsWTdyoLunq6SZ9NU6lYJoiJt371HF093XcqChQNIpHIz20cYgrCCiGEpJeoNxSGKRUBwaGck6pIO+RyeWYp+rGCgUN5kfDEEWO4HiuUlj9ta0H1CQWO5nZZXk2pos3M2AQxBXCoPaiFbFRwcKTzbnIsDRQgHHw9R9mTGtQdEdTq85qndZUN0hGDh1H2T6q7SMBhbUBrZ7uelN/XX16N1efpmEuDuOBApgnBc0Dqw1EoLW9sa0a9QCxwyOVyLCiHnkskWTmVqH+0JE6HJLScEqqiKbEnGIQN4yDAAQEOCHBAgAMCHBDggAAHBDggwAFBgAMCHBDggAAHBDggotcb4w+UzIxNpo2eNGXUWC9nd5fBwxyt7S3MxKZGJm1d7U3trbUtDfk1pXk1JdcfZN2rvi+Xy9FygoDjLZcxy/2D502cKTEVK1sHiSWDxBIn26GTRrz5/Iq0qT45+9qh6wn5L77ZS9Q8LE0nB7Zxqaun29SI/U3jRYc2fZ99jU8hDlZ2WVvirMwtWa0f//tLntuBGmRYcbV3OrN819X1R0J9ZrOSwaph1nYfTgu6+ffjhz/Yore/uYNX4rlM0b9fYym24FNI9Pt/4yLjZlneV1fOUZtz/Gnq3IxNx94d9xuNSxg7/HW9hePw9cSch8Wsptds7LfNXfHKEmaPfXv+xJlcbin8ZFQ/HKo3MHBEBUXsC93I31sYnHrlvX89EfWst4fVutQ/SHVEk5iZfx6ylsu6O+WY8kEolMCxff7KVb9dRH02d7eq6Eul40p+PfEodtHHKo6m2PreUmdbB1ZT7sPi6IvH6UxIQ31mRwaEqrihtasjKSv1P7lpOdXFdbLGzu5OW4nVEEvbCc7uvq7jZ3n4vmZjbyh8RF04+juv6a8PdWaNiasDQlmbeeKIN1ZMf5+1wJ7e3vCTO7p7nlEIh7Otw96QdSpuOHPr4idJ+x81PVG8KG2qlzbV5z4sPpF5wYhhAj39lvkHB4zx0fLLzPznUtU3HF38aYj3LFaTzSp/rpBBXtyqNfzkjh8j94tEImXrxtl/Trjz80ubWRgxzL7QjUYMu0ePvXz6TmUhoXIQbHvQShV5xmfJh5cc2/YSGco/nQs5afP3r5kbG5ld/UD/nUd6yb0j1xNZTeYmZjELN7x0MWLmQi8n9sNuSuuq//HDEULlCKmbvXMQR/pNCDl4NX5Xyjf8S0sturX8+HaDCC5bzn9V1fiY1fTOm96Kh5m42DlufncJ4di+MTxuZz+fwtl/cHw4bT4jYrh+E1uSDtCamco62lad2s1l3Rm8arDE+vnfe0PWWXB41qNp3914kEVonVuZN2EGl+mLn+L0/GRaLXUpP/PUzRRW0xBLm6igCELIgrcCZnn4st7z8GntgPx4mH4bDOXaTUrW0Xb61o/U92w3xMdwnZQY5jtn3oQZuxes5np29ek9ah0DbWBwTHbxUHGiT1tXB/VwNLY1rzn7OZf1xJLtQwcN5urBpeSmE4qn7Fn7+uT/0wREGErMunz+3lVWE2tflxDyRPZ0ffwXhO71HE62Q7lMpXXVRDBacza6qV3G//515/a+dMIahXBYiSVcJrUqy9AlbarflBDL8+Yfcm7E3/6JUL8SzNTYlLOn19lGhKRvM5JTi2698rbmdlnk6T1ECMsEu551cZkszSyIwPRR3K7WV+Xgm5WmEaiFo4XbPVhzrGehWOX1j7ad/1rFDVfv3/5X2nkikAXG1Y213EMgw4nwdPBqPNfckFwuj4jbSYSz+ry4tpLL5D3SU4Bw9Mp7y5485DDJ9eTcgX6C4/aLpwuSF49Gt6B3SRjBeys8PEcV18zkILGEa9kEJJSXmr7LusJligwIVTzSFhIcHEduJHK9jORm7/zZ/HA0hnDhKK6tSrqbymVdMX3BhsDF/Eub8cbkr//4CdqPnmWCmxP3q5iA3Tp32dHFnzpaD1H1dUVMoKdfQnh08kcx451Go/0INQuMKxuk687tPfCHTVw3hHjPes/LP/HO5ZS89OzqB3UtjZ3dXbYSKztLay8ndx/XcYGeflxr9iGDfzXh24xkD0fXiHdCuG6QmIrDfOeE+c5B2whxC4ZNibEHrpxF1QMOwjo8vCE+JvL0HrrXjQIObXq2SX47FmuzAC6vpgTtR+3+HMW1VQsOrp8yynOZf/Bcr+k836uubWn4/t61Q9cSAAf9m7fcLMu7WZYnNjGdNnqSz6ix453cR9o5OtoMsTA1NzEyauvsaO5ofdzcUCgty68pvVGc9UtFAXb2ITjjDSI44w1CQgoBDghwQIADAhwQBDggwAEBDghwQIADAhwQ4IAABwQ4IMABQdrCwbVyBCIGtdJHKziw4otuqW5fhBWoD+BAZKE7pvCCA5FFmDFF27AC50Gx29BBzgE+aCWDLxyq/Q/4MEQy+GQLjE7iE/igjwyiw9chn38bZK+GHkoI/9chNf5gUKK3TPBvGvXgQAShvvuqVW8FLkEgZGjYlQUfQiBD83EO8EE9GZrkHEhBhICFbkZI4UJoJUMHngNehD4m+gQOUEIHE30LB0SwwBgCHBDggCDAAQEOCHBAgAMCHJAe6X9Z7gkl5JkFIAAAAABJRU5ErkJggg==">
 <title>Wheelie City</title>
 <meta name="claude:search" content="Wheelie City is a 3D motorcycle wheelie game played in oncoming city traffic. Players balance wheelies, seat stands, scrapers, foot drags and one-handers to earn tokens, buy better bikes from a BMX up to a superbike and customize their rider, or race a friend in an online 1v1 duel with ramming and kicks. It has ragdoll crashes, a zoomable third/first-person camera and touch controls, styled with highway-sign menus.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,6 +59,7 @@ box-shadow:inset 0 0 0 2px var(--sign),inset 0 0 0 4.5px #fff,0 6px 16px rgba(0,
 #menu{display:flex;flex-direction:column;justify-content:space-between}
 #menu .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 #menu .title{max-width:min(460px,92vw)}
+#menu .mtr{display:flex;gap:8px;align-items:center}.fsbtn{font-size:24px}body.standalone .fsbtn{display:none}
 #menu .title .exit{display:inline-block;background:var(--sign);border-radius:8px 8px 0 0;padding:4px 14px 2px;font-weight:900;font-size:15px;box-shadow:inset 0 0 0 2px var(--sign),inset 0 0 0 4px #fff;margin-left:18px;position:relative;top:4px}
 #menu h1{margin:0;font-size:clamp(38px,7vw,64px);line-height:.95;font-weight:900;letter-spacing:.01em}
 #menu .title p{margin:8px 0 0;font-size:17px;font-weight:800;opacity:.92}
@@ -68,7 +73,7 @@ box-shadow:inset 0 0 0 2px var(--sign),inset 0 0 0 4.5px #fff,0 6px 16px rgba(0,
 <div id="menu" class="screen hidden">
   <div class="top">
     <div class="title"><span class="exit">EXIT 1</span><div class="sign"><h1>WHEELIE<br>CITY</h1><p>Oncoming traffic · Wheelies · Big crashes</p></div></div>
-    <div class="tok" id="m-tok"><i></i><span>0</span></div>
+    <div class="mtr"><button class="ibtn fsbtn" id="m-fs" aria-label="Full screen">⛶</button><div class="tok" id="m-tok"><i></i><span>0</span></div></div>
   </div>
   <div class="mid btns">
     <button class="sbtn" id="b-play">Play <span class="arr">↑</span></button>
@@ -163,7 +168,7 @@ body.touchmode #speed{bottom:auto;top:calc(88px + var(--sat));left:calc(12px + v
 </style>
 <div id="hud" class="hidden">
   <div class="tl"><div class="tok" id="h-tok"><i></i><span>0</span></div><div class="run" id="h-run">Run 0</div></div>
-  <div class="tr"><button class="ibtn" id="h-zin" aria-label="Zoom in">+</button><button class="ibtn" id="h-zout" aria-label="Zoom out">−</button><button class="ibtn" id="h-pause" aria-label="Pause">II</button></div>
+  <div class="tr"><button class="ibtn" id="h-zin" aria-label="Zoom in">+</button><button class="ibtn" id="h-zout" aria-label="Zoom out">−</button><button class="ibtn fsbtn" id="h-fs" aria-label="Full screen">⛶</button><button class="ibtn" id="h-pause" aria-label="Pause">II</button></div>
   <div id="trick" style="opacity:0"><div class="row1"><div class="nm" id="t-name">WHEELIE</div><div class="pts" id="t-pts">0</div><div class="sub" id="t-sub">0.0s · <em>x1.0</em></div></div><div id="chips"></div></div>
   <svg id="gauge" viewBox="0 0 150 165" style="opacity:.0" aria-hidden="true"></svg>
   <div id="pops"></div>
@@ -3021,7 +3026,13 @@ const UI = {
   toast(msg) { const t = $('toast'); t.textContent = msg; t.style.opacity = 1; clearTimeout(this._tt); this._tt = setTimeout(() => t.style.opacity = 0, 1800); },
   confirm(title, text, yes) {
     $('mo-t').textContent = title; $('mo-p').textContent = text; this.show('modal');
+    $('mo-yes').textContent = 'Yes'; $('mo-no').classList.remove('hidden');
     $('mo-yes').onclick = () => { this.hide('modal'); yes(); }; $('mo-no').onclick = () => this.hide('modal');
+  },
+  info(title, text) {
+    $('mo-t').textContent = title; $('mo-p').textContent = text; this.show('modal');
+    $('mo-yes').textContent = 'Got it'; $('mo-no').classList.add('hidden');
+    $('mo-yes').onclick = () => this.hide('modal');
   },
   menuInfo() {
     $('m-bike').textContent = bikeDef(SAVE.bike).name; $('m-best').textContent = 'Best run ' + fmt(SAVE.stats.best) + ' · longest wheelie ' + (SAVE.stats.longest || 0).toFixed(1) + 's';
@@ -3940,7 +3951,29 @@ function showCrash() {
   setTimeout(() => { try { $('cr-respawn').focus({ preventScroll: true }); } catch (e) { } }, 50);
 }
 // ---------- UI bindings ----------
+// ---------- full screen ----------
+const FS = {
+  standalone() { try { return navigator.standalone === true || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches; } catch (e) { return false; } },
+  on() { return !!(document.fullscreenElement || document.webkitFullscreenElement); },
+  can() { const e = document.documentElement; return !!(e.requestFullscreen || e.webkitRequestFullscreen) && document.fullscreenEnabled !== false && document.webkitFullscreenEnabled !== false; },
+  toggle() {
+    if (this.on()) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) { } return; }
+    if (!this.can()) { this.help(); return; }
+    const e = document.documentElement;
+    try { const r = (e.requestFullscreen || e.webkitRequestFullscreen).call(e, { navigationUI: 'hide' }); if (r && r.catch) r.catch(() => this.help()); } catch (er) { this.help(); }
+  },
+  help() {
+    const iOS = /iPhone|iPod/.test(navigator.userAgent) || (/iPad|Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    UI.info('Full screen', iOS
+      ? 'Safari won\'t let websites hide its bars on iPhone. For true full screen: tap the Share button, choose "Add to Home Screen", then open Wheelie City from your home screen. It runs with no tabs or address bar.'
+      : 'This browser won\'t go full screen from here. Try your browser\'s own full screen option, or open the game in its own tab.');
+  },
+  sync() { document.body.classList.toggle('standalone', this.standalone()); for (const id of ['m-fs', 'h-fs']) { const b = $(id); if (b) { b.textContent = this.on() ? '✕' : '⛶'; b.setAttribute('aria-label', this.on() ? 'Exit full screen' : 'Full screen'); } } },
+};
 function bindUI() {
+  for (const id of ['m-fs', 'h-fs']) $(id).addEventListener('click', e => { e.stopPropagation(); FS.toggle(); });
+  for (const ev of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(ev, () => { FS.sync(); setTimeout(resize, 120); });
+  FS.sync();
   const click = (id, f) => $(id).addEventListener('click', e => { AUD.init(); AUD.click(); f(e); });
   click('b-play', startRun);
   click('b-mp', () => DUEL.openMenu());
