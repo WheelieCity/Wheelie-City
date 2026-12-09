@@ -371,7 +371,7 @@ input[type=range]{width:100%;accent-color:var(--warn);height:32px}
 .joinrow{display:grid;grid-template-columns:1fr auto;gap:8px}
 .mpnote{font-weight:700;font-size:14px;line-height:1.4;margin:2px 0 0;opacity:.92}.mpnote:empty{display:none}.mpnote.err{background:var(--stop);border-radius:8px;padding:8px 10px;opacity:1}
 .lobhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.lobhead h2{margin:0!important}
-.via{font-weight:900;font-size:12px;background:var(--signd);border-radius:6px;padding:3px 8px;white-space:nowrap}
+.via{font-weight:900;font-size:12px;background:var(--signd);border-radius:6px;padding:3px 8px;white-space:nowrap}.via.off{background:#e01b24;color:#fff}
 .codebox{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;background:#fff;color:#111;border-radius:10px;padding:8px 12px;margin:12px 0}
 .codebox small{grid-column:1/-1;font-weight:900;font-size:12px;opacity:.7}
 .codebox b{font-size:clamp(30px,8vw,40px);font-weight:900;letter-spacing:.2em;line-height:1;font-variant-numeric:tabular-nums}
@@ -3342,6 +3342,15 @@ function netKind() {
   return (window.claude && typeof window.claude.use === 'function') ? 'room' : 'peer';
 }
 let NET_FORCE = null; // tests: 'local' | 'peer'
+// Ways to get two devices talking: several public STUN servers (most home Wi-Fi + phone networks), plus an optional
+// TURN relay for strict networks (school/work Wi-Fi, some VPNs and cellular). TURN needs your own free key:
+// sign up at metered.ca (Open Relay, 20 GB/month free) and paste the "iceServers" entries into NET_TURN.
+const NET_TURN = [];
+const NET_ICE = [
+  { urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302', 'stun:stun2.l.google.com:19302'] },
+  { urls: 'stun:stun.cloudflare.com:3478' },
+  ...NET_TURN,
+];
 const okCard = c => c && typeof c === 'object' && !Array.isArray(c);
 
 class BaseTransport {
@@ -3396,25 +3405,40 @@ function loadScript(src) {
   });
 }
 class PeerTransport extends BaseTransport {
-  constructor(role) { super(role); this.kind = 'peer'; this.conns = new Map(); this.conn = null; this.full = false; }
+  constructor(role) { super(role); this.kind = 'peer'; this.conns = new Map(); this.conn = null; this.full = false; this.online = false; }
   async open(code) {
     await withTimeout(loadScript(PEERJS_URL), 15000, 'nolib');
-    const hid = 'wheeliecity-' + code;
-    const peer = this.peer = new window.Peer(this.role === 'host' ? hid : undefined, { debug: 0 });
+    const hid = this.hid = 'wheeliecity-' + code;
+    const peer = this.peer = new window.Peer(this.role === 'host' ? hid : undefined, { debug: 0, config: { iceServers: NET_ICE } });
     this.myId = await withTimeout(new Promise((res, rej) => { peer.on('open', res); peer.on('error', e => rej(new Error(e && e.type === 'unavailable-id' ? 'taken' : (e && e.type) || 'network'))); }), 15000, 'network');
-    peer.on('error', e => { if (e && e.type === 'peer-unavailable' && this.role === 'guest') this._state('nohost'); });
-    peer.on('disconnected', () => { try { if (!peer.destroyed) peer.reconnect(); } catch (er) { } });
+    this.online = true;
+    // stay registered on the matchmaking server: phones/iPads drop the connection when you switch apps or the
+    // screen sleeps, and while it's down nobody can find your code. Reconnect right away, and again when you come back.
+    peer.on('open', () => { this.online = true; this._state('online'); });
+    peer.on('disconnected', () => { this.online = false; this._state('offline'); this._reconnect(); });
+    this._vis = () => { if (!document.hidden && this.peer && this.peer.disconnected && !this.peer.destroyed) this._reconnect(); };
+    document.addEventListener('visibilitychange', this._vis);
     if (this.role === 'host') {
       this.hostId = this.myId;
       peer.on('connection', conn => this._bindGuest(conn));
+      peer.on('error', e => { if (e && e.type === 'unavailable-id') { this.online = false; this._state('offline'); } });
     } else {
       this.hostId = hid;
       const conn = this.conn = peer.connect(hid, { reliable: true, serialization: 'json' });
       conn.on('data', d => this._fromHost(d));
       conn.on('close', () => { if (!this.closed) this._state('dead', 'closed'); });
-      await withTimeout(new Promise((res, rej) => { conn.on('open', res); conn.on('error', rej); }), 12000, 'nohost');
+      // "no game" (the server has never heard of that code) comes back fast; "found it but can't connect" times out
+      await withTimeout(new Promise((res, rej) => {
+        conn.on('open', res); conn.on('error', () => rej(new Error('blocked')));
+        peer.on('error', e => rej(new Error(e && e.type === 'peer-unavailable' ? 'nohost' : e && (e.type === 'network' || e.type === 'server-error' || e.type === 'socket-error') ? 'network' : 'blocked')));
+      }), 15000, 'blocked');
     }
     return this;
+  }
+  _reconnect() {
+    if (this.closed || this.reT) return;
+    const go = () => { this.reT = null; if (this.closed || !this.peer || this.peer.destroyed || !this.peer.disconnected) return; try { this.peer.reconnect(); } catch (e) { } this.reT = setTimeout(go, 3000); };
+    go();
   }
   // host side: one connection per guest
   _bindGuest(conn) {
@@ -3447,7 +3471,7 @@ class PeerTransport extends BaseTransport {
       try { conn.send({ t: 'w', p }); } catch (e) { }
     }
   }
-  close() { if (this.closed) return; this.closed = true; for (const c of this.conns.values()) try { c.close(); } catch (e) { } try { this.conn && this.conn.close(); } catch (e) { } try { this.peer && this.peer.destroy(); } catch (e) { } }
+  close() { if (this.closed) return; this.closed = true; clearTimeout(this.reT); if (this._vis) document.removeEventListener('visibilitychange', this._vis); for (const c of this.conns.values()) try { c.close(); } catch (e) { } try { this.conn && this.conn.close(); } catch (e) { } try { this.peer && this.peer.destroy(); } catch (e) { } }
 }
 
 // ---------- same-browser tabs (testing) ----------
@@ -3605,8 +3629,8 @@ const DUEL = {
   openMenu() {
     UI.only(['mp']); $('mp-name').value = SAVE.mpName || ''; $('mp-joinbox').classList.add('hidden'); this.say('mp-msg', '');
     $('mp-note').textContent = netKind() === 'room'
-      ? 'Online play runs through claude.ai. Friends need to be signed in and able to open this game (share it with them from claude.ai).'
-      : 'Online play connects everyone to the host over the internet (PeerJS). No accounts needed.';
+      ? 'This copy runs inside claude.ai: only people who open it in Claude can join. To play with friends on the website, host from wheeliecity.github.io/Wheelie-City.'
+      : 'Online play connects everyone to the host over the internet (PeerJS). No accounts needed. Keep the game open on screen while you host.';
   },
   say(id, t, err) { const e = $(id); e.textContent = t || ''; e.classList.toggle('err', !!err); },
   saveName() { SAVE.mpName = cleanName($('mp-name').value, 14); storeSave(); },
@@ -3618,7 +3642,8 @@ const DUEL = {
       limit_reached: 'Too many rooms open right now. Try again in a moment.',
       nolib: 'Couldn\'t load the multiplayer library. Check your internet connection.',
       network: 'Couldn\'t reach the matchmaking server. Check your internet connection.',
-      nohost: 'No game found with that code. Check it with your friend.',
+      nohost: 'No game found with that code. Check the code, and make sure your friend is hosting on wheeliecity.github.io (not inside the Claude app) with the game open on their screen.',
+      blocked: 'Found the game but couldn\'t connect to it. Your network may be blocking it: try turning off any VPN, or switch one of you to a different Wi-Fi or a phone hotspot.',
       full: 'That game is full.',
       closed: 'The host closed the game.',
     })[code] || (joining ? 'Couldn\'t join that game. Try again.' : 'Couldn\'t start a game. Try again.');
@@ -3634,7 +3659,7 @@ const DUEL = {
         this.t = t; this.code = code; break;
       }
       if (!this.on) { this.t && this.t.close(); return; }
-      this.bind(); this.roster = [[this.myId(), 0]]; this.phase = 'lobby'; this.lobbyScene(); this.renderLobby();
+      this.bind(); this.wake(true); this.roster = [[this.myId(), 0]]; this.phase = 'lobby'; this.lobbyScene(); this.renderLobby();
     } catch (e) { this.fail(e.message, false); }
     finally { $('mp-host').disabled = false; }
   },
@@ -3644,8 +3669,13 @@ const DUEL = {
     this.saveName(); this.reset(); this.on = true; this.role = 'guest'; this.phase = 'connecting'; this.code = code;
     this.say('mp-msg', 'Looking for game ' + code + '…'); $('mp-join').disabled = true;
     try {
-      const t = makeTransport('guest'); this.t = t;
-      await t.open(code); this.bind(); this.publish(true);
+      let t;
+      for (let tries = 0; ; tries++) { // the host's device may be reconnecting for a moment: look a few times
+        t = makeTransport('guest'); this.t = t;
+        try { await t.open(code); break; }
+        catch (e) { t.close(); if (!this.on) return; if (e.message !== 'nohost' || tries >= 2) throw e; this.say('mp-msg', 'Still looking for game ' + code + '…'); await new Promise(r => setTimeout(r, 2500)); if (!this.on) return; }
+      }
+      this.bind(); this.publish(true);
       // wait until the host lists us in its roster (or says the room is full)
       const res = await new Promise(res => { const t0 = performance.now(); const iv = setInterval(() => {
         if (!this.on) { clearInterval(iv); res('gone'); return; }
@@ -3657,9 +3687,13 @@ const DUEL = {
       }, 250); });
       if (res === 'gone') return;
       if (res !== 'ok') throw new Error(res);
-      this.phase = 'lobby'; this.syncFromHost(); this.lobbyScene(); this.renderLobby();
+      this.wake(true); this.phase = 'lobby'; this.syncFromHost(); this.lobbyScene(); this.renderLobby();
     } catch (e) { this.fail(e.message, true); }
     finally { $('mp-join').disabled = false; }
+  },
+  // keep the screen awake while you're in a game (a sleeping phone/iPad drops off and friends can't find the code)
+  async wake(on) {
+    try { if (on && !this.wl && navigator.wakeLock && !document.hidden) { this.wl = await navigator.wakeLock.request('screen'); this.wl.addEventListener('release', () => { this.wl = null; }); } else if (!on && this.wl) { this.wl.release(); this.wl = null; } } catch (e) { this.wl = null; }
   },
   fail(code, joining) { this.cleanup(); UI.only(['mp']); this.say('mp-msg', this.errText(code, joining), true); },
   bind() {
@@ -3668,6 +3702,7 @@ const DUEL = {
     t.onState = (s, info) => {
       if (s === 'dead') { if (this.role === 'guest') { const was = this.phase; this.cleanup(); goMenu(); if (was !== 'connecting') UI.toast(info === 'closed' ? 'The host closed the game' : 'Connection lost'); } else UI.toast('Connection lost'); }
       else if (s === 'full') { this.cleanup(); UI.only(['mp']); this.say('mp-msg', this.errText('full', true), true); }
+      else if (s === 'online' || s === 'offline') { if (this.phase === 'lobby') this.renderLobby(); else if (s === 'offline' && this.role === 'host') UI.toast('Reconnecting… keep the game open'); }
       else if (s === 'nohost' && this.phase === 'connecting') { this.cleanup(); UI.only(['mp']); this.say('mp-msg', this.errText('nohost', true), true); }
     };
   },
@@ -3682,7 +3717,7 @@ const DUEL = {
     if (this.t) this.t.close();
     this.reset(); this.on = false; this.role = null;
     const W = game.world, P = game.player; W.remote = false; W.clearRemote(); W.foci = []; W.noPolice = false;
-    CPLAY.exit(); P.statBoost = null; P.refreshStats(); this.hudOff();
+    CPLAY.exit(); P.statBoost = null; P.refreshStats(); this.hudOff(); this.wake(false);
   },
   hudOff() { document.body.classList.remove('duel'); for (const id of ['duelbar', 'cd', 'kickhud', 'cbwarn', 'wanted', 'cleanride']) $(id).classList.add('hidden'); AUD.siren(0); $('tags').innerHTML = ''; this.tagEls = []; },
   leave() { this.cleanup(); goMenu(); },
@@ -3861,7 +3896,8 @@ const DUEL = {
     if (!this.on) return;
     const host = this.role === 'host', R = this.rules(), me = this.myId(), M = R.M;
     $('lb-code').textContent = this.code || '·····';
-    $('lb-via').textContent = !this.t ? '' : this.t.kind === 'room' ? 'via claude.ai' : this.t.kind === 'peer' ? 'via PeerJS' : 'local';
+    $('lb-via').textContent = !this.t ? '' : this.t.kind === 'room' ? 'claude.ai only' : this.t.kind === 'peer' ? (this.t.online ? '● online' : '○ reconnecting…') : 'local';
+    $('lb-via').classList.toggle('off', this.t && this.t.kind === 'peer' && !this.t.online);
     $('lb-title').textContent = M.cb ? 'COPS & BIKERS' : (M.teams ? M.label + ' ' : M.label === '1v1' ? '1V1 ' : '') + 'LOBBY';
     // team names (inputs keep focus: only refresh their values when not being typed in)
     $('lb-tnrow').classList.toggle('hidden', !M.teams || !!M.cb); // Cops & Bikers keeps fixed team names
@@ -4884,7 +4920,7 @@ function bindUI() {
     if (r === 'vol') AUD.setVol(SAVE.settings.vol);
   });
   $('fps').classList.toggle('hidden', !SAVE.settings.showFps);
-  document.addEventListener('visibilitychange', () => { if (document.hidden && game.state === 'play' && !DUEL.paused) pause(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && DUEL.on) DUEL.wake(true); if (document.hidden && game.state === 'play' && !DUEL.paused) pause(); });
 }
 // ---------- main loop ----------
 const STEP = 1 / 120;
