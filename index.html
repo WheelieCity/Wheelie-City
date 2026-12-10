@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="wc-build" content="build 61">
+<meta name="wc-build" content="build 62">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -581,7 +581,7 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
     <button class="sbtn" id="mp-joinb">Join a game <span class="arr">→</span></button>
     <div class="joinrow hidden" id="mp-joinbox"><input id="mp-code" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Room code"><button class="sbtn" id="mp-join">Join <span class="arr">→</span></button></div>
     <p class="mpnote" id="mp-msg"></p>
-    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 61 (both players should see the same build)</p>
+    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 62 (both players should see the same build)</p>
     <button class="sbtn b sm" id="mp-back">Back <span class="arr">←</span></button>
   </div>
 </div></div></div>
@@ -4819,13 +4819,13 @@ const STOMP = {
     }
     if (S.ph === 'grenade') { // lob it, turn around, walk away cool, never look back
       const N = this.npc;
-      S.cam = S.st < 2 || t < 1.0 ? 'throw' : 'front'; // watch him throw it and the grenade fly, then turn to watch him walk off
+      S.cam = S.st < 2 || t < 0.9 ? 'throw' : S.boomed && t > 3.4 ? 'gib' : 'gwalk'; // watch the throw, then he walks straight at the camera with the blast going off behind his back
       if (S.st === 0) { const dist = Math.hypot(ch[0] - S.pos[0], ch[2] - S.pos[2]); if (dist > 14 && !this.walkTo(S, this.standBy(ch, S.pos, 10), dt, 7)) return true; S.st = 1; S.t = 0; } // too far to throw: jog into range (he used to freeze here if you landed really far)
       if (S.st === 1) { // wind up and throw
         S.yaw = turnTo(S.yaw, face, 10 * dt); const k = sstep(0.35, 0.95, t);
         this.pose({ x: S.pos[0], z: S.pos[2], yaw: S.yaw, throwK: k }); this.hold(this.nade, N.J.haR, up, k < 0.95);
         if (t > 0.2 && !S.pin) { S.pin = true; AUD.beep(2400, 0.04); } // pull the pin
-        if (k >= 0.95) { S.st = 2; S.t = 0; S.nadeA = vCopy(N.J.haR); S.nadeP = vCopy(N.J.haR); S.nadeB = [ch[0], 0.07, ch[2]]; AUD.whoosh(); S.tYaw = S.yaw; S.away = S.yaw + PI; { const tc = Math.atan2(S.car.x - S.pos[0], S.car.z - S.pos[2]); let dd = S.away - tc; while (dd > PI) dd -= TAU; while (dd < -PI) dd += TAU; if (Math.abs(dd) < 1.2) S.away = tc + (dd >= 0 ? 1.4 : -1.4); } S.cam = 'front'; }
+        if (k >= 0.95) { S.st = 2; S.t = 0; S.nadeA = vCopy(N.J.haR); S.nadeP = vCopy(N.J.haR); S.nadeB = [ch[0], 0.07, ch[2]]; AUD.whoosh(); S.tYaw = S.yaw; S.away = this.clearWalk(S, S.yaw + PI); S.cam = 'throw'; }
         return true;
       }
       // the grenade flies / sits there beeping while he walks off
@@ -4833,11 +4833,10 @@ const STOMP = {
       if (fl < 1) { S.nadeP = vLerp(S.nadeA, S.nadeB, fl); S.nadeP[1] = lerp(S.nadeA[1], 0.07, fl) + Math.sin(fl * PI) * 2.2; } else S.nadeP = S.nadeB;
       if (!S.boomed) { this.hold(this.nade, S.nadeP, [Math.sin(t * 12), 0.3, Math.cos(t * 12)]); if (fl >= 1 && Math.floor(t * 6) !== S.bp) { S.bp = Math.floor(t * 6); AUD.beep(1500, 0.05); } }
       S.yaw = turnTo(S.yaw, S.away, 4 * dt); const wf = [Math.sin(S.yaw), 0, Math.cos(S.yaw)];
-      if (t > 0.3) { S.pos[0] += wf[0] * 1.25 * dt; S.pos[2] += wf[2] * 1.25 * dt; S.ph2 += dt * 3.4; }
+      if (t > 0.3) { S.pos[0] += wf[0] * 1.25 * dt; S.pos[2] += wf[2] * 1.25 * dt; S.ph2 += dt * 3.4; this.keepOut(S.car, S.pos); }
       this.pose({ x: S.pos[0], z: S.pos[2], yaw: S.yaw, walk: t > 0.3 ? 0.85 : 0, ph: S.ph2, lean: -0.08 });
       if (t > 1.9 && !S.boomed) { S.boomed = true; this.nade.visible = false; this.explode(S.nadeB, 1, true); this.gib(S, S.nadeB); }
-      if (S.boomed && t > 2.45) S.cam = 'gib';
-      if (t > 4.8) { S.ph = 'idle'; S.done = true; S.cam = 'front'; $('skiphint').classList.add('hidden'); }
+      if (t > 5.8) { S.ph = 'idle'; S.done = true; S.cam = 'front'; $('skiphint').classList.add('hidden'); }
       return true;
     }
     if (S.ph === 'orbital') { // a phone call, a red target, a beam from space
@@ -5114,6 +5113,8 @@ const STOMP = {
       fc = [m[0], 0.95, m[2]]; yw = Math.atan2(o[0], -o[2]); dist = clamp(l * 0.75 + 4.2, 5, 11); pt = 0.28; }
     else if (S.cam === 'follow') { fc = [pel[0], pel[1] + 0.3, pel[2]]; dist = 7; pt = 0.2; yw = cam.yaw; }
     else if (S.cam === 'front' && S.pos) { const f = [Math.sin(S.yaw), 0, Math.cos(S.yaw)]; fc = [S.pos[0] + f[0] * 0.8, 1.2, S.pos[2] + f[2] * 0.8]; yw = Math.atan2(f[0], -f[2]); dist = 4.2; pt = 0.08; }
+    else if (S.cam === 'gwalk' && S.pos) { // in front of him on his walking line, low, so the blast fills the frame behind his back
+      const f = [Math.sin(S.away), 0, Math.cos(S.away)], sd0 = [f[2], 0, -f[0]], sg = (S.car.x - S.pos[0]) * sd0[0] + (S.car.z - S.pos[2]) * sd0[2] > 0 ? -1 : 1, sd = vScl(sd0, sg); /* shot leans away from his car */ fc = [S.pos[0] + f[0] * 0.6 + sd[0] * 0.35, 1.25, S.pos[2] + f[2] * 0.6 + sd[2] * 0.35]; yw = Math.atan2(f[0] + sd[0] * 0.25, -(f[2] + sd[2] * 0.25)); dist = 3.4; pt = 0.02; }
     else if (S.cam === 'throw' && S.pos) { const yw0 = S.tYaw != null ? S.tYaw : Math.atan2(pel[0] - S.pos[0], pel[2] - S.pos[2]), f = [Math.sin(yw0), 0, Math.cos(yw0)], d = Math.hypot(pel[0] - S.pos[0], pel[2] - S.pos[2]); fc = [S.pos[0] + f[0] * Math.min(3, d * 0.3) - f[2] * 0.95, 1.3, S.pos[2] + f[2] * Math.min(3, d * 0.3) + f[0] * 0.95]; yw = Math.atan2(-f[0], f[2]); dist = 5.2; pt = 0.14; }
     else if (S.cam === 'tablet' && S.pos && this.tabC) { const a = S.yaw - 0.4, f = [Math.sin(a), 0, Math.cos(a)];
       fc = vAddS(this.tabC, [0, 1, 0], 0.02); yw = Math.atan2(-f[0], f[2]); dist = 0.8; pt = 0.78; }
@@ -5156,6 +5157,15 @@ const STOMP = {
     if (Math.abs(a[0]) < hw) w.push([sx * hw, 0, Math.sign(a[2]) * hl]);
     if (Math.abs(b[0]) < hw) w.push([sx * hw, 0, Math.sign(b[2]) * hl]);
     return w.map(l => { const p = WRECK.toWorld(car, l); return [p[0], 0, p[2]]; });
+  },
+  clearWalk(S, base) { // heading closest to straight away from the grenade whose first few metres don't run into his car
+    const info = S.car.node.info, hw = info.W / 2 + 0.6, hl = info.L / 2 + 0.6;
+    for (const o of [0, 0.3, -0.3, 0.6, -0.6, 0.9, -0.9, 1.2, -1.2, 1.6, -1.6]) {
+      const a = base + o; let ok = true;
+      for (let d = 0.4; d <= 4 && ok; d += 0.4) { const l = WRECK.toLocal(S.car, [S.pos[0] + Math.sin(a) * d, 0, S.pos[2] + Math.cos(a) * d]); if (Math.abs(l[0]) < hw && Math.abs(l[2]) < hl) ok = false; }
+      if (ok) return a;
+    }
+    return base;
   },
   keepOut(car, p) { // never walk through the car
     const info = car.node.info, l = WRECK.toLocal(car, p), hw = info.W / 2 + 0.35, hl = info.L / 2 + 0.35;
