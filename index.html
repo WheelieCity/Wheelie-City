@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="wc-build" content="build 60">
+<meta name="wc-build" content="build 61">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -464,6 +464,7 @@ input[type=range]{width:100%;accent-color:var(--warn);height:32px}
 .lh span{transform:translateY(-120%);background:#ffd23f;color:#111;font-weight:900;font-size:12px;padding:2px 7px;border-radius:6px;white-space:nowrap;pointer-events:none}
 body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!important}body.laying #touch{pointer-events:none}
 </style>
+<div id="kpops"></div>
 <div id="kbar" class="screen hidden"><div class="kb"><small>KILL PREVIEW</small><b id="kbar-n"></b><button class="ibtn" id="kbar-x" aria-label="Back to Extras">✕</button></div></div>
 <div id="kdone" class="screen hidden"><div class="kd sign"><small>KILL PREVIEW</small><h2 id="kdone-n"></h2><p id="kdone-d"></p>
   <div class="kdr"><button class="sbtn" id="kd-replay">Replay <span class="arr">↻</span></button><button class="sbtn b" id="kd-back">Back to Extras <span class="arr">←</span></button></div></div></div>
@@ -486,6 +487,7 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
 .xf{margin-top:10px;display:flex}
 .it.pw .pwi{font-size:28px;line-height:1;margin-bottom:4px}
 .xcodes{background:rgba(0,0,0,.22);border-radius:12px;padding:14px;max-width:520px;width:100%;box-sizing:border-box}#x-code{font-size:16px!important}/* iOS zooms into any text box under 16px */#x-redeem{width:auto;flex:0 0 auto;padding-left:18px;padding-right:18px}.xcodes .ghd{font-weight:900;margin-bottom:8px}.xc-got{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}.xc-got span{background:rgba(31,157,85,.45);padding:5px 10px;border-radius:8px;font-weight:800;font-size:14px}.xc-got em{opacity:.7;font-size:14px}
+#kpops{position:fixed;left:50%;top:calc(78px + var(--sat));transform:translateX(-50%);z-index:60;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:4px;max-width:94vw}#kpops .pop{white-space:normal;text-align:center}
 #kbar{padding-top:calc(10px + var(--sat));display:flex;justify-content:center;align-items:flex-start}
 .kb{display:flex;align-items:center;gap:10px;background:rgba(14,15,18,.85);border-radius:12px;padding:6px 6px 6px 14px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .kb small{font-weight:900;font-size:11px;letter-spacing:1px;color:var(--warn)}.kb b{font-weight:900;font-size:17px}.kb .ibtn{min-width:40px;min-height:40px}
@@ -579,7 +581,7 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
     <button class="sbtn" id="mp-joinb">Join a game <span class="arr">→</span></button>
     <div class="joinrow hidden" id="mp-joinbox"><input id="mp-code" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Room code"><button class="sbtn" id="mp-join">Join <span class="arr">→</span></button></div>
     <p class="mpnote" id="mp-msg"></p>
-    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 60 (both players should see the same build)</p>
+    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 61 (both players should see the same build)</p>
     <button class="sbtn b sm" id="mp-back">Back <span class="arr">←</span></button>
   </div>
 </div></div></div>
@@ -6329,7 +6331,7 @@ const UI = {
     }
   },
   popup(text, cls = '') {
-    const box = $('pops'); while (box.children.length > (innerHeight < 520 ? 1 : 2)) box.firstChild.remove();
+    const box = (typeof game !== 'undefined' && game && game.preview) ? $('kpops') : $('pops'); while (box.children.length > (innerHeight < 520 ? 1 : 2)) box.firstChild.remove();
     const d = document.createElement('div'); d.className = 'pop ' + cls; d.textContent = text; box.appendChild(d); setTimeout(() => d.remove(), 1650);
   },
 };
