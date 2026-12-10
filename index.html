@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="wc-build" content="build 59">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -111,6 +113,15 @@ body.copmode.touchmode .cbb{display:grid}
 #buzz .bzt{display:flex;justify-content:space-between;align-items:baseline;gap:6px}#buzz .bzt span{font-weight:900;font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#buzz .bzt b{font-weight:900;font-size:18px;font-variant-numeric:tabular-nums}
 #buzz .bzm{height:8px;border-radius:4px;background:#2c2e35;overflow:hidden;margin-top:3px}#buzz .bzm i{display:block;height:100%;width:calc(var(--bz,0)*100%);background:linear-gradient(90deg,var(--bc,#f2d27a),#ff2d55)}
 #buzz small{display:block;font-weight:900;font-size:10px;opacity:.6;letter-spacing:.1em;margin-top:2px}
+.pwb{position:absolute;pointer-events:auto;border:0;border-radius:50%;display:none;place-items:center;align-content:center;font-weight:900;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;line-height:1;background:conic-gradient(rgba(150,90,255,.92) calc(var(--pw,0)*360deg),rgba(14,15,18,.6) 0);box-shadow:inset 0 0 0 3px rgba(255,255,255,.75),0 6px 16px rgba(0,0,0,.35)}
+.pwb span{font-size:1.4em}.pwb b{font-size:.62em;margin-top:2px}
+.pwb.full{background:radial-gradient(circle at 40% 35%,#c9a6ff,#7a3cff);box-shadow:inset 0 0 0 3px #fff,0 0 22px rgba(160,100,255,.9);animation:pwpulse .8s ease-in-out infinite alternate}
+@keyframes pwpulse{to{transform:scale(1.08)}}
+body.touchmode .pwb{display:grid}.pwb.off{display:none!important}body.copmode .pwb{display:none!important}
+#pwhud{position:absolute;left:calc(12px + var(--sal));top:calc(84px + var(--sat));display:flex;align-items:center;gap:8px;background:rgba(14,15,18,.82);padding:6px 10px;border-radius:10px;font-weight:900;font-size:13px;color:#fff;pointer-events:none}
+#pwhud div{width:110px;height:8px;border-radius:5px;background:rgba(255,255,255,.18);overflow:hidden}#pwhud i{display:block;height:100%;background:#9a5cff;width:0}
+#pwhud small{background:#fff;color:#111;border-radius:4px;padding:1px 5px;font-size:11px}#pwhud.full{box-shadow:0 0 0 2px #b890ff,0 0 16px rgba(160,100,255,.8)}#pwhud.full i{background:#d4b8ff}
+body.touchmode #pwhud{display:none}
 .dkb{position:absolute;pointer-events:auto;border:0;border-radius:50%;display:none;place-items:center;font-weight:900;color:#111;background:radial-gradient(circle at 35% 30%,#ffe9a8,#e2a52a);box-shadow:inset 0 0 0 3px #fff,0 6px 16px rgba(0,0,0,.35);touch-action:none;user-select:none;-webkit-user-select:none}
 body.touchmode .dkb{display:grid}.dkb.off{display:none!important}.dkb.busy{opacity:.55}
 body.copmode .dkb,body.copmode #buzz{display:none!important}
@@ -241,7 +252,7 @@ body.touchmode #buzz{left:calc(96px + var(--sal));width:136px}
 <div id="custom" class="screen hidden">
   <div class="left"><button class="sbtn sm" id="c-back"><span class="arr">←</span> Back</button><div class="hint">Drag to spin · Pinch or scroll to zoom</div><div class="tok" id="c-tok"><i></i><span>0</span></div></div>
   <div class="panel">
-    <div class="ph"><div class="tabs"><button class="tab on" data-tab="bikes">Bikes</button><button class="tab" data-tab="rider">Rider</button><button class="tab" data-tab="brew">Brewskies</button></div></div>
+    <div class="ph"><div class="tabs"><button class="tab on" data-tab="bikes">Bikes</button><button class="tab" data-tab="rider">Rider</button><button class="tab" data-tab="brew">Brewskies</button><button class="tab" data-tab="powers">Powers</button></div></div>
     <div class="pb" id="c-body"></div>
   </div>
 </div>
@@ -297,6 +308,7 @@ body.touchmode #speed{bottom:auto;top:calc(88px + var(--sat));left:calc(12px + v
   <div id="tags"></div>
   <div id="xh"><i></i><b id="xh-t"></b></div>
   <div id="cbstat"></div>
+  <div id="pwhud" class="hidden"><span>POWER</span><div><i></i></div><small>G</small></div>
   <div id="buzz" class="hidden"><div class="bzt"><span id="bz-n">LIGHT BEER</span><b id="bz-v">0%</b></div><div class="bzm"><i></i></div><small id="bz-x">POINTS x1.00</small></div>
   <div id="cleanride" class="hidden"><small>CLEAN RIDE</small><b id="cr-v">0 m · x1.00</b></div>
   <div id="skiphint" class="hidden">Tap to skip</div>
@@ -389,6 +401,7 @@ body.copmode #t-stickzone,body.copmode #t-stick,body.copmode #t-gas,body.copmode
   <button class="tb wh hidden" data-k="wheelie" id="t-wheelie">WHEELIE</button>
   <div id="t-tricks"></div>
   <button class="dkb off" id="t-drink" aria-label="Drink">DRINK</button>
+  <button class="pwb off" id="t-power" aria-label="Power">POWER</button>
   <button class="cbb shoot" id="t-shoot" aria-label="Shoot">SHOOT</button>
   <button class="cbb scope" id="t-scope" aria-label="Scope">SCOPE</button>
   <button class="cbb next" id="t-next" style="display:none!important" aria-label="Follow another biker">⇄<br>BIKER</button>
@@ -441,6 +454,16 @@ input[type=range]{width:100%;accent-color:var(--warn);height:32px}
   <div class="xcodes hidden" id="xcodes"><div class="ghd">Got a code?</div><div class="cbrow"><input id="x-code" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter code"><button class="sbtn sm" id="x-redeem">Redeem</button></div><div class="xc-got" id="xc-got"></div></div>
   <div class="xf"><button class="sbtn b sm" id="extras-back">Back <span class="arr">←</span></button></div>
 </div></div>
+<div id="lay" class="hidden"><div class="lay-bar"><b>Drag the buttons where you want them</b><button class="sbtn sm" id="lay-reset">Reset</button><button class="sbtn y sm" id="lay-done">Done ✓</button></div><div id="lay-h"></div></div>
+<style>
+#lay{position:fixed;inset:0;z-index:60;background:rgba(8,8,10,.25)}
+.lay-bar{position:absolute;left:50%;top:calc(10px + var(--sat));transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:rgba(14,15,18,.9);padding:8px 8px 8px 14px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.4);max-width:94vw;flex-wrap:wrap;justify-content:center;z-index:2}
+.lay-bar b{font-weight:900;font-size:14px}.lay-bar .sbtn{width:auto;min-height:38px;padding:6px 14px}
+.lh{position:absolute;border:3px dashed #ffd23f;border-radius:14px;background:rgba(255,210,63,.12);touch-action:none;cursor:grab;display:grid;place-items:start center}
+.lh.on{background:rgba(255,210,63,.3);border-style:solid;cursor:grabbing}
+.lh span{transform:translateY(-120%);background:#ffd23f;color:#111;font-weight:900;font-size:12px;padding:2px 7px;border-radius:6px;white-space:nowrap;pointer-events:none}
+body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!important}body.laying #touch{pointer-events:none}
+</style>
 <div id="kbar" class="screen hidden"><div class="kb"><small>KILL PREVIEW</small><b id="kbar-n"></b><button class="ibtn" id="kbar-x" aria-label="Back to Extras">✕</button></div></div>
 <div id="kdone" class="screen hidden"><div class="kd sign"><small>KILL PREVIEW</small><h2 id="kdone-n"></h2><p id="kdone-d"></p>
   <div class="kdr"><button class="sbtn" id="kd-replay">Replay <span class="arr">↻</span></button><button class="sbtn b" id="kd-back">Back to Extras <span class="arr">←</span></button></div></div></div>
@@ -461,6 +484,7 @@ input[type=range]{width:100%;accent-color:var(--warn);height:32px}
 .kt{padding:8px 10px 10px}.kt b{display:block;font-size:16px;font-weight:900;line-height:1.15}.kt span{display:block;font-size:12px;font-weight:700;opacity:.75;margin-top:2px;line-height:1.25}
 .kc.lock .kt b{letter-spacing:2px;opacity:.8}.kc.lock{cursor:default}
 .xf{margin-top:10px;display:flex}
+.it.pw .pwi{font-size:28px;line-height:1;margin-bottom:4px}
 .xcodes{background:rgba(0,0,0,.22);border-radius:12px;padding:14px;max-width:520px;width:100%;box-sizing:border-box}#x-code{font-size:16px!important}/* iOS zooms into any text box under 16px */#x-redeem{width:auto;flex:0 0 auto;padding-left:18px;padding-right:18px}.xcodes .ghd{font-weight:900;margin-bottom:8px}.xc-got{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}.xc-got span{background:rgba(31,157,85,.45);padding:5px 10px;border-radius:8px;font-weight:800;font-size:14px}.xc-got em{opacity:.7;font-size:14px}
 #kbar{padding-top:calc(10px + var(--sat));display:flex;justify-content:center;align-items:flex-start}
 .kb{display:flex;align-items:center;gap:10px;background:rgba(14,15,18,.85);border-radius:12px;padding:6px 6px 6px 14px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
@@ -555,7 +579,7 @@ input[type=range]{width:100%;accent-color:var(--warn);height:32px}
     <button class="sbtn" id="mp-joinb">Join a game <span class="arr">→</span></button>
     <div class="joinrow hidden" id="mp-joinbox"><input id="mp-code" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Room code"><button class="sbtn" id="mp-join">Join <span class="arr">→</span></button></div>
     <p class="mpnote" id="mp-msg"></p>
-    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 45 (both players should see the same build)</p>
+    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 59 (both players should see the same build)</p>
     <button class="sbtn b sm" id="mp-back">Back <span class="arr">←</span></button>
   </div>
 </div></div></div>
@@ -1844,6 +1868,39 @@ function paintBike(b, paint) {
 // Each body part: node with geometry along +y (limbs) or local frame (torso/head)
 const BODY = { upper: 0.30, fore: 0.28, thigh: 0.44, shin: 0.44, torso: 0.50, neck: 0.07, shoulderW: 0.19, hipW: 0.11, headUp: 0.13 };
 const RIDER_CACHE = {};
+// neck chain in the torso's frame (x left, y up from the pelvis, z forward): round the back of the neck, down onto the chest
+const CHAIN_CACHE = {};
+function chainGeo(R, ch) {
+  if (CHAIN_CACHE[ch.id]) return CHAIN_CACHE[ch.id];
+  const g = new GB(), rb = ch.style === 'cuban' ? 0.011 : ch.style === 'rope' ? 0.0075 : 0.0048;
+  const chestZ = y => 0.12 - (y - 0.26) * 0.091 + 0.007; // the shirt's front face
+  const topY = z => 0.49 - z * 0.1 + 0.01, W = 0.078, Z0 = 0.085, yB = ch.pend === 'wheel' ? 0.42 : ch.pend ? 0.385 : 0.35; // pendants hang high so they clear the tank when you lean
+  const pts = [];
+  for (let i = 0; i <= 12; i++) { const u = i / 12; pts.push([-W * Math.sin(u * PI / 2), yB + (0.48 - yB) * (1 - Math.cos(u * PI / 2)), 0]); } // from the middle of the chest up the left side
+  pts.forEach(p => p[2] = chestZ(p[1]));
+  pts.push([-W, topY(Z0), Z0]);
+  for (let i = 0; i <= 14; i++) { const th = i / 14 * PI, x = -W * Math.cos(th), z = Z0 - (Z0 + 0.07) * Math.sin(th) ** 0.9; pts.push([x, topY(z), z]); } // round the back of the neck on the shoulders
+  pts.push([W, topY(Z0), Z0]);
+  for (let i = 12; i >= 0; i--) { const u = i / 12, y = yB + (0.48 - yB) * (1 - Math.cos(u * PI / 2)); pts.push([W * Math.sin(u * PI / 2), y, chestZ(y)]); } // back down the right to the middle
+  const N = pts.length - 1;
+  for (let i = 0; i < N; i++) { // a continuous chain, with link bumps on the heavier ones
+    g.tube(pts[i], pts[i + 1], rb * (ch.style === 'thin' ? 1 : 0.8), ch.c1, 9, 6);
+    if (ch.style !== 'thin' && i % 2 === 0) g.sphere(rb * (ch.style === 'cuban' ? 1.15 : 1.05), 6, 4, ch.c1, 9, m4trs(...vLerp(pts[i], pts[i + 1], 0.5), 0, 0, 0, 1, 0.75, 1));
+  }
+  const py = yB - 0.035, pz = chestZ(py) + 0.006; // pendant hangs just below the chain
+  if (ch.pend === 'cross') { g.box(0.014, 0.056, 0.008, ch.c2, 9, m4trs(0, py + 0.006, pz)); g.box(0.038, 0.014, 0.008, ch.c2, 9, m4trs(0, py + 0.016, pz)); }
+  if (ch.pend === 'medal') { g.cyl(0.032, 0.032, 0.008, 16, ch.c2, 9, m4trs(0, py - 0.005, pz, PI / 2)); g.cyl(0.02, 0.02, 0.01, 12, 0xb8860b, 9, m4trs(0, py - 0.005, pz + 0.002, PI / 2)); }
+  if (ch.pend === 'wheel') { // a proper little bike wheel hanging off a bail that's part of the chain
+    const R = 0.05, wy = yB - 0.012 - R, wz = chestZ(wy) + 0.008;
+    g.tube([0, yB + 0.004, chestZ(yB)], [0, yB - 0.014, chestZ(yB - 0.014) + 0.004], rb * 1.1, ch.c1, 9, 6); // bail
+    g.cyl(R, R, 0.014, 20, ch.c2, 0, m4trs(0, wy, wz, PI / 2)); // tyre
+    g.cyl(R * 0.74, R * 0.74, 0.016, 18, ch.c1, 9, m4trs(0, wy, wz + 0.001, PI / 2)); // rim
+    g.cyl(R * 0.6, R * 0.6, 0.018, 16, 0x1a1b1f, 0, m4trs(0, wy, wz + 0.002, PI / 2));
+    for (let k = 0; k < 4; k++) g.box(0.005, R * 1.2, 0.006, ch.c1, 9, m4trs(0, wy, wz + 0.011, 0, 0, k * PI / 4)); // spokes
+    g.cyl(0.011, 0.011, 0.022, 10, ch.c1, 9, m4trs(0, wy, wz + 0.004, PI / 2)); } // hub
+  if (ch.pend === 'ice') { g.sphere(0.03, 4, 2, ch.c2, 9, m4trs(0, py - 0.012, pz + 0.004, 0, PI / 4, 0, 1, 1.35, 0.5)); g.sphere(0.012, 6, 4, 0xffffff, 9, m4trs(0, py + 0.02, pz)); }
+  return (CHAIN_CACHE[ch.id] = g.build(R));
+}
 function riderGeos(R, gear) {
   const key = [gear.helmet.id, gear.top.id, gear.pants.id, gear.shoes.id, gear.faceTex ? 'F' : ''].join('|');
   return RIDER_CACHE[key] || (RIDER_CACHE[key] = riderGeosBuild(R, gear));
@@ -2002,6 +2059,7 @@ class Rider {
     const h = mk('helmet', geos.helmet).setPaint(gear.helmet.c1, gear.helmet.c2 != null ? gear.helmet.c2 : 0x3a2a1e, skin);
     if (gear.helmet.chrome) h.mat = [1.0, 1.2, 0.75, 0]; else h.mat = [0.6, 1.0, 0.3, 0];
     if (topC.style === 'leather' || topC.style === 'race') this.nodes.torso.mat = [0.6, 0.8, 0.15, 0];
+    if (gear.chain && gear.chain.style !== 'none') { const c = new Node(chainGeo(this.R, gear.chain)); c.castShadow = false; c.mat = [1.0, 1.3, 0.8, 0]; this.nodes.torso.add(c); } // neck chain rides on the torso
     if (geos.visorGlass) { // see-through chin bar + visor, tinted the helmet's visor colour (or its main colour)
       const v = new Node(geos.visorGlass); v.prog = 'glass'; v.castShadow = false; v.broke = 0; v.crack = 0; v.hide = 0;
       const c = gear.helmet.visor != null ? gear.helmet.visor : gear.helmet.c1, lin = k => Math.pow(((c >> k) & 255) / 255, 2.2) * 0.6;
@@ -2400,18 +2458,29 @@ const GEAR = {
     { id: 'g_neon', name: 'Neon Gloves', price: 300, c1: 0x39ff6a, c2: 0x39ff6a },
     { id: 'g_blue', name: 'Blue Gloves', price: 150, c1: 0x1f5fd6, c2: 0x1f5fd6 },
   ],
+  // chains: style = thin | rope | cuban (link size), pend = pendant on the chest, c1 = chain metal, c2 = pendant
+  chain: [
+    { id: 'c_none', name: 'No Chain', price: 0, style: 'none', c1: 0x55585e, c2: 0x55585e },
+    { id: 'c_silver', name: 'Silver Chain', price: 600, style: 'thin', c1: 0xd9dde3, c2: 0xd9dde3 },
+    { id: 'c_gold', name: 'Gold Chain', price: 1500, style: 'thin', c1: 0xf0c03a, c2: 0xf0c03a },
+    { id: 'c_cross', name: 'Gold Cross', price: 2800, style: 'thin', pend: 'cross', c1: 0xf0c03a, c2: 0xf0c03a },
+    { id: 'c_wheel', name: 'Wheel Pendant', price: 3200, style: 'rope', pend: 'wheel', c1: 0xd9dde3, c2: 0x2b2d33 },
+    { id: 'c_medal', name: 'Gold Medallion', price: 4000, style: 'rope', pend: 'medal', c1: 0xf0c03a, c2: 0xf0c03a },
+    { id: 'c_cuban', name: 'Gold Cuban Link', price: 6000, style: 'cuban', c1: 0xf0c03a, c2: 0xf0c03a },
+    { id: 'c_ice', name: 'Iced Out Cuban', price: 12000, style: 'cuban', pend: 'ice', c1: 0xeef6ff, c2: 0xbfe6ff },
+  ],
 };
-const GEAR_CATS = [['helmet', 'Helmet'], ['top', 'Top'], ['pants', 'Pants'], ['shoes', 'Shoes'], ['gloves', 'Gloves'], ['colors', 'Colors'], ['face', 'Face'], ['skin', 'Skin']];
+const GEAR_CATS = [['helmet', 'Helmet'], ['top', 'Top'], ['pants', 'Pants'], ['shoes', 'Shoes'], ['gloves', 'Gloves'], ['chain', 'Chains'], ['colors', 'Colors'], ['face', 'Face'], ['skin', 'Skin']];
 const TINT_CATS = [['helmet', 'Helmet'], ['top', 'Top'], ['pants', 'Pants'], ['shoes', 'Shoes'], ['gloves', 'Gloves']];
 const SAVE_KEY = 'wheeliecity.save.v1';
 function defaultSave() {
   return {
     v: 1, tokens: 0, bike: 'bmx',
     bikes: { bmx: { owned: true, up: { eng: 0, grip: 0, bal: 0 }, paint: 0 } },
-    gear: { owned: ['h_cap', 't_white', 'p_jeans', 's_white', 'g_black'], eq: { helmet: 'h_cap', top: 't_white', pants: 'p_jeans', shoes: 's_white', gloves: 'g_black', skin: 1 }, tint: {} },
+    gear: { owned: ['h_cap', 't_white', 'p_jeans', 's_white', 'g_black', 'c_none'], eq: { helmet: 'h_cap', top: 't_white', pants: 'p_jeans', shoes: 's_white', gloves: 'g_black', chain: 'c_none', skin: 1 }, tint: {} },
     settings: { camMode: 'follow', sens: 1, gfx: 'auto', units: 'mph', vol: 0.8, sfxVol: 0.9, engVol: 0.8, musVol: 0.6, musicRide: false, music: true, showFps: false, touch: 'auto', wheelCtl: 'button', wheelSide: 'right', wbDefault: 1 },
     stats: { best: 0, longest: 0, runs: 0, earned: 0, topSpeed: 0 }, seenHelp: false,
-    secret: {}, face: { on: false }, brew: { eq: null, owned: ['d_light'] }, map: 'day', weather: 'clear', chal: null,
+    secret: {}, face: { on: false }, brew: { eq: null, owned: ['d_light'] }, powers: { eq: null, owned: [] }, map: 'day', weather: 'clear', chal: null,
   };
 }
 let SAVE = defaultSave();
@@ -2426,9 +2495,13 @@ function loadSave() {
       SAVE.stats = Object.assign(d.stats, s.stats || {});
       SAVE.gear = Object.assign(d.gear, s.gear || {}); SAVE.gear.eq = Object.assign(defaultSave().gear.eq, (s.gear || {}).eq || {});
       SAVE.gear.tint = Object.assign({}, (s.gear || {}).tint || {});
+      if (!SAVE.gear.owned.includes('c_none')) SAVE.gear.owned.push('c_none'); // chains came later
+      if (SAVE.gear.owned.includes('c_rose')) { SAVE.gear.owned = SAVE.gear.owned.filter(id => id !== 'c_rose'); SAVE.tokens += 2200; } // Rose Gold Rope was removed: refund it
+      if (SAVE.gear.eq.chain === 'c_rose') SAVE.gear.eq.chain = 'c_none';
       if (!SAVE.gear.owned.includes('h_cap')) SAVE.gear.owned.push('h_cap'); // the cap is the free starter now (Open Face is gone)
       if (SAVE.gear.eq.helmet === 'h_open') SAVE.gear.eq.helmet = 'h_cap'; SAVE.gear.owned = SAVE.gear.owned.filter(id => id !== 'h_open');
       SAVE.secret = Object.assign({}, s.secret || {}); SAVE.face = Object.assign({ on: false }, s.face || {});
+      SAVE.powers = Object.assign({ eq: null, owned: [] }, s.powers || {});
       SAVE.brew = Object.assign({ eq: null, owned: ['d_light'] }, s.brew || {}); if (!SAVE.brew.owned.includes('d_light')) SAVE.brew.owned.push('d_light');
       if (!SAVE.bikes.bmx) SAVE.bikes.bmx = { owned: true, up: { eng: 0, grip: 0, bal: 0 }, paint: 0 };
     }
@@ -2439,7 +2512,7 @@ function bikeDef(id) { return BIKES.find(b => b.id === id) || BIKES[0]; }
 function gearItem(cat, id) { return GEAR[cat].find(g => g.id === id) || GEAR[cat][0]; }
 function equippedGear() {
   const e = SAVE.gear.eq;
-  const g = { helmet: gearItem('helmet', e.helmet), top: gearItem('top', e.top), pants: gearItem('pants', e.pants), shoes: gearItem('shoes', e.shoes), gloves: gearItem('gloves', e.gloves), skin: SKINS[e.skin] || SKINS[1] };
+  const g = { helmet: gearItem('helmet', e.helmet), top: gearItem('top', e.top), pants: gearItem('pants', e.pants), shoes: gearItem('shoes', e.shoes), gloves: gearItem('gloves', e.gloves), chain: gearItem('chain', e.chain), skin: SKINS[e.skin] || SKINS[1] };
   if (SAVE.face && SAVE.face.on && FACE.tex) g.faceTex = FACE.tex; // custom face drawing
   const dk = SAVE.brew && SAVE.brew.eq ? drinkDef(SAVE.brew.eq) : null; if (dk) g.drink = dk; // Brewskies bottle
   return tintGear(g, SAVE.gear.tint);
@@ -2961,6 +3034,7 @@ class World {
     const pRect = P && P.alive ? P.rect() : null;
     const pzc = pRect ? (pRect.z0 + pRect.z1) / 2 : 0, pHalf = pRect ? (pRect.z1 - pRect.z0) / 2 : 0;
     for (const c of this.cars) {
+      if (c.fly) { if (!c.flyDone) POWERS.flyStep(c, dt, this); continue; } // thrown by a power
       if (c.scripted) { // the driver scene is steering this one
         c.node.pos[0] = c.x; c.node.pos[2] = c.z; c.node.quat = qAxis([0, 1, 0], c.yawS); c.node.lights[0] = c.v < 0.5 ? 1 : 0; c.node.lights[1] = bl; c.node.lights[2] = bl; continue;
       }
@@ -3185,6 +3259,8 @@ const TRICKS = [
   { id: 'oneHand', name: 'ONE HAND', btn: 'ONE<br>HAND', key: 'Digit2', alt: ['KeyE'], label: '2', bonus: 1.4, diff: 0.3 },
   { id: 'kneeKnock', name: 'KNEE KNOCK', btn: 'KNEE<br>KNOCK', key: 'Digit3', alt: [], label: '3', bonus: 1.0, diff: 0.4 },
   { id: 'feetBar', name: 'FEET OVER BAR', btn: 'FEET<br>OVER BAR', key: 'Digit4', alt: [], label: '4', bonus: 1.4, diff: 0.5 },
+  { id: 'superman', name: 'SUPERMAN', btn: 'SUPER<br>MAN', key: 'Digit5', alt: [], label: '5', bonus: 2.2, diff: 0.7 },
+  { id: 'crossUp', name: 'CROSS-UP', btn: 'CROSS<br>UP', key: 'Digit6', alt: [], label: '6', bonus: 1.6, diff: 0.45 },
 ];
 const TRICK_BY = {}; for (const t of TRICKS) TRICK_BY[t.id] = t;
 const TRICK_NAMES = { clock: "12 O'CLOCK", scrape: 'SCRAPER', drag: 'FOOT DRAG' };
@@ -3231,7 +3307,7 @@ class Player {
     const I = this.inp, st = this.st, G = this.G, k = this.def.kind;
     this.lifeT += dt;
     let th = this.pitch, w = this.pitchV, v = this.speed;
-    const top = st.top;
+    const bo = this.boost || 0, top = st.top * (1 + 0.5 * bo); // Nitro
     // stance
     this.standAmt = damp(this.standAmt, this.stand ? 1 : 0, 7, dt);
     let noThr = 0, diff = 0;
@@ -3257,7 +3333,8 @@ class Player {
     // longitudinal
     let thr = Math.max(I.gas, !nh ? I.wheelie * 0.6 : 0); if (nh) thr = 0;
     this.thr = thr;
-    let a = st.acc * thr * (1 - Math.pow(Math.min(v / top, 1), 2.4));
+    if (bo > 0) thr = Math.max(thr, bo);
+    let a = st.acc * (1 + 1.8 * bo) * thr * (1 - Math.pow(Math.min(v / top, 1), 2.4));
     if (k === 'bmx' && thr > 0) a *= 1 + 0.6 * Math.max(0, 1 - v / 5);
     const burnout = I.gas > 0.5 && I.brake > 0.5 && v < 2.5 && th <= 0.02 && k !== 'bmx';
     this.burn = burnout ? 1 : damp(this.burn, 0, 6, dt);
@@ -3350,6 +3427,7 @@ class Player {
     if (this.def.owner) { // owner's bike: plough straight through and blow the car to pieces
       const r = this.rect();
       for (const c of [...this.g.world.cars]) {
+        if (c.fly) continue;
         if (Math.abs(c.z - (r.z0 + r.z1) / 2) > c.L / 2 + 3) continue;
         if (r.x1 > c.x - c.W / 2 && r.x0 < c.x + c.W / 2 && r.z1 > c.z - c.L / 2 - 0.4 && r.z0 < c.z + c.L / 2) smashCar(c, this);
       }
@@ -3358,6 +3436,7 @@ class Player {
     if (this.protect > 0) return; // brief spawn protection after a duel respawn
     const r = this.rect();
     for (const c of this.g.world.cars) {
+      if (c.fly) continue; // thrown by a power: sails over you
       if (Math.abs(c.z - (r.z0 + r.z1) / 2) > c.L / 2 + 3) { continue; }
       const cx0 = c.x - c.W / 2, cx1 = c.x + c.W / 2, cz0 = c.z - c.L / 2, cz1 = c.z + c.L / 2;
       if (r.x1 > cx0 && r.x0 < cx1 && r.z1 > cz0 && r.z0 < cz1) { this.crash('car', c); return; }
@@ -3387,7 +3466,7 @@ class Player {
         if (th > 0 || th < -6 * DEG) for (const tr of TRICKS) {
           if ((this.pw[tr.id] || 0) > 0.7) {
             M += tr.bonus; ch[tr.id] = true;
-            if (!T.used[tr.id]) { T.used[tr.id] = 1; const n = Object.keys(T.used).length; if (n >= 2) { T.combo += 0.25; this.g.popup(n + ' TRICK COMBO  +' + T.combo.toFixed(2) + 'x', 'chip'); } }
+            if (!T.used[tr.id]) { T.used[tr.id] = 1; const n = Object.keys(T.used).length; if (n >= 2) { T.combo = 0.75 * (n - 1); T.comboN = n; this.g.popup('🔥 ' + n + '-TRICK COMBO  +' + T.combo.toFixed(2) + 'x', 'chip'); AUD.chime && AUD.chime(n >= 3); } } // chain different tricks in one wheelie
           }
         }
         M += T.combo;
@@ -3407,7 +3486,7 @@ class Player {
     this.g.onBank(T);
   }
   nearMiss(c, relv) {
-    CHAL.note('near');
+    CHAL.note('near'); POWERS.near();
     const S = clamp(0.7 + this.speed / 22, 0.7, 4.6);
     if (this.trick && this.trick.t > 0) { const b = Math.round(250 * S * (this.trick.C || 1) * BREW.mult()); this.trick.pts += b; this.trick.nm++; this.g.popup('NEAR MISS +' + fmt(b), 'nm'); }
     else { const b = Math.round(60 * S); this.g.addTokens(Math.max(1, Math.round(b / 10)), true); this.g.popup('NEAR MISS +' + fmt(b), 'nm'); this.g.runPts += b; }
@@ -3493,10 +3572,32 @@ class Player {
       dragKp = vLerp(dragKp, m4dir(Mi, [0, -0.3, 1]), dg);
       supKp = m4dir(Mi, [0.7, 0.75, 0.45]);
     }
+    // superman legs: thighs trail straight back, knees bent so the lower legs kick UP behind you (feet in the air).
+    // Built in the heading frame so it holds in a high wheelie too: thighs follow the bike's angle only as far as
+    // the ground allows, and the shins always point up into the air.
+    const smFeet = [null, null], smKp = [null, null];
+    {
+      const M = this.Mh, Mi = this.Mhinv, Lt = B.thigh, Ls = B.shin * 0.985;
+      const pelS = vAdd(seatTop, [0, 0.2, -0.3]);
+      for (let k = 0; k < 2; k++) {
+        const sd = k ? -1 : 1;
+        const hipW = m4pt(M, vAdd(pelS, [sd * B.hipW, -0.04, 0]));
+        const lim = Math.asin(clamp((hipW[1] - 0.25) / Lt, -1, 1));
+        const phi = Math.max(0.05, Math.min(0.05 + Math.max(0, th) * 0.75, lim)); // thigh angle below level
+        const knW = [hipW[0] + sd * 0.02, hipW[1] - Math.sin(phi) * Lt, hipW[2] - Math.cos(phi) * Lt];
+        const a = 1.05; // shin angle above level: lower legs kicked up behind
+        const ftW = [knW[0], knW[1] + Math.sin(a) * Ls, knW[2] - Math.cos(a) * Ls];
+        smFeet[k] = m4pt(Mi, ftW);
+        smKp[k] = m4dir(Mi, [0, -1, -0.35]); // knees bend toward the road
+      }
+    }
     const D = {
+      superman: { pel: vAdd(seatTop, [0, 0.2, -0.3]), psi: 0, al: PI / 2 - Math.max(0, th) - 0.18, hands: 'grips', feet: smFeet, kp: smKp, cap: 0.3, flat: true },
       seatStand: { pel: ssPel, psi: 0, al: lerp(0.3 - th * 0.25, 0.12, dg), hands: 'grips', feet: ssFeet, kp: [supKp ? vLerp([0.3, 0.2, 1], supKp, dg) : [0.3, 0.2, 1], dragKp], cap: lerp(1.4, 0.35, dg) },
       oneHand: { pel: basePel, psi: 0, al: baseAl - 0.08, hands: 'one' },
       kneeKnock: { pel: vAdd(seatTop, [0, 0.4, 0.14]), psi: 0, al: 0.3 - th * 0.25, hands: 'grips', feet: [vAdd(seatTop, [0.11, 0.07, -0.38]), vAdd(seatTop, [-0.11, 0.07, -0.38])], kp: [[0.15, -1, 0.9], [-0.15, -1, 0.9]] },
+      // cross-up: sat sideways, both legs hanging over the left side
+      crossUp: { pel: vAdd(sit, [-0.05, 0.03, 0]), psi: 0.75, al: baseAl * 0.6 + 0.05, hands: 'grips', feet: [vAdd(seatTop, [0.38, -0.36, 0.16]), vAdd(seatTop, [0.33, -0.4, -0.02])], kp: [[1, 0.3, 0.5], [1, 0.3, 0.3]], cap: 0.9 },
       feetBar: { pel: vAdd(sit, [0, 0.02, -0.12]), psi: 0, al: -0.12 - th * 0.3, hands: 'grips', feet: [vAdd(G.grips[0], [-0.05, 0.11, 0.24]), vAdd(G.grips[1], [0.05, 0.11, 0.24])], kp: [[0.25, 1, 0.25], [-0.25, 1, 0.25]] },
     };
 
@@ -3523,7 +3624,7 @@ class Player {
     }
     // never lean INTO the bike: in a high wheelie the bike's nose points up past your face, so keep the torso at least
     // ~0.5 rad behind the bike's own axis (arms stretch for the bars instead of the chest going through the tank)
-    if (th > 0) al = Math.min(al, Math.max(-0.35, PI / 2 - th - 0.5));
+    if (th > 0) al = Math.min(al, Math.max(-0.35, PI / 2 - th - 0.5 + 0.38 * (this.pw.superman || 0))); // superman lies along the bike, above it
     const tdir = torsoAt(al);
     const neck = vAddS(pel, tdir, tl);
     const shL = vAddS(vAddS(neck, l, B.shoulderW), tdir, -0.05), shR = vAddS(vAddS(neck, l, -B.shoulderW), tdir, -0.05);
@@ -3598,6 +3699,7 @@ class Player {
   }
   crash(type, car, push) {
     if (!this.alive) return;
+    if (this.shield && !DUEL.on) { POWERS.shieldSave(this, type, car); return; } // Shield power eats the crash
     if (this.def.owner && !(DUEL.inMatch() && DUEL.isCb())) { // immortal: nothing knocks the owner off (except in Cops & Bikers, to keep it fair)
       const t = performance.now(); if (!this.immT || t - this.immT > 1200) { this.immT = t; this.g.popup(type === 'shot' ? 'BULLETPROOF' : 'UNTOUCHABLE', 'chip'); }
       return;
@@ -3852,7 +3954,7 @@ const INPUT = {
         if (c === 'Comma') cam.rotate(-80, 0); if (c === 'Period') cam.rotate(80, 0);
         if (keyTrick[c]) onEdge('trick', keyTrick[c]);
         if (c === 'KeyQ' || c === 'KeyK') onEdge('kick');
-        if (c === 'Space') onEdge('shoot'); if (c === 'KeyC') onEdge('scope'); if (c === 'KeyT' || c === 'Tab') onEdge('target'); if (c === 'KeyB') onEdge('drink'); // Cops & Bikers (only does anything as a cop)
+        if (c === 'Space') onEdge('shoot'); if (c === 'KeyC') onEdge('scope'); if (c === 'KeyT' || c === 'Tab') onEdge('target'); if (c === 'KeyB') onEdge('drink'); if (c === 'KeyG') onEdge('power'); // Cops & Bikers (only does anything as a cop)
       }
       this.keys.add(c);
     };
@@ -3908,7 +4010,7 @@ const INPUT = {
     const kb = document.getElementById('kickhud');
     kb.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); try { kb.setPointerCapture(e.pointerId); } catch (er) { } onEdge('kick'); });
     kb.addEventListener('contextmenu', e => e.preventDefault());
-    for (const [id, ev] of [['t-shoot', 'shoot'], ['t-scope', 'scope'], ['t-next', 'target'], ['t-drink', 'drink']]) { const b = document.getElementById(id); b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); AUD.init(); this.usedTouch = true; try { b.setPointerCapture(e.pointerId); } catch (er) { } onEdge(ev); }); b.addEventListener('contextmenu', e => e.preventDefault()); }
+    for (const [id, ev] of [['t-shoot', 'shoot'], ['t-scope', 'scope'], ['t-next', 'target'], ['t-drink', 'drink'], ['t-power', 'power']]) { const b = document.getElementById(id); b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); AUD.init(); this.usedTouch = true; try { b.setPointerCapture(e.pointerId); } catch (er) { } onEdge(ev); }); b.addEventListener('contextmenu', e => e.preventDefault()); }
     // ---- right side: GAS, BRAKE and trick toggles. Each button owns its own pointers -> never feeds the camera
     const tg = document.getElementById('t-tricks');
     const items = TRICKS.map(t => [t.id, t.btn]);
@@ -3999,7 +4101,9 @@ const INPUT = {
     // Brewskies DRINK button: the next free spot on the right
     { const dsz = s * 0.78; // landscape: the next free spot beside the trick buttons; portrait: above BRAKE
       if (land) { const sp = spots[1] || spots[0]; pos('t-drink', sp[0] + (ws - dsz) / 2, sp[1] + (ws - dsz) / 2, dsz, dsz, true, dsz * 0.2); }
-      else pos('t-drink', Rr + (gs - dsz) / 2, bot + gs + g + bs + g * 1.3, dsz, dsz, true, dsz * 0.2); }
+      else pos('t-drink', Rr + (gs - dsz) / 2, bot + gs + g + bs + g * 1.3, dsz, dsz, true, dsz * 0.2);
+      // POWER: beside the stick (landscape) / above DRINK (portrait)
+      const psz = s * 0.82; if (land) pos('t-power', sl + 10 + 2 * R + g * 1.6, bot + 2 * R * 0.55, psz, psz, false, psz * 0.2); else pos('t-power', Rr + (gs - psz) / 2, bot + gs + g + bs + g * 2.3 + dsz, psz, psz, true, psz * 0.2); }
     // Cops & Bikers: SHOOT beside GAS, SCOPE above it (only shown while you're a cop)
     // (cops don't drive, so GAS/BRAKE and the stick are hidden: SHOOT takes the GAS corner, SCOPE the BRAKE spot)
     const scs = s * 0.86, nxs = s * 0.72;
@@ -4015,6 +4119,7 @@ const INPUT = {
       const y = land ? bot + (rows - 1 - r) * (ts + tg) : bot + gs + g + bs + g * 1.6 + (rows - 1 - r) * (ts + tg);
       pos(b, x, y, ts, ts, true, ts * 0.16);
     });
+    try { LAYOUT.apply(); } catch (e) { } // the player's own button positions
   },
 };
 
@@ -4437,7 +4542,7 @@ const STOMP = {
     q = new GB(); q.cyl(1, 1, 1, 24, 0xcfe8ff, 4, m4trs(0, 0.5, 0), false); this.beam = prop(q, [0, 0, 0, 1]); this.beam.castShadow = false;
     q = new GB(); q.cyl(1, 1.15, 0.03, 24, 0x161412, 0); q.cyl(1.25, 1.35, 0.06, 24, 0x2a2622, 0, m4trs(0, -0.02, 0)); this.craterGeo = q.build(R);
     this.npcs = [1, 2].map(() => { const r = new Rider(R, scene); r.setGear(this.gear({ shirt: 0xffffff, skin: SKINS[2], hair: HAIR[1] })); r.setVisible(false); return r; });
-    this.R = R; this.scene = scene; this.npc = new Rider(R, scene); this.npc.setGear(this.gear({ shirt: 0xffffff, skin: SKINS[1], hair: HAIR[0] })); this.npc.setVisible(false); },
+    this.R = R; this.scene = scene; this.npc = new Rider(R, scene); this.npc.setGear(this.gear({ shirt: 0xffffff, skin: SKINS[1], hair: HAIR[0] })); this.npc.setVisible(false); this.init2(R, scene); },
   gear(look, cop) {
     const g = { helmet: cop ? Object.assign({}, gearItem('helmet', 'h_cap'), { c1: 0x15223f, c2: 0x15223f }) : Object.assign({}, gearItem('helmet', 'h_none'), { c1: look.hair, c2: look.hair }), top: Object.assign({}, gearItem('top', 't_white'), { c1: look.shirt, c2: look.shirt }),
       pants: cop ? Object.assign({}, gearItem('pants', GEAR.pants[0].id), { c1: 0x15223f, c2: 0x15223f }) : gearItem('pants', pick(GEAR.pants.slice(0, 4)).id), shoes: gearItem('shoes', pick(GEAR.shoes.slice(0, 3)).id), gloves: Object.assign({}, GEAR.gloves[0], { c1: look.skin, c2: look.skin }), skin: look.skin };
@@ -4469,6 +4574,7 @@ const STOMP = {
     for (const n of this.eyes) n.visible = false; for (const n of this.beams) n.visible = false;
     if (S.dusted) { game.rider.setGear(equippedGear()); game.rider.setVisible(true); } // put the rider back together
     for (const k of ['bat', 'blower', 'nade', 'phone', 'tablet', 'ring', 'beam']) this[k].visible = false;
+    this.end2(S);
     for (const r of this.npcs) r.setVisible(false);
     if (S.friends) for (const f of S.friends) this.scene.remove(f.car.node);
     if (S.crater) this.scene.remove(S.crater);
@@ -4478,15 +4584,17 @@ const STOMP = {
     this.npc.setVisible(false); this.gun.visible = false; for (const r of this.trc) { r.n.visible = false; r.t = 0; } $('skiphint').classList.add('hidden');
   },
   // weights per ending; the big set pieces are the rare ones
-  pickEnd(far, onRoad) {
+  pickEnd(far, onRoad, d0 = 0) {
     if (this.forceEnd) return this.forceEnd;
-    const W = far ? { gun: 1, laser: 1, runover: 1, grenade: 1, blower: 1, elbow: 1, trunk: 1, friends: 1, orbital: 1 } // every ending equally likely
-      : { stomp: 1, gun: 1, laser: 1, runover: 1, bat: 1, blower: 1, grenade: 1, elbow: 1, trunk: 1, friends: 1, orbital: 1 };
-    if (!onRoad) delete W.runover;
+    const W = far ? { gun: 1, laser: 1, runover: 1, grenade: 1, blower: 1, elbow: 1, trunk: 1, friends: 1, orbital: 1, lasso: 1, carfu: 1, piano: 1, cart: 1, slam: 1, tow: 1, dumpster: 1, boombox: 1, revenge: 1 } // every ending equally likely
+      : { stomp: 1, gun: 1, laser: 1, runover: 1, bat: 1, blower: 1, grenade: 1, elbow: 1, trunk: 1, friends: 1, orbital: 1, lasso: 1, carfu: 1, piano: 1, cart: 1, slam: 1, tow: 1, dumpster: 1, boombox: 1, revenge: 1 };
+    if (!onRoad) delete W.runover; // he won't drive up on the sidewalk
+    if (d0 > 26) { delete W.trunk; delete W.slam; } // dragging / carrying you that far back to the car takes forever
+    if (this.lastEnd && W[this.lastEnd] && Object.keys(W).length > 1) delete W[this.lastEnd]; // never the same kill twice in a row
     let tot = 0; for (const k in W) tot += W[k]; let r = Math.random() * tot;
     for (const k in W) { r -= W[k]; if (r <= 0) return k; } return far ? 'gun' : 'stomp';
   },
-  farPick() { return this.forceFar || (Math.random() < 0.5 ? 'gun' : 'laser'); },
+  farPick() { return this.forceFar || (this.lastEnd === 'gun' ? 'laser' : this.lastEnd === 'laser' ? 'gun' : Math.random() < 0.5 ? 'gun' : 'laser'); },
   shift(dz) { for (const n of this.splats) n.pos[2] -= dz; const S = this.on; if (!S) return; if (S.cop) S.car.z -= dz; if (S.crater) S.crater.pos[2] -= dz; if (S.nadeP) S.nadeP[2] -= dz; if (S.friends) for (const f of S.friends) { f.car.z -= dz; f.car.node.pos[2] -= dz; if (f.pos) f.pos[2] -= dz; f.car.tz -= dz; } if (S.blowZ != null) S.blowZ -= dz; if (S.pos) S.pos[2] -= dz; if (S.wps) for (const w of S.wps) w[2] -= dz; },
   chest() { const V = game.verlet, I = game.ragIdx; if (!I || !V.P.length) return null; const a = V.P[I.shL].p, b = V.P[I.shR].p, c = V.P[I.pelvis].p; return [(a[0] + b[0] + c[0] * 2) / 4, (a[1] + b[1] + c[1] * 2) / 4, (a[2] + b[2] + c[2] * 2) / 4]; },
   update(dt) {
@@ -4504,9 +4612,10 @@ const STOMP = {
       if ((car.v < 0.3 && S.t > 0.15) || S.t > 1.5) {
         car.v = 0; S.t = 0;
         const c0 = ch || [car.x, 0, car.z], d0 = Math.hypot(c0[0] - car.x, c0[2] - car.z), onRoad = c0[0] > -3.3 && c0[0] < 3.3;
-        S.end = S.cop ? 'arrest' : this.pickEnd(d0 > this.gunAt + 3, onRoad);
-        for (let i = 0; i < 8 && S.end === 'trunk' && !this.hasTrunk(car) && !this.forceEnd; i++) S.end = this.pickEnd(d0 > this.gunAt + 3, onRoad); // trucks and vans have no trunk
-        if (S.end === 'trunk' && !this.hasTrunk(car)) S.end = 'stomp';
+        S.end = S.cop ? 'arrest' : this.pickEnd(d0 > this.gunAt + 3, onRoad, d0);
+        for (let i = 0; i < 8 && S.end === 'trunk' && !this.hasTrunk(car) && !this.forceEnd; i++) S.end = this.pickEnd(d0 > this.gunAt + 3, onRoad, d0); // trucks and vans have no trunk
+        if (S.end === 'trunk' && !this.hasTrunk(car)) S.end = this.lastEnd === 'stomp' ? 'gun' : 'stomp';
+        if (!this.forceEnd && !S.cop) this.lastEnd = S.end;
         const f = this.dirLocalW(m, [0, 0, 1]); car.yawS = Math.atan2(f[0], f[2]); car.x0 = car.x; car.z0 = car.z;
         if (S.end === 'runover') { S.ph = 'runover'; car.scripted = true; car.noBox = true; S.cam = 'side'; S.ro = null; }
         else if (S.end === 'elbow' || S.end === 'arrest') { S.ph = 'pull'; car.scripted = true; }
@@ -4532,7 +4641,7 @@ const STOMP = {
       this.pose({ x: S.pos[0], z: S.pos[2], yaw: S.yaw, hip: lerp(seat.belt - 0.12, 0.93, up), sit: 1 - up });
       if (k >= 1) {
         S.t = 0; const far = this.forceDist ? this.forceDist === 'far' : ch && Math.hypot(ch[0] - S.pos[0], ch[2] - S.pos[2]) > this.gunAt, e = this.force || S.end;
-        if (['bat', 'blower', 'grenade', 'elbow', 'trunk', 'friends', 'orbital', 'arrest'].includes(e)) { S.ph = e; S.st = 0; S.wps = e === 'bat' ? [WRECK.toWorld(car, [0, 0, -info.L / 2 - 0.7])].map(w => [w[0], 0, w[2]]) : this.route(car, S.pos, ch); }
+        if (['bat', 'blower', 'grenade', 'elbow', 'trunk', 'friends', 'orbital', 'arrest', ...NEW_KILLS].includes(e)) { S.ph = e; S.st = 0; S.wps = e === 'bat' ? [WRECK.toWorld(car, [0, 0, -info.L / 2 - 0.7])].map(w => [w[0], 0, w[2]]) : this.route(car, S.pos, ch); }
         else if (far && e !== 'stomp') S.ph = e === 'laser' ? 'laser' : 'gun';
         else { S.ph = 'walk'; S.close = e === 'laser' || e === 'gun' ? e : 'stomp'; S.wps = this.route(car, S.pos, ch); }
       }
@@ -4544,14 +4653,14 @@ const STOMP = {
       const stand = vAddS(flat, dir0, 0.5 / dl); // stop half a metre from the body
       const tgt = S.wps && S.wps.length ? S.wps[0] : stand;
       const d = vSub(tgt, S.pos); d[1] = 0; const dist = vLen(d);
-      const far = vDist([S.pos[0], 0, S.pos[2]], stand), sp = far > 1.2 ? 7.5 : 3;
+      const far = vDist([S.pos[0], 0, S.pos[2]], stand), sp = far > 5 ? Math.min(11, far * 1.3) : far > 1.2 ? 7.5 : 3;
       if (dist < 0.12) { if (S.wps && S.wps.length) S.wps.shift(); else { S.ph = S.close === 'stomp' ? 'stomp' : S.close; S.t = 0; S.n = 0; } }
       else { const st = Math.min(dist, sp * dt); S.pos[0] += d[0] / dist * st; S.pos[2] += d[2] / dist * st; S.yaw = turnTo(S.yaw, Math.atan2(d[0], d[2]), 10 * dt); }
       this.keepOut(car, S.pos);
       S.ph2 += dt * (sp > 4 ? 13 : sp * 2.9);
       this.pose({ x: S.pos[0], z: S.pos[2], yaw: S.yaw, walk: sp > 4 ? 1.9 : 1, ph: S.ph2 });
       game.world.obstacles.push({ x: S.pos[0], z: S.pos[2], w: 0.5, v: 0 });
-      if (S.t > (game.preview ? 10 : 3)) { S.ph = game.preview ? S.close : this.farPick(); S.t = 0; S.n = 0; } // still too far: forget running
+      if (S.t > 9) { S.ph = S.close; S.t = 0; S.n = 0; } // stuck somehow: do it from here rather than switch kills
       return;
     }
     game.world.obstacles.push({ x: S.pos[0], z: S.pos[2], w: 0.5, v: 0 });
@@ -4591,6 +4700,7 @@ const STOMP = {
     }
     if (S.ph === 'stomp') { // three big stomps
       S.yaw = turnTo(S.yaw, face, 8 * dt);
+      { const tg = this.standBy(ch, S.pos, 0.5), d = vSub(tg, S.pos); d[1] = 0; const dl = vLen(d); if (dl > 0.12) { const st = Math.min(dl, 7 * dt); S.pos[0] += d[0] / dl * st; S.pos[2] += d[2] / dl * st; } } // you slid: he follows, never stomps air
       const u = (S.t % 0.45) / 0.45, n = Math.floor(S.t / 0.45);
       if (n !== S.n) { S.n = n; S.hitDone = false; }
       if (n >= 3) { S.ph = 'taunt'; S.t = 0; }
@@ -4608,7 +4718,8 @@ const STOMP = {
   hold(node, hand, dir, on = true) { node.visible = on; if (!on) return; const z = vNorm(dir), x0 = vCross([0, 1, 0], z), x = vLen(x0) < 1e-3 ? [1, 0, 0] : vNorm(x0), y = vCross(z, x); m4basis(node.local, x, y, z, hand); },
   walkTo(S, tgt, dt, speed, opts) { // returns true once there
     const d = vSub(tgt, S.pos); d[1] = 0; const dist = vLen(d);
-    if (dist < 0.1 || (S.t > 3.5 && !(opts && opts.persist))) { /* there, or close enough: never keep everyone waiting */ this.pose(Object.assign({ x: S.pos[0], z: S.pos[2], yaw: S.yaw }, opts || {})); return true; }
+    if (dist < 0.1 || (S.t > 9 && !(opts && opts.persist))) { /* there (or hopelessly stuck): never keep everyone waiting */ this.pose(Object.assign({ x: S.pos[0], z: S.pos[2], yaw: S.yaw }, opts || {})); return true; }
+    if (!(opts && opts.back) && dist > 5) speed = Math.max(speed, Math.min(11, dist * 1.3)); // you landed far away: he sprints, so every kill plays out the same
     const st = Math.min(dist, speed * dt); S.pos[0] += d[0] / dist * st; S.pos[2] += d[2] / dist * st;
     if (!(opts && opts.back)) S.yaw = turnTo(S.yaw, Math.atan2(d[0], d[2]), 10 * dt);
     this.keepOut(S.car, S.pos); S.ph2 += dt * (speed > 4 ? 13 : speed * 2.9);
@@ -4663,6 +4774,7 @@ const STOMP = {
     if (!S.done && S.t > 1.2) { S.done = true; $('skiphint').classList.add('hidden'); }
   },
   endings(S, car, ch, dt, face) {
+    if (this.endings2(S, car, ch, dt, face)) return true;
     const info = car.node.info, t = S.t, up = [0, 1, 0];
     if (S.ph === 'bat') { // grab a bat from the trunk, walk up, and knock you down the street
       if (S.st === 0) { if (S.wps.length ? this.walkTo(S, S.wps[0], dt, 6.5) : true) { S.st = 1; S.t = 0; S.yaw = turnTo(S.yaw, Math.atan2(car.x - S.pos[0], car.z - S.pos[2]), 1); AUD.doorOpen(); } return true; }
@@ -4701,7 +4813,7 @@ const STOMP = {
     if (S.ph === 'grenade') { // lob it, turn around, walk away cool, never look back
       const N = this.npc;
       S.cam = S.st < 2 || t < 1.0 ? 'throw' : 'front'; // watch him throw it and the grenade fly, then turn to watch him walk off
-      if (S.st === 0) { const dist = Math.hypot(ch[0] - S.pos[0], ch[2] - S.pos[2]); if (dist > 16) { this.walkTo(S, this.standBy(ch, S.pos, 15), dt, 6.5); return true; } S.st = 1; S.t = 0; }
+      if (S.st === 0) { const dist = Math.hypot(ch[0] - S.pos[0], ch[2] - S.pos[2]); if (dist > 14 && !this.walkTo(S, this.standBy(ch, S.pos, 10), dt, 7)) return true; S.st = 1; S.t = 0; } // too far to throw: jog into range (he used to freeze here if you landed really far)
       if (S.st === 1) { // wind up and throw
         S.yaw = turnTo(S.yaw, face, 10 * dt); const k = sstep(0.35, 0.95, t);
         this.pose({ x: S.pos[0], z: S.pos[2], yaw: S.yaw, throwK: k }); this.hold(this.nade, N.J.haR, up, k < 0.95);
@@ -4907,14 +5019,14 @@ const STOMP = {
     V.C = V.C.filter(c => grp[c.a] == null || grp[c.b] == null || grp[c.a] === grp[c.b]);
     const cut = {}, stumps = [];
     const piece = (root, child, mates) => { // a copy of the torso joint travels with the piece, so the limb keeps its length
-      const q = V.P[I[root]], v = vScl(vSub(q.p, q.o), 0.35 / STEP), kick = vNorm([q.p[0] - at[0] + rand(-0.6, 0.6), 0, q.p[2] - at[2] + rand(-0.6, 0.6)]);
-      const add = [kick[0] * rand(2.5, 5), rand(4, 7), kick[2] * rand(2.5, 5)];
+      const q = V.P[I[root]], v = vScl(vSub(q.p, q.o), 0.12 / STEP), kick = vNorm([q.p[0] - at[0] + rand(-0.6, 0.6), 0, q.p[2] - at[2] + rand(-0.6, 0.6)]);
+      const add = [kick[0] * rand(1.2, 2.4), rand(3.5, 5.5), kick[2] * rand(1.2, 2.4)]; // up and a few metres out, so every piece lands in view
       const d = V.add(q.p, vAdd(v, add), q.r * 0.8, q.im, STEP, 'rider'); V.con(d, I[child], 1); cut[root] = d;
       for (const m of mates) { const r = V.P[I[m]]; r.o[0] = r.p[0] - (v[0] + add[0]) * STEP; r.o[1] = r.p[1] - (v[1] + add[1]) * STEP; r.o[2] = r.p[2] - (v[2] + add[2]) * STEP; }
       stumps.push(I[root], d);
     };
     piece('neck', 'head', ['head']); piece('shL', 'elL', ['elL', 'haL']); piece('shR', 'elR', ['elR', 'haR']); piece('hiL', 'knL', ['knL', 'ftL']); piece('hiR', 'knR', ['knR', 'ftR']);
-    for (const j of ['neck', 'shL', 'shR', 'pelvis', 'hiL', 'hiR']) { const r = V.P[I[j]]; for (let k = 0; k < 3; k++) r.o[k] = r.p[k] - (r.p[k] - r.o[k]) * 0.35; }
+    for (const j of ['neck', 'shL', 'shR', 'pelvis', 'hiL', 'hiR']) { const r = V.P[I[j]]; for (let k = 0; k < 3; k++) r.o[k] = r.p[k] - (r.p[k] - r.o[k]) * 0.12; }
     game.ragCut = cut; S.stumps = stumps; S.gibT = 0; S.gibAt = vCopy(at);
     const c = V.P[I.pelvis].p;
     for (let i = 0; i < 70; i++) PARTS.spawn(3, [c[0] + rand(-0.4, 0.4), c[1] + rand(0, 0.6), c[2] + rand(-0.4, 0.4)], [rand(-7, 7), rand(2, 10), rand(-7, 7)], rand(0.6, 1.2), rand(0.05, 0.13), [0.5, 0.01, 0.02, 0.95]);
@@ -4990,6 +5102,9 @@ const STOMP = {
     const S = this.on; if (!S || !S.cam || S.cam === 'shoulder') return false;
     const k = 1; let fc = null, yw = null, pt = 0.3, dist = 6;
     if (S.cam === 'side') { const ref = S.ph === 'runover' || S.ph === 'trunk' ? [S.car.x, 0, S.car.z] : S.pos || pel; fc = [(pel[0] + ref[0]) / 2, 0.9, (pel[2] + ref[2]) / 2]; yw = PI / 2; dist = clamp(Math.abs(pel[2] - ref[2]) * 0.9 + 5, 6, 14); pt = 0.32; }
+    else if (S.cam === 'duo' && S.pos) { // frame the driver and you, from the road side, closer in
+      const a = [pel[0], 0, pel[2]], b = S.duoAt || [S.pos[0], 0, S.pos[2]], d = vSub(b, a); d[1] = 0; const l = vLen(d) || 1, pp = [d[2] / l, 0, -d[0] / l], m = vLerp(a, b, 0.5), o = Math.sign((3.5 - m[0]) * pp[0] + 1e-6) > 0 ? pp : vScl(pp, -1);
+      fc = [m[0], 0.95, m[2]]; yw = Math.atan2(o[0], -o[2]); dist = clamp(l * 0.75 + 4.2, 5, 11); pt = 0.28; }
     else if (S.cam === 'follow') { fc = [pel[0], pel[1] + 0.3, pel[2]]; dist = 7; pt = 0.2; yw = cam.yaw; }
     else if (S.cam === 'front' && S.pos) { const f = [Math.sin(S.yaw), 0, Math.cos(S.yaw)]; fc = [S.pos[0] + f[0] * 0.8, 1.2, S.pos[2] + f[2] * 0.8]; yw = Math.atan2(f[0], -f[2]); dist = 4.2; pt = 0.08; }
     else if (S.cam === 'throw' && S.pos) { const yw0 = S.tYaw != null ? S.tYaw : Math.atan2(pel[0] - S.pos[0], pel[2] - S.pos[2]), f = [Math.sin(yw0), 0, Math.cos(yw0)], d = Math.hypot(pel[0] - S.pos[0], pel[2] - S.pos[2]); fc = [S.pos[0] + f[0] * Math.min(3, d * 0.3) - f[2] * 0.95, 1.3, S.pos[2] + f[2] * Math.min(3, d * 0.3) + f[0] * 0.95]; yw = Math.atan2(-f[0], f[2]); dist = 5.2; pt = 0.14; }
@@ -4998,7 +5113,7 @@ const STOMP = {
     else if (S.cam === 'call' && S.pos) { // close on his face and phone, from the side away from his car
       const f = [Math.sin(S.yaw), 0, Math.cos(S.yaw)], out = vNorm([S.pos[0] - S.car.x, 0, S.pos[2] - S.car.z]), o = vNorm([f[0] * 0.55 + out[0], 0, f[2] * 0.55 + out[2]]);
       fc = [S.pos[0], 1.55, S.pos[2]]; yw = Math.atan2(o[0], -o[2]); dist = 2.4; pt = 0.05; }
-    else if (S.cam === 'gib' && S.gibAt) { fc = [pel[0], 0.4, pel[2]]; dist = 8.5; pt = 0.5; yw = cam.yaw + real * 0.25; }
+    else if (S.cam === 'gib' && S.gibAt) { fc = [pel[0], 0.4, pel[2]]; dist = 6.5; pt = 0.55; yw = cam.yaw + real * 0.25; }
     else if (S.cam === 'trunk') { const info = S.car.node.info, sd = Math.sign(WRECK.toLocal(S.car, S.pos)[0]) || 1, c = WRECK.toWorld(S.car, [0, 0.9, -info.L / 2 + 0.2]), e = WRECK.toWorld(S.car, [sd * 0.9, 0.9, -info.L / 2 - 1]), o = vNorm([e[0] - c[0], 0, e[2] - c[2]]);
       fc = c; yw = Math.atan2(o[0], -o[2]); dist = 4.6; pt = 0.32; }
     else if (S.cam === 'sky') { fc = [pel[0], 0.5, pel[2]]; dist = 13; pt = 0.75; yw = cam.yaw; }
@@ -5139,13 +5254,22 @@ const KILL_LIST = [
   { id: 'trunk', name: 'Trunk Ride', d: 'Stuffed in the trunk and driven off.' },
   { id: 'friends', name: 'The Homies', d: 'One phone call and three cars pull up.' },
   { id: 'orbital', name: 'Orbital Strike', d: 'He hacks a satellite. From space.' },
+  { id: 'lasso', name: 'The Lasso', d: 'Roped, tied to his bumper and dragged down the street.' },
+  { id: 'carfu', name: 'Car Fu', d: 'A flurry of hits, then a slow-mo flying kick.' },
+  { id: 'piano', name: 'Piano Drop', d: 'He points at the sky. You look up too late.' },
+  { id: 'cart', name: 'Shopping Cart', d: 'Loaded into a cart and sent flying down the road.' },
+  { id: 'slam', name: 'Body Slam', d: 'Lifted overhead and slammed onto his hood.' },
+  { id: 'tow', name: 'Tow Truck', d: 'Hooked by the ankles and towed away upside down.' },
+  { id: 'dumpster', name: 'Dumpster', d: 'Dragged off and thrown out with the trash.' },
+  { id: 'boombox', name: 'Bass Drop', d: 'The beat builds, then the bass blows you away.' },
+  { id: 'revenge', name: 'Revenge Ride', d: 'He takes your bike and wheelies right over you.' },
   { id: 'arrest', name: 'Under Arrest', d: 'Shot down by the cops, cuffed and taken in.' },
 ];
 const KILL_KEY = 'wheelie-city-kills', KSNAP_KEY = 'wheelie-city-kill-snaps';
 const KILLS = {
   got: {}, snaps: {}, want: null, ver: { gun: 'close', laser: 'close' }, // which version to preview for kills that have a close and a far one
   // seconds into each kill when the snapshot looks best (explosions snap just after the blast instead)
-  SNAP: { stomp: 0.8, gun: 1.3, laser: 1.5, runover: 1.7, bat: 2.2, blower: 2.6, elbow: 2.1, trunk: 2.8, friends: 5.5, arrest: 2.4, grenade: 99, orbital: 99 },
+  SNAP: { stomp: 0.8, gun: 1.3, laser: 1.5, runover: 1.7, bat: 2.2, blower: 2.6, elbow: 2.1, trunk: 2.8, friends: 5.5, arrest: 2.4, grenade: 99, orbital: 99, lasso: 99, carfu: 99, piano: 99, cart: 99, slam: 99, tow: 99, dumpster: 99, boombox: 99, revenge: 99 },
   load() {
     try { this.got = JSON.parse(localStorage.getItem(KILL_KEY) || '{}') || {}; } catch (e) { this.got = {}; }
     try { this.snaps = JSON.parse(localStorage.getItem(KSNAP_KEY) || '{}') || {}; } catch (e) { this.snaps = {}; }
@@ -5163,7 +5287,8 @@ const KILLS = {
     const id = this.idOf(S); if (id && !S.kId) { S.kId = id; S.kT = 0; this.found(id); }
     if (!S.kId || S.kSnap) return; S.kT += dt;
     if (S.boomed) S.kB = (S.kB || 0) + dt;
-    if (S.done || S.kB > 0.5 || S.kT > this.SNAP[S.kId]) { S.kSnap = true; if (!this.snaps[S.kId]) this.want = S.kId; }
+    if (S.snapNow) S.kS = (S.kS || 0) + dt;
+    if (S.done || S.kB > 0.5 || S.kS > 0.15 || S.kT > this.SNAP[S.kId]) { S.kSnap = true; if (!this.snaps[S.kId]) this.want = S.kId; }
   },
   // right after the frame is drawn: copy the canvas into a small JPEG for the card
   capture(src) {
@@ -5347,6 +5472,27 @@ const KART = {
         g.strokeStyle = s.c('#ff2020'); g.lineWidth = 3; g.beginPath(); g.ellipse(235, Y + 2, 46, 11, 0, 0, 7); g.stroke();
         gr = g.createLinearGradient(205, 0, 265, 0); gr.addColorStop(0, s.c('rgba(207,232,255,0)')); gr.addColorStop(0.5, s.c('#eaf6ff')); gr.addColorStop(1, s.c('rgba(207,232,255,0)')); g.fillStyle = lock ? '#000' : gr; g.fillRect(205, 0, 60, Y + 2);
         vic(244, Y - 4); break;
+      case 'lasso': s.car(g, 70, Y, 120, '#2a5d8f', {}); g.strokeStyle = s.c('#c8a26a'); g.lineWidth = 3; g.beginPath(); g.moveTo(132, Y - 18); g.quadraticCurveTo(170, Y + 2, 205, Y - 10); g.stroke();
+        blood(230, Y + 4, 30); vic(214, Y - 2); for (let i = 0; i < 6; i++) { g.fillStyle = s.c('#ffd24a'); g.fillRect(222 + i * 8, Y - 2 + (i % 2) * 3, 3, 3); }
+        g.strokeStyle = s.c('#fff'); g.lineWidth = 2; for (const y of [-40, -28]) { g.beginPath(); g.moveTo(4, Y + y); g.lineTo(30, Y + y); g.stroke(); } break;
+      case 'carfu': s.car(g, 50, Y, 100, '#8a1c1c', { door: 1 }); s.person(g, 175, Y - 34, 62, 'kick', D, -0.25); g.fillStyle = s.c('#ffe14a'); s.star(g, 222, Y - 46, 14, 6, 9);
+        s.person(g, 262, Y - 30, 52, 'flex', V, 1.3); blood(262, Y + 4, 18); break;
+      case 'piano': s.car(g, 50, Y, 100, '#4a4a52', { door: 1 }); s.person(g, 118, Y, 60, 'stand', D); g.strokeStyle = s.c(D.shirt); g.lineWidth = 4; g.beginPath(); g.moveTo(122, Y - 44); g.lineTo(130, Y - 70); g.stroke();
+        blood(230, Y + 6, 46); g.fillStyle = s.c('#111114'); g.fillRect(190, Y - 52, 84, 46); g.fillStyle = s.c('#f4f1e8'); g.fillRect(194, Y - 26, 76, 7); g.fillStyle = s.c('#111114'); for (let i = 0; i < 7; i++) g.fillRect(198 + i * 10, Y - 26, 4, 4);
+        g.strokeStyle = s.c('#d9a273'); g.lineWidth = 5; g.beginPath(); g.moveTo(186, Y - 2); g.lineTo(170, Y); g.stroke(); break;
+      case 'cart': s.car(g, 40, Y, 90, '#6a6e76', { door: 1 }); s.person(g, 110, Y, 58, 'hold', D);
+        g.strokeStyle = s.c('#b9bec6'); g.lineWidth = 2.5; g.strokeRect(196, Y - 56, 62, 34); for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(200 + i * 10, Y - 56); g.lineTo(200 + i * 10, Y - 22); g.stroke(); }
+        g.beginPath(); g.moveTo(196, Y - 56); g.lineTo(186, Y - 66); g.stroke(); g.fillStyle = s.c('#111'); for (const x of [204, 250]) { g.beginPath(); g.arc(x, Y - 14, 6, 0, 7); g.fill(); }
+        s.person(g, 226, Y - 70, 44, 'flex', V, 0.4); break;
+      case 'slam': s.car(g, 175, Y, 150, '#c9c9c4', {}); s.person(g, 70, Y, 64, 'flex', D); vic(150, Y - 64); g.fillStyle = s.c('#ffe14a'); s.star(g, 156, Y - 50, 18, 7, 10); blood(160, Y - 44, 20); break;
+      case 'tow': g.save(); s.car(g, 130, Y, 150, '#f2b705', {}); g.restore(); g.fillStyle = s.c('#f2b705'); g.save(); g.translate(68, Y - 40); g.rotate(-0.6); g.fillRect(-60, -5, 66, 9); g.restore();
+        g.strokeStyle = s.c('#222'); g.lineWidth = 2; g.beginPath(); g.moveTo(18, Y - 76); g.lineTo(18, Y - 40); g.stroke(); s.person(g, 18, Y - 38 - 26, 52, 'stand', V, Math.PI); break;
+      case 'dumpster': g.fillStyle = s.c('#1d5a35'); g.fillRect(170, Y - 58, 110, 58); g.save(); g.translate(170, Y - 58); g.rotate(-0.9); g.fillRect(0, -4, 110, 6); g.restore(); s.person(g, 112, Y, 62, 'flex', D); s.person(g, 222, Y - 70, 46, 'flex', V, 2.4);
+        g.fillStyle = s.c('#9cc06a'); for (let i = 0; i < 6; i++) g.fillRect(180 + i * 15, Y - 66 - (i % 3) * 4, 6, 6); break;
+      case 'boombox': s.car(g, 50, Y, 100, '#20262e', { door: 1 }); s.person(g, 112, Y, 60, 'flex', D); g.fillStyle = s.c('#1c1c20'); g.fillRect(140, Y - 18, 36, 18); g.fillStyle = s.c('#555'); g.beginPath(); g.arc(150, Y - 9, 6, 0, 7); g.arc(166, Y - 9, 6, 0, 7); g.fill();
+        g.strokeStyle = s.c('#6aff8a'); g.lineWidth = 3; for (const r of [24, 40, 58]) { g.beginPath(); g.arc(158, Y - 9, r, -0.6, 0.6); g.stroke(); } vic(266, Y - 26, -0.6); break;
+      case 'revenge': vic(160, Y - 2); blood(170, Y + 4, 26); g.save(); g.translate(200, Y); g.rotate(-0.5); g.strokeStyle = s.c('#2f6fd6'); g.lineWidth = 4; g.beginPath(); g.moveTo(-34, -10); g.lineTo(0, -22); g.lineTo(26, -10); g.moveTo(0, -22); g.lineTo(18, -36); g.stroke();
+        g.strokeStyle = s.c('#111'); g.lineWidth = 3; g.beginPath(); g.arc(-34, -10, 14, 0, 7); g.stroke(); g.beginPath(); g.arc(26, -10, 14, 0, 7); g.stroke(); g.restore(); s.person(g, 196, Y - 24, 54, 'hold', D, -0.5); break;
       case 'arrest': s.car(g, 80, Y, 130, '#121214', { police: 1, door: 1 }); s.person(g, 236, Y, 58, 'cuff', V); s.person(g, 212, Y, 64, 'hold', { shirt: '#1a2a55', skin: '#a8754f', pants: '#15223f', cap: '#15223f' }); break;
     }
   },
@@ -5373,6 +5519,626 @@ const KART = {
     g.restore();
   },
 };
+
+// ---- 93f_layout.js ----
+// ================= MOVABLE TOUCH CONTROLS, AUTO-UPDATE, SAVE BACKUP =================
+// Layout: each control keeps the spot INPUT.layoutTouch() gives it, plus an offset the player dragged it by.
+// Offsets are stored as fractions of the screen, separately for portrait and landscape.
+const LAYOUT = {
+  IDS: [['stick', 'Stick'], ['t-gas', 'Gas'], ['t-brake', 'Brake'], ['t-wheelie', 'Wheelie'], ['tricks', 'Tricks'], ['t-drink', 'Drink'], ['t-power', 'Power']],
+  FOLLOW: { 't-shoot': 't-gas', 't-scope': 't-brake' }, // cop buttons sit where GAS / BRAKE are
+  key() { return innerWidth > innerHeight ? 'land' : 'port'; },
+  get() { const L = SAVE.settings.layout || (SAVE.settings.layout = {}); return L[this.key()] || (L[this.key()] = {}); },
+  els(id) { if (id === 'tricks') return [...document.querySelectorAll('#t-tricks .tb')]; if (id === 'stick') return [$('t-stickzone')]; const e = $(id); return e ? [e] : []; },
+  // runs at the end of INPUT.layoutTouch()
+  apply() {
+    const o = this.get(), W = innerWidth, H = innerHeight;
+    const off = id => { const f = o[id] || [0, 0]; return [f[0] * W, f[1] * H]; };
+    for (const [id] of this.IDS) {
+      const [dx, dy] = off(id);
+      if (id === 'stick') { const z = $('t-stickzone'); z.style.left = dx + 'px'; z.style.bottom = -dy + 'px'; INPUT.stickHome = [INPUT.stickHome[0] + dx, INPUT.stickHome[1] + dy]; INPUT._stickDraw(INPUT.stick.id !== null); }
+      else for (const e of this.els(id)) e.style.translate = dx || dy ? `${dx}px ${dy}px` : '';
+    }
+    for (const id in this.FOLLOW) { const e = $(id), [dx, dy] = off(this.FOLLOW[id]); if (e) e.style.translate = dx || dy ? `${dx}px ${dy}px` : ''; }
+  },
+  // ---------- the editor ----------
+  open() {
+    this.editing = true; UI.only([]); setHUD(false);
+    document.body.classList.add('touchmode', 'laying'); $('touch').classList.remove('hidden'); $('lay').classList.remove('hidden');
+    INPUT.layoutTouch(); this.handles();
+  },
+  close() {
+    this.editing = false; storeSave(); $('lay').classList.add('hidden'); document.body.classList.remove('laying');
+    $('touch').classList.add('hidden'); document.body.classList.toggle('touchmode', isTouch()); INPUT.layoutTouch();
+    UI.only(['settings']);
+  },
+  reset() { const L = SAVE.settings.layout || {}; delete L[this.key()]; storeSave(); INPUT.layoutTouch(); this.handles(); AUD.click(); },
+  rectOf(id) {
+    if (id === 'stick') { const R = INPUT.stickR, [x, y] = INPUT.stickHome; return { left: x - R, top: y - R, right: x + R, bottom: y + R }; }
+    const es = this.els(id).filter(e => e.offsetParent !== null && getComputedStyle(e).display !== 'none'); if (!es.length) return null;
+    const r = { left: 1e9, top: 1e9, right: -1e9, bottom: -1e9 };
+    for (const e of es) { const b = e.getBoundingClientRect(); r.left = Math.min(r.left, b.left); r.top = Math.min(r.top, b.top); r.right = Math.max(r.right, b.right); r.bottom = Math.max(r.bottom, b.bottom); }
+    return r.right > r.left ? r : null;
+  },
+  handles() {
+    const box = $('lay-h'); box.innerHTML = '';
+    for (const [id, name] of this.IDS) {
+      const r = this.rectOf(id); if (!r) continue;
+      const h = document.createElement('div'); h.className = 'lh'; h.dataset.id = id; h.innerHTML = `<span>${name}</span>`;
+      const place = rr => { h.style.left = rr.left - 4 + 'px'; h.style.top = rr.top - 4 + 'px'; h.style.width = rr.right - rr.left + 8 + 'px'; h.style.height = rr.bottom - rr.top + 8 + 'px'; };
+      place(r);
+      h.addEventListener('pointerdown', e => {
+        e.preventDefault(); e.stopPropagation(); try { h.setPointerCapture(e.pointerId); } catch (er) { }
+        const o = this.get(), f0 = (o[id] || [0, 0]).slice(), x0 = e.clientX, y0 = e.clientY, W = innerWidth, H = innerHeight, r0 = this.rectOf(id);
+        h.classList.add('on');
+        const mv = ev => {
+          if (ev.pointerId !== e.pointerId) return;
+          // keep it fully on screen
+          const dx = clamp(ev.clientX - x0, -r0.left, W - r0.right), dy = clamp(ev.clientY - y0, -r0.top, H - r0.bottom);
+          o[id] = [f0[0] + dx / W, f0[1] + dy / H]; INPUT.layoutTouch(); const rr = this.rectOf(id); if (rr) place(rr);
+        };
+        const up = ev => { if (ev.pointerId !== e.pointerId) return; h.classList.remove('on'); h.removeEventListener('pointermove', mv); h.removeEventListener('pointerup', up); h.removeEventListener('pointercancel', up); storeSave(); this.handles(); };
+        h.addEventListener('pointermove', mv); h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
+      });
+      box.appendChild(h);
+    }
+  },
+};
+addEventListener('resize', () => { if (LAYOUT.editing) setTimeout(() => { INPUT.layoutTouch(); LAYOUT.handles(); }, 120); });
+
+// ---------- auto-update (the website version, e.g. on the home screen) ----------
+// Every so often the page quietly downloads itself again; if the build number is newer it reloads on the menu.
+const UPD = {
+  cur: +((document.querySelector('meta[name="wc-build"]') || {}).content || '').replace(/\D/g, '') || 0, pending: 0,
+  ok() { try { if (window.top !== window) return false; } catch (e) { return false; } return /^https?:$/.test(location.protocol); },
+  async check() {
+    if (!this.ok() || this.busy) return; this.busy = true;
+    try {
+      const r = await fetch(location.pathname + '?check=' + Date.now(), { cache: 'no-store' }), t = await r.text();
+      const m = t.match(/name="wc-build" content="build (\d+)"/); if (m && +m[1] > this.cur) { this.pending = +m[1]; this.maybeApply(); }
+    } catch (e) { }
+    this.busy = false;
+  },
+  // only on the menu, never mid-run or in a match
+  maybeApply() {
+    if (!this.pending || this.going) return;
+    if (game.state !== 'menu' || DUEL.on || game.preview || LAYOUT.editing) return;
+    this.going = true; storeSave(); UI.toast('Updating to build ' + this.pending + '…');
+    setTimeout(() => location.replace(location.pathname + '?v=' + this.pending), 700);
+  },
+};
+setTimeout(() => UPD.check(), 2500);
+setInterval(() => UPD.check(), 4 * 60 * 1000);
+setInterval(() => UPD.maybeApply(), 2000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') UPD.check(); });
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { } // ask the browser not to clear saves
+
+// ---------- save backup: a code you can copy somewhere safe and paste back in ----------
+const BACKUP = {
+  make() {
+    let face = null; try { face = localStorage.getItem(FACE_KEY); } catch (e) { }
+    const d = { v: 1, save: SAVE, kills: KILLS.got, face: face && face.length < 200000 ? face : null };
+    return 'WC1:' + btoa(unescape(encodeURIComponent(JSON.stringify(d))));
+  },
+  async copy() {
+    const code = this.make(); storeSave();
+    try { await navigator.clipboard.writeText(code); UI.info('Save code copied', 'Paste it somewhere safe, like your notes. Use "Load save code" on any device to get everything back.'); }
+    catch (e) { try { prompt('Copy your save code and keep it somewhere safe:', code); } catch (er) { UI.toast('Couldn\'t copy the save code here'); } }
+  },
+  load() {
+    let code = null; try { code = prompt('Paste your save code:'); } catch (e) { UI.toast('Can\'t paste a code here'); return; }
+    if (!code) return; code = code.trim();
+    try {
+      if (!code.startsWith('WC1:')) throw 0;
+      const d = JSON.parse(decodeURIComponent(escape(atob(code.slice(4))))); if (!d || !d.save) throw 0;
+      UI.confirm('Load this save?', 'It replaces the progress on this device.', () => {
+        try { localStorage.setItem(SAVE_KEY, JSON.stringify(d.save)); localStorage.setItem(KILL_KEY, JSON.stringify(d.kills || {})); if (d.face) localStorage.setItem(FACE_KEY, d.face); } catch (e) { }
+        location.reload();
+      });
+    } catch (e) { AUD.deny(); UI.toast('That save code doesn\'t work'); }
+  },
+};
+
+// ---- 93h_powers.js ----
+// ================= POWERS =================
+// Bought in Customize > Powers, one equipped at a time. The meter fills as you ride (twice as fast in a wheelie,
+// near misses top it up); when it's full, POWER (or G) fires it. Single player only.
+const POWER_LIST = [
+  { id: 'nitro', name: 'Nitro', price: 3000, icon: '🔥', fill: 14, desc: 'Three seconds of huge speed, with flames blasting out the exhaust.' },
+  { id: 'shield', name: 'Shield', price: 6000, icon: '🛡️', fill: 22, desc: 'A force bubble that takes the next crash for you, then pops.' },
+  { id: 'shockwave', name: 'Shockwave', price: 8000, icon: '💥', fill: 20, desc: 'A blast ring that throws every car around you off the road.' },
+  { id: 'decoy', name: 'Decoy', price: 10000, icon: '👥', fill: 24, desc: 'A hologram of you peels off down the road and the cops chase it instead. They lose you.' },
+  { id: 'carflip', name: 'Car Flip', price: 13000, icon: '🔄', fill: 22, desc: 'For 4 seconds, any car you\'re about to hit flips up and over your head.' },
+  { id: 'lightning', name: 'Lightning', price: 16000, icon: '⚡', fill: 26, desc: 'Lightning strikes the three cars ahead of you and blows them up.' },
+];
+function powerDef(id) { return POWER_LIST.find(p => p.id === id); }
+const POWERS = {
+  meter: 0, act: null, lines: null, bubble: null,
+  def() { const id = SAVE.powers && SAVE.powers.eq; return id ? powerDef(id) : null; },
+  usable() { return !!this.def() && !DUEL.on && !game.preview && !CPLAY.on; },
+  reset() { this.end(); this.meter = 0; const P = game.player; if (P) { P.boost = 0; P.shield = false; } if (this.bubble) this.bubble.visible = false; this.hud(); },
+  near() { if (this.usable()) this.meter = Math.min(1, this.meter + 0.12); },
+  init() {
+    const R = game.R, scene = game.scene;
+    this.lines = []; for (let i = 0; i < 14; i++) this.lines.push(COP.mkLine(0xdcefff));
+    const g = new GB(); g.sphere(1, 18, 12, 0, 0, m4trs(0, 0, 0)); const b = new Node(g.build(R)); b.prog = 'glass'; b.castShadow = false; b.broke = 0; b.crack = 0; b.hide = 0; b.tint = [0.1, 0.55, 0.95, 0.12]; b.visible = false; b.manual = true; scene.add(b); this.bubble = b;
+  },
+  // ---------- every frame ----------
+  update(dt, now) {
+    const P = game.player, d = this.def(), on = this.usable();
+    { const W = game.world; if (W.cars.some(c => c.flyDone)) W.cars = W.cars.filter(c => !c.flyDone); } // tumbled cars are gone
+    if (on && game.state === 'play' && P.alive && !this.act) {
+      const wh = P.trick && P.trick.t > 0 ? 2 : 1;
+      this.meter = Math.min(1, this.meter + dt / d.fill * wh);
+    }
+    if (this.act) this.tick(dt);
+    // the shield bubble follows you
+    if (this.bubble) { const show = P.shield && P.alive && game.state === 'play'; this.bubble.visible = show;
+      if (show) { const c = vLerp(game.rider.J.pelvis, game.rider.J.head, 0.35), s = 1.15 + Math.sin(now / 160) * 0.03; m4basis(this.bubble.local, [s, 0, 0], [0, s * 1.05, 0], [0, 0, s * 1.25], c); } }
+    this.hud();
+  },
+  hud() {
+    const d = this.def(), on = this.usable(), btn = $('t-power'), h = $('pwhud');
+    const full = this.meter >= 1 && !this.act;
+    if (btn) { btn.classList.toggle('off', !on); if (on) { btn.innerHTML = `<span>${d.icon}</span><b>${full ? 'GO!' : Math.floor(this.meter * 100) + '%'}</b>`; btn.style.setProperty('--pw', this.meter); btn.classList.toggle('full', full); } }
+    if (h) { h.classList.toggle('hidden', !on); if (on) { h.querySelector('i').style.width = (this.meter * 100) + '%'; h.querySelector('span').textContent = d.icon + ' ' + d.name.toUpperCase(); h.classList.toggle('full', full); } }
+  },
+  // ---------- fire ----------
+  fire() {
+    const d = this.def(), P = game.player;
+    if (!this.usable() || game.state !== 'play' || !P.alive) return;
+    if (this.act || this.meter < 1) { AUD.deny && AUD.deny(); return; }
+    this.meter = 0; this.act = { id: d.id, t: 0 }; game.popup(d.icon + ' ' + d.name.toUpperCase() + '!', 'chip');
+    CHAL.note && CHAL.note('power');
+    const fn = this['go_' + d.id]; if (fn) fn.call(this, P);
+  },
+  tick(dt) { const a = this.act; a.t += dt; const fn = this['tick_' + a.id]; if (fn) fn.call(this, dt, a, game.player); },
+  end() {
+    const a = this.act; this.act = null; const P = game.player;
+    if (a && a.id === 'nitro' && P) P.boost = 0;
+    if (a && a.id === 'decoy') this.decoyEnd(false);
+    if (this.lines) for (const l of this.lines) l.visible = false;
+  },
+  // ---------- Nitro ----------
+  go_nitro(P) { AUD.whoosh(); AUD.boom && AUD.boom(); game.cam.shake = Math.max(game.cam.shake, 0.5); },
+  tick_nitro(dt, a, P) {
+    P.boost = a.t < 3 ? 1 : Math.max(0, 1 - (a.t - 3) / 0.6);
+    if (P.alive && a.t < 3.2) { // flames out the back
+      const ex = P.wpt([0, P.G.r * 1.1, -0.25]);
+      for (let i = 0; i < 3; i++) PARTS.spawn(2, [ex[0] + rand(-0.08, 0.08), ex[1] + rand(-0.05, 0.08), ex[2]], [rand(-0.6, 0.6), rand(0.2, 1.2), -P.speed * 0.3 - rand(2, 5)], rand(0.15, 0.35), rand(0.12, 0.26), Math.random() < 0.5 ? [1, 0.55, 0.1, 1] : [0.3, 0.6, 1, 1]);
+      game.cam.shake = Math.max(game.cam.shake, 0.12);
+    }
+    if (a.t > 3.6 || !P.alive) this.end();
+  },
+  // ---------- Shield ----------
+  go_shield(P) { P.shield = true; AUD.chime(true); },
+  tick_shield(dt, a, P) { if (!P.shield || !P.alive || a.t > 30) { P.shield = false; this.end(); } },
+  // called by Player.crash: the bubble eats the crash
+  shieldSave(P, type, car) {
+    P.shield = false; P.protect = 1.0; this.act = null;
+    AUD.glass ? AUD.glass(1) : AUD.boom(); game.flash = 0.6; game.cam.shake = Math.max(game.cam.shake, 0.6);
+    const c = vLerp(game.rider.J.pelvis, game.rider.J.head, 0.4);
+    for (let i = 0; i < 50; i++) PARTS.spawn(2, [c[0] + rand(-1, 1), c[1] + rand(-0.8, 0.8), c[2] + rand(-1, 1)], [rand(-5, 5), rand(0, 5), rand(-5, 5)], rand(0.3, 0.7), rand(0.05, 0.12), [0.4, 0.8, 1, 1]);
+    if (car) this.fling(car, [car.x - P.x, 0, 1], 12, 9);
+    if (type !== 'car') { P.pitch = Math.min(Math.max(P.pitch, -0.05), 0.35); P.pitchV = 0; }
+    game.popup('🛡️ SHIELD SAVED YOU!', 'chip');
+  },
+  // ---------- Shockwave ----------
+  go_shockwave(P) {
+    AUD.boom(); AUD.carImpact && AUD.carImpact(14, 'body'); game.flash = 0.8; game.cam.shake = Math.max(game.cam.shake, 1.1);
+    const o = [P.x, 0.4, P.z];
+    for (let i = 0; i < 90; i++) { const a = i / 90 * TAU; PARTS.spawn(2, [o[0] + Math.cos(a) * 1.2, 0.35, o[2] + Math.sin(a) * 1.2], [Math.cos(a) * 26, rand(0.5, 2), Math.sin(a) * 26 + P.speed], rand(0.4, 0.7), 0.16, [0.75, 0.9, 1, 1]); }
+    for (let i = 0; i < 24; i++) PARTS.spawn(1, [o[0] + rand(-2, 2), 0.4, o[2] + rand(-2, 2)], [rand(-6, 6), rand(0.5, 2), rand(-6, 6)], rand(1, 2), rand(0.6, 1.2), [0.6, 0.6, 0.62, 0.5]);
+    for (const c of [...game.world.cars]) { const dx = c.x - P.x, dz = c.z - P.z; if (c.police || c.fly || c.scripted || dz < -14 || dz > 40 || Math.abs(dx) > 14) continue;
+      const k = 1 - Math.min(1, Math.hypot(dx, dz) / 42); this.fling(c, [dx || rand(-1, 1), 0, dz * 0.6 + 2], 10 + 14 * k, 6 + 8 * k); }
+    this.end();
+  },
+  // send a whole car tumbling through the air (it can't hit you while it flies)
+  fling(c, dir, sp, up, spin) {
+    const d = vNorm([dir[0], 0, dir[2]]); c.noBox = true;
+    c.fly = { v: [d[0] * sp, up, d[2] * sp + (c.dir || 1) * (c.v || 0) * 0.4], y: c.node.pos[1] || 0, t: 0, q0: c.node.quat.slice(), ax: vNorm(spin || [d[2] + rand(-0.3, 0.3), 0, -d[0] + rand(-0.3, 0.3)]), w: rand(5, 9), ang: 0, b: 0 };
+    WRECK.hit && WRECK.hit(c, [c.x, 0.8, c.z], [-d[0], 0, -d[2]], 12);
+  },
+  // world update calls this for flying cars
+  flyStep(c, dt, W) {
+    const f = c.fly; f.t += dt; f.v[1] -= 22 * dt; c.x += f.v[0] * dt; c.z += f.v[2] * dt; f.y += f.v[1] * dt; f.ang += f.w * dt;
+    if (f.y < 0) { f.y = 0; if (f.v[1] < -3 && f.b < 2) { f.b++; f.v[1] *= -0.3; f.v[0] *= 0.5; f.v[2] *= 0.5; f.w *= 0.45; AUD.carImpact && AUD.carImpact(8, 'body'); for (let i = 0; i < 10; i++) PARTS.spawn(0, [c.x + rand(-1, 1), 0.2, c.z + rand(-1, 1)], [rand(-4, 4), rand(1, 4), rand(-4, 4)], rand(0.3, 0.6), 0.3); } else { f.v[0] *= 0.9; f.v[2] *= 0.9; f.v[1] = 0; f.w *= 0.85; } }
+    c.node.pos[0] = c.x; c.node.pos[1] = f.y + (f.flip ? 0 : 0); c.node.pos[2] = c.z; c.node.quat = qMul(qAxis(f.ax, f.ang), f.q0);
+    if (f.t > 4.5 && !c.flyDone) { c.flyDone = true; W.scene.remove(c.node); for (let k = 0; k < 8; k++) PARTS.spawn(1, [c.x + rand(-1, 1), 0.5, c.z + rand(-1, 1)], [0, rand(0.5, 1.5), 0], rand(0.8, 1.4), rand(0.6, 1), [0.3, 0.3, 0.3, 0.5]); }
+  },
+  // ---------- Car Flip ----------
+  go_carflip(P) { AUD.chime(false); },
+  tick_carflip(dt, a, P) {
+    if (P.alive) for (const c of game.world.cars) {
+      if (c.fly || c.scripted || c.police) continue; const dz = c.z - P.z;
+      if (dz > -1 && dz < 3 + P.speed * 0.45 && Math.abs(c.x - P.x) < c.W / 2 + 0.7) { // about to hit it: up and over
+        const sp = P.speed; c.noBox = true;
+        c.fly = { v: [0, 10.5, sp * 0.15], y: 0, t: 0, q0: c.node.quat.slice(), ax: [1, 0, 0], w: -TAU / 1.05, ang: 0, b: 0 };
+        AUD.whoosh(); game.popup('FLIPPED!', 'nm'); game.runPts += 100;
+      }
+    }
+    if (a.t > 4 || !P.alive) this.end();
+  },
+  // ---------- Lightning ----------
+  go_lightning(P) {
+    const tg = game.world.cars.filter(c => !c.fly && !c.scripted && !c.police && c.z - P.z > 4 && c.z - P.z < 80 && Math.abs(c.x - P.x) < 14).sort((a, b) => (a.z - P.z) - (b.z - P.z)).slice(0, 3);
+    this.act.tg = tg; this.act.k = 0; if (!tg.length) { game.popup('NOTHING TO STRIKE', 'nm'); this.end(); }
+  },
+  tick_lightning(dt, a, P) {
+    const at = a.k * 0.38;
+    if (a.k < a.tg.length && a.t >= at) { const c = a.tg[a.k++]; if (game.world.cars.includes(c)) this.strike(c); }
+    for (const l of this.lines) if (l.visible) { l.ttl -= dt; if (l.ttl <= 0) l.visible = false; }
+    if (a.t > a.tg.length * 0.38 + 0.5) this.end();
+  },
+  strike(c) {
+    const top = [c.x + rand(-6, 6), 45, c.z + rand(-4, 10)], bot = [c.x, (c.H || 1.4) + 0.1, c.z]; let p = top;
+    for (let i = 0; i < 9; i++) { // a jagged bolt from the sky
+      const k = (i + 1) / 9, q = i === 8 ? bot : vAdd(vLerp(top, bot, k), [rand(-1.4, 1.4), 0, rand(-1.4, 1.4)]);
+      const l = this.lines[i]; const d = vSub(q, p), len = vLen(d); COP.drawLine(l, p, vScl(d, 1 / len), len, 0.09); l.visible = true; l.ttl = 0.22; p = q;
+    }
+    game.flash = 1; AUD.boom(); AUD.thwack ? AUD.thwack() : 0; setTimeout(() => AUD.boom(), 120); game.cam.shake = Math.max(game.cam.shake, 0.8);
+    for (let i = 0; i < 30; i++) PARTS.spawn(2, bot, [rand(-6, 6), rand(2, 9), rand(-6, 6)], rand(0.3, 0.6), 0.08, [0.7, 0.85, 1, 1]);
+    smashCar(c, game.player); game.popup('⚡ STRUCK!', 'chip');
+  },
+  // ---------- Decoy ----------
+  go_decoy(P) {
+    const R = game.R, sc = game.scene, bk = buildBike(R, P.def, bikeLook(P.def.id)), rd = new Rider(R, sc);
+    sc.add(bk.root); paintBike(bk, bikeLook(P.def.id)); rd.setGear(equippedGear());
+    const holo = n => { n.prog = 'glass'; n.tint = [0.1, 0.75, 1, 0.16]; n.broke = 0; n.crack = 0; n.hide = 0; n.castShadow = false; for (const ch of n.children) holo(ch); };
+    holo(bk.root); for (const n of Object.values(rd.nodes)) holo(n);
+    const J0 = {}; for (const j in game.rider.J) J0[j] = vSub(game.rider.J[j], [P.x, 0, P.z]);
+    const M0 = new Float32Array(P.M); M0[12] -= P.x; M0[14] -= P.z;
+    const side = P.x > 0 ? -1 : 1;
+    this.dc = { bk, rd, J0, M0, x: P.x, z: P.z, v: Math.max(P.speed + 9, 24), tx: P.x + side * 6, t: 0, fake: null };
+    // the cops' new target
+    const d = this.dc;
+    d.fake = { isDecoy: true, get x() { return d.x; }, get z() { return d.z; }, alive: true, get speed() { return d.v; }, pitch: 0.4, drinkW: 0, pw: {}, yaw: 0, def: { owner: false }, G: P.G, wpt: v => [d.x + v[0], v[1], d.z + v[2]], crash() { } };
+    AUD.whoosh(); game.flash = 0.4;
+    for (let i = 0; i < 30; i++) PARTS.spawn(2, [P.x + rand(-0.5, 0.5), rand(0.3, 1.6), P.z + rand(-0.5, 0.5)], [rand(-2, 2), rand(0, 2), rand(-2, 2)], rand(0.3, 0.6), 0.07, [0.3, 0.85, 1, 1]);
+  },
+  tick_decoy(dt, a, P) {
+    const d = this.dc; if (!d) { this.end(); return; } d.t += dt;
+    d.x = damp(d.x, d.tx, 1.4, dt); d.z += d.v * dt; if (d.t > 2.5) d.tx = d.tx + (d.tx > 0 ? 1 : -1) * dt * 1.5; // peels off to the side, then away
+    const M = new Float32Array(d.M0); M[12] += d.x; M[14] += d.z; d.bk.root.local.set(M);
+    for (const j in d.J0) { const p = d.J0[j], q = d.rd.J[j]; q[0] = p[0] + d.x; q[1] = p[1]; q[2] = p[2] + d.z; }
+    d.rd.apply();
+    const flick = d.t > 5.5 ? Math.random() < 0.5 : true; d.bk.root.visible = flick; for (const n of Object.values(d.rd.nodes)) n.visible = flick && !(n === d.rd.nodes.helmet && false);
+    if (a.t > 6.5 || !P.alive) this.end();
+  },
+  decoyEnd() {
+    const d = this.dc; if (!d) return; this.dc = null;
+    game.scene.remove(d.bk.root); for (const n of Object.values(d.rd.nodes)) game.scene.remove(n);
+    for (let i = 0; i < 30; i++) PARTS.spawn(2, [d.x + rand(-0.6, 0.6), rand(0.3, 1.6), d.z + rand(-0.6, 0.6)], [rand(-2, 2), rand(0, 2), rand(-2, 2)], rand(0.3, 0.6), 0.07, [0.3, 0.85, 1, 1]);
+    if (COP.phase === 'chase' && game.player.alive) { COP.drop(true); game.popup('👥 DECOY WORKED · COPS LOST YOU', 'chip'); }
+  },
+  copTarget(P) { return this.dc && this.dc.fake ? this.dc.fake : P; },
+};
+
+// ---- 93i_deaths2.js ----
+// ================= MORE KILLS =================
+// lasso, carfu, piano, cart, slam, tow, dumpster, boombox, revenge. They plug into STOMP: the exit sends the driver
+// into S.ph = <id> with S.st = 0 and a walking route in S.wps; endings2() runs them one frame at a time.
+const NEW_KILLS = ['lasso', 'carfu', 'piano', 'cart', 'slam', 'tow', 'dumpster', 'boombox', 'revenge'];
+Object.assign(STOMP, {
+  init2(R, scene) {
+    const prop = (g, mat) => { const n = new Node(g.build(R)); n.manual = true; n.visible = false; n.mat = mat || [0.35, 0.6, 0.1, 0]; scene.add(n); return n; };
+    let q = new GB(); q.torus(0.36, 0.014, 5, 22, 0xc8a26a, 0); this.loop = prop(q); // lasso loop (lies flat, spun overhead)
+    this.ropes = [0, 1].map(() => COP.mkLine(0xb08a52)); for (const r of this.ropes) r.mat = [0, 0, 0, 0];
+    // piano: body, lid, keyboard, legs
+    q = new GB(); q.box(1.5, 0.75, 0.62, 0x101012, 0, m4trs(0, 0.95, 0)); q.box(1.5, 0.05, 0.6, 0x18181b, 0, m4trs(0, 1.36, -0.02, -0.12)); q.box(1.4, 0.06, 0.22, 0xf4f1e8, 0, m4trs(0, 0.72, 0.4)); for (let i = 0; i < 12; i++) q.box(0.05, 0.03, 0.12, 0x0a0a0a, 0, m4trs(-0.62 + i * 0.112, 0.77, 0.36));
+    for (const [x, z] of [[-0.62, 0.38], [0.62, 0.38], [0, -0.2]]) q.cyl(0.05, 0.035, 0.6, 8, 0x101012, 0, m4trs(x, 0.3, z));
+    this.piano = prop(q, [0.6, 1.2, 0.5, 0]);
+    q = new GB(); q.cyl(1, 1, 0.01, 18, 0x000000, 0); this.shadow = prop(q, [0, 0, 0, 0]); this.shadow.castShadow = false;
+    // shopping cart: wire basket (thin bars), handle, little wheels
+    q = new GB(); const ch = 0xb9bec6;
+    for (const [a, b] of [[[-0.28, 0.45, -0.42], [0.28, 0.45, -0.42]], [[-0.28, 0.45, 0.42], [0.28, 0.45, 0.42]], [[-0.28, 0.45, -0.42], [-0.28, 0.45, 0.42]], [[0.28, 0.45, -0.42], [0.28, 0.45, 0.42]],
+      [[-0.3, 0.95, -0.5], [0.3, 0.95, -0.5]], [[-0.3, 0.95, 0.5], [0.3, 0.95, 0.5]], [[-0.3, 0.95, -0.5], [-0.3, 0.95, 0.5]], [[0.3, 0.95, -0.5], [0.3, 0.95, 0.5]],
+      [[-0.28, 0.45, -0.42], [-0.3, 0.95, -0.5]], [[0.28, 0.45, -0.42], [0.3, 0.95, -0.5]], [[-0.28, 0.45, 0.42], [-0.3, 0.95, 0.5]], [[0.28, 0.45, 0.42], [0.3, 0.95, 0.5]],
+      [[-0.3, 1.0, -0.62], [0.3, 1.0, -0.62]], [[-0.3, 0.95, -0.5], [-0.3, 1.0, -0.62]], [[0.3, 0.95, -0.5], [0.3, 1.0, -0.62]],
+      [[-0.25, 0.1, -0.4], [-0.28, 0.45, -0.42]], [[0.25, 0.1, -0.4], [0.28, 0.45, -0.42]], [[-0.25, 0.1, 0.4], [-0.28, 0.45, 0.42]], [[0.25, 0.1, 0.4], [0.28, 0.45, 0.42]]]) q.tube(a, b, 0.012, ch, 9, 5);
+    for (let i = -3; i <= 3; i++) { q.tube([i * 0.08, 0.45, -0.42], [i * 0.085, 0.95, -0.5], 0.006, ch, 9, 4); q.tube([i * 0.08, 0.45, 0.42], [i * 0.085, 0.95, 0.5], 0.006, ch, 9, 4); q.tube([i * 0.08, 0.45, -0.42], [i * 0.08, 0.45, 0.42], 0.006, ch, 9, 4); }
+    q.box(0.62, 0.04, 0.04, 0xd23030, 0, m4trs(0, 1.0, -0.62)); for (const [x, z] of [[-0.25, -0.4], [0.25, -0.4], [-0.25, 0.4], [0.25, 0.4]]) q.cyl(0.06, 0.06, 0.04, 10, 0x1b1b1e, 0, m4trs(x, 0.06, z, 0, 0, PI / 2));
+    this.cart = prop(q, [0.6, 1.0, 0.4, 0]);
+    // boombox
+    q = new GB(); q.box(0.62, 0.32, 0.18, 0x1c1c20, 0); for (const s of [1, -1]) { q.cyl(0.1, 0.1, 0.02, 16, 0x3a3a40, 9, m4trs(s * 0.18, -0.01, 0.09, PI / 2)); q.cyl(0.045, 0.045, 0.03, 12, 0x111114, 0, m4trs(s * 0.18, -0.01, 0.1, PI / 2)); }
+    q.box(0.12, 0.06, 0.02, 0x39ff6a, 4, m4trs(0, 0.06, 0.095)); q.tube([-0.25, 0.16, 0], [-0.2, 0.26, 0], 0.012, 0xb8bcc2, 9, 4); q.tube([0.25, 0.16, 0], [0.2, 0.26, 0], 0.012, 0xb8bcc2, 9, 4); q.tube([-0.2, 0.26, 0], [0.2, 0.26, 0], 0.012, 0xb8bcc2, 9, 4);
+    this.boom = prop(q, [0.4, 0.8, 0.3, 0]);
+    // dumpster (long side along local z, front = +x) with a lid that hinges at the back
+    q = new GB(); q.box(1.2, 1.15, 1.9, 0x1d5a35, 0, m4trs(0, 0.62, 0)); q.box(1.24, 0.08, 1.94, 0x174a2b, 0, m4trs(0, 1.18, 0)); q.box(0.9, 0.05, 1.7, 0x0c0c0c, 0, m4trs(0, 1.2, 0)); for (const z of [-0.8, 0.8]) for (const x of [-0.5, 0.5]) q.cyl(0.07, 0.07, 0.06, 8, 0x111, 0, m4trs(x, 0.07, z, 0, 0, PI / 2));
+    q.box(0.02, 0.18, 0.5, 0xe8e8e8, 0, m4trs(0.61, 0.75, 0));
+    this.dump = prop(q, [0.3, 0.7, 0.15, 0]);
+    q = new GB(); q.box(1.24, 0.05, 1.94, 0x174a2b, 0, m4trs(0.62, 0, 0)); this.dlid = new Node(q.build(R)); this.dlid.mat = [0.3, 0.7, 0.15, 0]; this.dump.add(this.dlid);
+    // tow truck boom (added to a pickup)
+    q = new GB(); q.box(0.16, 1.5, 0.16, 0xf2b705, 0, m4trs(0, 0.75, 0, -0.45)); q.box(0.5, 0.2, 0.5, 0x2a2a2e, 0, m4trs(0, 0.05, 0.1)); q.box(0.5, 0.1, 0.18, 0xff8a00, 4, m4trs(0, 0.2, 2.9)); this.boomGeo = q.build(R);
+    q = new GB(); q.box(0.12, 0.16, 0.05, 0x2a2a2e, 9); q.torus(0.06, 0.015, 4, 10, 0x2a2a2e, 9, m4trs(0, -0.11, 0)); this.hook = prop(q, [0.5, 0.9, 0.3, 0]);
+  },
+  // ---------- helpers ----------
+  next(S) { S.st++; S.t = 0; },
+  goTo(S, tg, dt, sp, opts) { const g = S.wps && S.wps.length ? S.wps[0] : tg; if (this.walkTo(S, g, dt, sp, Object.assign({ persist: S.t < 10 }, opts || {}))) { if (S.wps && S.wps.length) { S.wps.shift(); return false; } return true; } return false; },
+  // place the (limp) body: joint -> world target, blended in by k
+  setBody(T, k) { const V = game.verlet, I = game.ragIdx; for (const j in T) { const q = V.P[I[j]]; if (!q) continue; const p = vLerp(q.p, T[j], k); vCopy(p, q.p); vCopy(p, q.o); } },
+  // a lying-flat body layout around a frame: c = centre (pelvis), ax = head direction, y0 = height, lift = extra
+  LIE: { head: [0.75, 0, 0.1], neck: [0.55, 0, 0.08], shL: [0.5, 0.19, 0.08], shR: [0.5, -0.19, 0.08], elL: [0.3, 0.3, 0.06], elR: [0.3, -0.3, 0.06], haL: [0.1, 0.32, 0.05], haR: [0.1, -0.32, 0.05],
+    pelvis: [0, 0, 0.06], hiL: [-0.02, 0.11, 0.06], hiR: [-0.02, -0.11, 0.06], knL: [-0.44, 0.13, 0.07], knR: [-0.44, -0.13, 0.07], ftL: [-0.88, 0.15, 0.06], ftR: [-0.88, -0.15, 0.06] },
+  lay(c, ax, y0, L) { L = L || this.LIE; const a = vNorm([ax[0], 0, ax[2]]), l = vCross([0, 1, 0], a), o = {}; for (const j in L) { const d = L[j]; o[j] = [c[0] + a[0] * d[0] + l[0] * d[1], y0 + d[2], c[2] + a[2] * d[0] + l[2] * d[1]]; } return o; },
+  ropeLine(i, a, b) { const r = this.ropes[i], d = vSub(b, a), l = vLen(d); if (l < 0.01) { r.visible = false; return; } COP.drawLine(r, a, vScl(d, 1 / l), l, 0.025); r.visible = true; },
+  // keep the chest within len of an anchor (a rope): the body gets dragged, not teleported
+  tether(anchor, len, joints) {
+    const V = game.verlet, I = game.ragIdx; let pulled = 0;
+    for (const j of joints) { const q = V.P[I[j]]; if (!q) continue; const d = vSub(q.p, anchor), l = vLen(d); if (l > len) { const c = (l - len) / l; q.p[0] -= d[0] * c; q.p[1] -= d[1] * c; q.p[2] -= d[2] * c; q.o[0] -= d[0] * c * 0.55; q.o[1] -= d[1] * c * 0.55; q.o[2] -= d[2] * c * 0.55; pulled = Math.max(pulled, l - len); } }
+    return pulled;
+  },
+  // ---------- the kills ----------
+  endings2(S, car, ch, dt, face) {
+    if (!NEW_KILLS.includes(S.ph)) return false;
+    const t = S.t, info = car.node.info, N = this.npc, up = [0, 1, 0], F = [Math.sin(S.yaw), 0, Math.cos(S.yaw)];
+    const P = { x: S.pos[0], z: S.pos[2], yaw: S.yaw };
+    const fin = (delay) => { if (!S.done && t > delay) { S.done = true; $('skiphint').classList.add('hidden'); } };
+
+    if (S.ph === 'lasso') { // rope you, tie you to the bumper, drive off dragging you
+      if (S.st === 0) { S.cam = 'duo'; if (this.goTo(S, this.standBy(ch, S.pos, 4.2), dt, 9)) this.next(S); return true; }
+      if (S.st === 1) { // spin it overhead, then throw
+        S.yaw = turnTo(S.yaw, face, 10 * dt); const k = t < 1.1 ? 0.02 : sstep(1.1, 1.3, t);
+        this.pose(Object.assign(P, { yaw: S.yaw, throwK: k }));
+        if (t < 1.2) { const hp = vAddS(N.J.haR, up, 0.12); m4basis(this.loop.local, [Math.cos(t * 14), 0, -Math.sin(t * 14)], [0, 1, 0], [Math.sin(t * 14), 0, Math.cos(t * 14)], hp); this.loop.visible = true; if (Math.floor(t * 6) !== S.sw) { S.sw = Math.floor(t * 6); if (S.sw % 2 === 0) AUD.whoosh(); } }
+        else { this.loop.visible = false; this.ropeLine(0, N.J.haR, vLerp(N.J.haR, ch, sstep(1.2, 1.35, t))); }
+        if (t > 1.35 && !S.roped) { S.roped = true; AUD.thwack(); this.shove(vScl(vNorm(vSub(S.pos, ch)), 3), ch, 1); game.popup('🤠 YEEHAW!', 'chip'); }
+        if (t > 1.6) { this.next(S); S.wps = this.route(car, S.pos, WRECK.toWorld(car, [0, 0, -info.L / 2 - 0.8])); }
+        return true;
+      }
+      if (S.st === 2) { // walk the rope back and tie it to the back bumper
+        const tie = WRECK.toWorld(car, [0, 0, -info.L / 2 - 0.6]); this.ropeLine(0, N.J.haR, ch); this.tether(N.J.haR, Math.max(S.rl || 99, 2), ['neck', 'shL', 'shR']);
+        if (this.goTo(S, [tie[0], 0, tie[2]], dt, 7)) { AUD.metal ? AUD.metal(0.6) : AUD.thud(1); this.next(S); S.wps = [WRECK.toWorld(car, [info.W / 2 + 0.6, 0, info.seat.z + 0.15])].map(w => [w[0], 0, w[2]]); }
+        return true;
+      }
+      const anchor = WRECK.toWorld(car, [0, 0.45, -info.L / 2 - 0.05]); this.ropeLine(0, anchor, ch);
+      if (S.st === 3) { if (this.goTo(S, S.wps[0] || S.pos, dt, 6.5)) { N.setVisible(false); car.node.driver.visible = true; car.scripted = true; car.noBox = true; this.next(S); S.L0 = Math.max(4, vDist(anchor, ch)); AUD.horn(true); const l = WRECK.toLocal(car, ch); S.uturn = l[2] > -1; S.turnSg = l[0] >= 0 ? -1 : 1; S.turned = 0; } else this.tether(anchor, 99, ['neck']); return true; }
+      if (S.st === 4) { // (U-turn first if you're in front of the car), then floor it
+        S.cam = 'duo'; S.duoAt = [car.x, 0, car.z];
+        if (S.uturn && S.turned < PI) { const w = 1.8 * dt; S.turned += w; car.yawS += S.turnSg * w; car.v = 5; }
+        else car.v = Math.min(15, car.v + 7 * dt);
+        const f = [Math.sin(car.yawS), 0, Math.cos(car.yawS)]; car.x += f[0] * car.v * dt; car.z += f[2] * car.v * dt;
+        const pull = this.tether(anchor, Math.max(3.5, S.L0 - t * 4), ['neck', 'shL', 'shR', 'pelvis']);
+        if (t > 1.4) S.snapNow = true;
+        if (pull > 0.02 && car.v > 6 && Math.random() < 0.7) { sparks([ch[0], 0.05, ch[2]], [0, 0, 0], 2, 2); if (Math.random() < 0.15) this.splat(ch, rand(0.1, 0.25)); if (Math.random() < 0.3) this.blood(ch, [0, 0, 0], 2); }
+        fin(3.6); return true;
+      }
+    }
+
+    if (S.ph === 'carfu') { // bow, a flurry of hits, then a flying kick in slow motion
+      if (S.st === 0) { S.cam = 'duo'; if (this.goTo(S, this.standBy(ch, S.pos, 1.25), dt, 9.5)) { this.next(S); AUD.chime(true); } return true; }
+      S.yaw = turnTo(S.yaw, face, 10 * dt);
+      if (S.st === 1) { this.pose(Object.assign(P, { yaw: S.yaw, lean: Math.sin(Math.min(1, t / 0.6) * PI) * 0.6, cross: true })); if (t > 0.6) { this.next(S); game.popup('🥋 HI-YAH!', 'chip'); } return true; }
+      if (S.st === 2) { // flurry: punches and a knee
+        const n = Math.floor(t / 0.22), u = (t % 0.22) / 0.22;
+        this.pose(Object.assign(P, { yaw: S.yaw, aim: u < 0.5 ? sstep(0, 0.5, u) : 1 - sstep(0.5, 1, u), target: [ch[0], ch[1] + 0.2, ch[2]], kick: 0, stomp: n % 3 === 2 ? Math.sin(u * PI) * 0.6 : null }));
+        if (n !== S.n) { S.n = n; this.impact(ch); this.shove([F[0] * 1.2, 1.4, F[2] * 1.2], ch, 0.8); AUD.thwack(); }
+        if (t > 1.3) { this.next(S); game.slow = 1.4; S.kp = vCopy(S.pos); }
+        return true;
+      }
+      if (S.st === 3) { // flying kick
+        const k = Math.min(1, t / 0.45), y = Math.sin(k * PI) * 0.75, dpos = vAddS(S.kp, F, 1.1 * k);
+        S.pos[0] = dpos[0]; S.pos[2] = dpos[2];
+        this.pose(Object.assign({ x: S.pos[0], z: S.pos[2], yaw: S.yaw, y: groundH(S.pos[0]) + y, stomp: 1, target: [ch[0], ch[1] + 0.35, ch[2]], lean: -0.25 }));
+        if (k > 0.55 && !S.kicked) { S.kicked = true; S.snapNow = true; AUD.homeRun ? AUD.homeRun() : AUD.thwack(); AUD.crunch(); game.cam.shake = 1; this.shove([F[0] * 15, 6, F[2] * 15], ch, 1.6); this.blood(ch, F, 26); for (let i = 0; i < 3; i++) this.splat(ch); game.popup('CAR FU!', 'bad'); }
+        if (t > 0.6) this.next(S);
+        return true;
+      }
+      this.pose(Object.assign(P, { yaw: S.yaw, flex: true })); fin(1.6); return true;
+    }
+
+    if (S.ph === 'piano') { // point at the sky; a piano falls on you
+      if (S.st === 0) { S.cam = 'duo'; if (this.goTo(S, this.standBy(ch, S.pos, 5), dt, 8)) { this.next(S); S.pz = [ch[0], 0, ch[2]]; } return true; }
+      const pz = S.pz;
+      if (S.st === 1) {
+        S.yaw = turnTo(S.yaw, face, 8 * dt); this.pose(Object.assign(P, { yaw: S.yaw, taunt: t > 0.2 ? 1 : 0 }));
+        if (t > 0.25 && !S.wh) { S.wh = true; for (let i = 0; i < 14; i++) setTimeout(() => AUD.beep(1900 - i * 95, 0.09), i * 95); game.popup('👆 LOOK UP', 'chip'); }
+        const k = clamp((t - 0.3) / 1.35, 0, 1), y = 40 * (1 - k * k);
+        this.shadow.visible = k > 0; m4basis(this.shadow.local, [0.3 + k * 0.6, 0, 0], [0, 1, 0], [0, 0, 0.25 + k * 0.4], [pz[0], groundH(pz[0]) + 0.012, pz[2]]);
+        this.piano.visible = true; m4basis(this.piano.local, [Math.cos(t), 0, -Math.sin(t)], [0, 1, 0], [Math.sin(t), 0, Math.cos(t)], [pz[0], groundH(pz[0]) + y, pz[2]]);
+        S.cam = k > 0.05 ? 'sky' : 'side';
+        if (k >= 1) { // SMASH
+          this.next(S); this.shadow.visible = false; AUD.boom(); AUD.crunch(); AUD.carImpact(16, 'body'); [262, 330, 392, 466].forEach((f, i) => setTimeout(() => AUD.beep(f, 0.6), i * 40)); game.cam.shake = 1.3; game.flash = 0.4;
+          for (let i = 0; i < 40; i++) PARTS.spawn(0, [pz[0] + rand(-0.8, 0.8), 0.5, pz[2] + rand(-0.5, 0.5)], [rand(-6, 6), rand(2, 7), rand(-6, 6)], rand(0.5, 1), rand(0.08, 0.2), Math.random() < 0.5 ? [1, 1, 0.95, 1] : [0.05, 0.05, 0.05, 1]); // flying keys
+          for (let i = 0; i < 16; i++) PARTS.spawn(1, [pz[0] + rand(-1, 1), 0.3, pz[2] + rand(-1, 1)], [rand(-2, 2), rand(0.5, 1.5), rand(-2, 2)], rand(1, 2), rand(0.5, 1), [0.55, 0.5, 0.45, 0.5]);
+          S.snapNow = true; this.blood(ch, [0, 0, 0], 30); for (let i = 0; i < 6; i++) this.splat([pz[0] + rand(-1, 1), 0, pz[2] + rand(-1, 1)], rand(0.25, 0.55)); game.popup('🎹 PIANO\'D', 'bad');
+        }
+        return true;
+      }
+      // squashed flat under it
+      const V = game.verlet; for (const q of V.P) if (q.body === 'rider' && Math.hypot(q.p[0] - pz[0], q.p[2] - pz[2]) < 1.2) { q.p[1] = Math.min(q.p[1], groundH(q.p[0]) + 0.05); q.o[0] = q.p[0]; q.o[1] = q.p[1]; q.o[2] = q.p[2]; }
+      m4basis(this.piano.local, [1, 0, 0], [0, 0.94, 0.06], [0, -0.06, 1], [pz[0], groundH(pz[0]) - 0.05, pz[2]]);
+      S.cam = 'duo'; S.yaw = turnTo(S.yaw, face, 6 * dt); this.pose(Object.assign(P, { yaw: S.yaw, taunt: 1 + t })); fin(1.8); return true;
+    }
+
+    if (S.ph === 'cart') { // a cart from the trunk, you in it, one big push down the road
+      const dirZ = S.cdir || (S.cdir = Math.sign(ch[2] - car.z) || 1), rollF = [0, 0, dirZ];
+      if (S.st === 0) { S.cam = 'duo'; const tk = WRECK.toWorld(car, [0, 0, -info.L / 2 - 0.8]); if (this.goTo(S, [tk[0], 0, tk[2]], dt, 8)) { this.next(S); AUD.doorOpen(); } return true; }
+      const cartAt = () => { const f = [Math.sin(S.yaw), 0, Math.cos(S.yaw)]; return [S.pos[0] + f[0] * 0.95, 0, S.pos[2] + f[2] * 0.95]; };
+      const placeCart = (p, yaw, tilt) => { const f = [Math.sin(yaw), 0, Math.cos(yaw)], l = [Math.cos(yaw), 0, -Math.sin(yaw)], q = qAxis(f, tilt || 0); this.cart.visible = true; m4basis(this.cart.local, qRot(q, l), qRot(q, [0, 1, 0]), f, [p[0], groundH(p[0]), p[2]]); };
+      if (S.st === 1) { this.pose(Object.assign(P, { drag: true, lean: 0.4 })); placeCart(cartAt(), S.yaw); if (t > 0.5) { this.next(S); S.wps = this.route(car, S.pos, ch); } return true; }
+      if (S.st === 2) { const there = this.goTo(S, this.standBy(ch, S.pos, 1.5), dt, 6.5, { drag: true }); placeCart(cartAt(), S.yaw); if (there) { this.next(S); S.from = null; } return true; }
+      if (S.st === 3) { // heave you into the basket
+        S.yaw = turnTo(S.yaw, face, 8 * dt); const cp = cartAt(); placeCart(cp, S.yaw);
+        if (!S.from) { S.from = {}; const V = game.verlet, I = game.ragIdx; for (const j in this.LIE) S.from[j] = vCopy(V.P[I[j]].p); AUD.whoosh(); }
+        const k = sstep(0, 0.7, t); this.pose(Object.assign(P, { yaw: S.yaw, flex: k > 0.3 && k < 0.95, drag: k <= 0.3 }));
+        const tg = this.lay([cp[0], 0, cp[2]], [Math.cos(S.yaw), 0, -Math.sin(S.yaw)], groundH(cp[0]) + 0.62, this.CURLL); for (const j in tg) { tg[j] = vLerp(S.from[j], tg[j], k); tg[j][1] += Math.sin(k * PI) * 0.5; } this.setBody(tg, 1);
+        if (t > 0.8) { this.next(S); S.cv = 0; S.yaw0 = S.yaw; AUD.thud(1); }
+        return true;
+      }
+      if (S.st >= 4 && S.st <= 5) { // run and push, let go, it rolls
+        S.yaw = turnTo(S.yaw, dirZ > 0 ? 0 : PI, 3 * dt);
+        if (S.st === 4) { S.cv = Math.min(8, S.cv + 9 * dt); S.pos[0] += Math.sin(S.yaw) * S.cv * dt; S.pos[2] += Math.cos(S.yaw) * S.cv * dt; S.ph2 += dt * 12; this.pose(Object.assign({ x: S.pos[0], z: S.pos[2], yaw: S.yaw, drag: true, walk: 1.8, ph: S.ph2, lean: 0.35 })); S.cp = cartAt(); if (t > 1.1) { this.next(S); S.cv = 11; game.popup('🛒 WHEEEE', 'chip'); } }
+        else { S.duoAt = S.cp; S.cp[0] += Math.sin(S.yaw) * S.cv * dt; S.cp[2] += Math.cos(S.yaw) * S.cv * dt; this.pose(Object.assign(P, { yaw: S.yaw, taunt: 1 + t })); if (Math.random() < 0.5) sparks([S.cp[0], 0.05, S.cp[2]], [0, 0, 0], 1, 1); if (t > 1.6) { this.next(S); S.tip = 0; AUD.metal ? AUD.metal(1) : AUD.crunch(); AUD.crunch(); } }
+        placeCart(S.cp, S.yaw); const tg = this.lay([S.cp[0], 0, S.cp[2]], [Math.cos(S.yaw), 0, -Math.sin(S.yaw)], groundH(S.cp[0]) + 0.62, this.CURLL); this.setBody(tg, 1);
+        if (S.st === 6) { S.snapNow = true; const f = [Math.sin(S.yaw), 0, Math.cos(S.yaw)]; this.shove([f[0] * 11, 6, f[2] * 11], null, 0); this.blood(ch, f, 14); game.cam.shake = 0.9; game.popup('CLEANUP ON AISLE 5', 'bad'); }
+        return true;
+      }
+      if (S.st === 6) { S.duoAt = S.cp; S.tip = Math.min(1.5, S.tip + dt * 4); S.cp[0] += Math.sin(S.yaw) * 4 * dt * (1 - S.tip / 1.5); S.cp[2] += Math.cos(S.yaw) * 4 * dt * (1 - S.tip / 1.5); placeCart(S.cp, S.yaw, S.tip); this.pose(Object.assign(P, { yaw: S.yaw, taunt: 2 + t })); S.cam = 'duo'; fin(2.2); return true; }
+    }
+
+    if (S.ph === 'slam') { // lift you overhead, carry you to his hood, body slam
+      if (S.st === 0) { S.cam = 'duo'; if (this.goTo(S, this.standBy(ch, S.pos, 0.6), dt, 9.5)) { this.next(S); S.from = null; } return true; }
+      const over = () => this.lay(vAddS([S.pos[0], 0, S.pos[2]], [Math.sin(S.yaw), 0, Math.cos(S.yaw)], 0.05), [Math.cos(S.yaw), 0, -Math.sin(S.yaw)], groundH(S.pos[0]) + 2.05);
+      if (S.st === 1) { // up you go
+        if (!S.from) { S.from = {}; const V = game.verlet, I = game.ragIdx; for (const j in this.LIE) S.from[j] = vCopy(V.P[I[j]].p); AUD.whoosh(); }
+        const k = sstep(0, 0.8, t); this.pose(Object.assign(P, { yaw: S.yaw, flex: k > 0.35, drag: k <= 0.35, hip: 0.93 - Math.sin(k * PI) * 0.15 }));
+        const tg = over(); for (const j in tg) tg[j] = vLerp(S.from[j], tg[j], k); this.setBody(tg, 1);
+        if (t > 0.9) { this.next(S); S.hood = WRECK.toWorld(car, [0, 0, info.L / 2 + 1.05]); S.wps = this.detour(car, S.pos, S.hood); game.popup('💪 OVERHEAD!', 'chip'); }
+        return true;
+      }
+      if (S.st === 2) { const there = this.goTo(S, [S.hood[0], 0, S.hood[2]], dt, 4.5, { flex: true }); this.setBody(over(), 1); if (there || t > 9) { this.next(S); S.from = null; } return true; }
+      if (S.st === 3) { // face the car, slam
+        const hz = WRECK.toWorld(car, [0, 0, info.L / 2 - 0.75]), fcar = Math.atan2(hz[0] - S.pos[0], hz[2] - S.pos[2]); S.yaw = turnTo(S.yaw, fcar, 10 * dt);
+        if (!S.from) { S.from = {}; const V = game.verlet, I = game.ragIdx; for (const j in this.LIE) S.from[j] = vCopy(V.P[I[j]].p); }
+        const k = sstep(0.15, 0.45, t), hy = ((CAR_TYPES[car.type] || {}).belt || 0.86) + 0.06;
+        const tg = this.lay([hz[0], 0, hz[2]], WRECK.dirLocalToWorld(car, [1, 0, 0]), hy + 0.12); for (const j in tg) { tg[j] = vLerp(S.from[j], tg[j], k); tg[j][1] += Math.sin(k * PI) * 0.4; } if (t < 0.7) this.setBody(tg, 1);
+        this.pose(Object.assign(P, { yaw: S.yaw, flex: k < 0.6, lean: k * 0.5 }));
+        if (k >= 1 && !S.slammed) { S.slammed = true; S.snapNow = true; WRECK.hit(car, [hz[0], hy, hz[2]], [0, -1, 0], 18); WRECK.hit(car, [hz[0], hy, hz[2]], [0, -1, 0], 16); for (const pn of info.panes || []) if (pn.id === 0) WRECK.shatter(car, pn, [0, -1, 0], 14);
+          AUD.carImpact(18, 'body'); AUD.crunch(); game.cam.shake = 1.2; this.blood(ch, [0, 1, 0], 24); game.popup('BODY SLAM!', 'bad'); car.node.pos[1] = -0.08; }
+        if (S.slammed) car.node.pos[1] = damp(car.node.pos[1], 0, 6, dt);
+        if (t > 0.9) this.next(S);
+        return true;
+      }
+      this.pose(Object.assign(P, { yaw: S.yaw, flex: true })); fin(1.6); return true;
+    }
+
+    if (S.ph === 'tow') { // call a tow truck; it hooks you by the ankles and hauls you off upside down
+      if (S.st === 0) { S.cam = 'call'; this.pose(Object.assign(P, { phone: t > 0.35 })); this.hold(this.phone, N.J.haR, t > 0.35 ? vSub(N.J.head, N.J.haR) : up); this.callFx(S, t, 'YEAH, I GOT ONE FOR YOU TO TOW.');
+        if (t > 2.2) { this.phone.visible = false; this.next(S); this.spawnTow(S, car, ch); } return true; }
+      const T = S.tow, n = T.node, L = n.info.L; S.yaw = turnTo(S.yaw, face, 6 * dt); S.duoAt = [n.pos[0], 0, T.z];
+      const hookP = () => WRECK.toWorld({ node: n }, [0, 1.65, -L / 2 - 1.05]);
+      if (S.st === 1) { // reverse up to you, beep beep beep
+        S.cam = 'duo'; this.pose(Object.assign(P, { yaw: S.yaw, cross: true }));
+        const d = T.tz - T.z; T.v = Math.min(14, Math.abs(d) * 1.8 + 1); T.z += Math.sign(d) * Math.min(Math.abs(d), T.v * dt); n.pos[2] = T.z;
+        if (Math.floor(t * 2.5) !== T.bp) { T.bp = Math.floor(t * 2.5); AUD.beep(1150, 0.22); }
+        if (Math.abs(d) < 0.05) { this.next(S); AUD.metal ? AUD.metal(0.5) : AUD.thud(0.6); }
+        return true;
+      }
+      const hp = hookP(); let hy;
+      if (S.st === 2) { const k = sstep(0, 1.2, t); hy = lerp(0.2, hp[1], k); const hk = [lerp(ch[0], hp[0], k), hy, lerp(ch[2], hp[2], k)]; this.hookAt(hp, hk); this.pinFeet(hk, k);
+        if (k > 0.05 && !S.hk) { S.hk = true; AUD.cuff(); game.popup('🪝 HOOKED', 'chip'); } this.pose(Object.assign(P, { yaw: S.yaw, taunt: 1 + t })); if (t > 1.3) this.next(S); return true; }
+      // haul you away
+      T.v = Math.min(13, (T.v || 0) + 6 * dt); T.z += T.dz * T.v * dt; n.pos[2] = T.z; this.hookAt(hp, hp); this.pinFeet(hp, 1);
+      S.cam = 'duo'; if (t > 0.8) S.snapNow = true; this.pose(Object.assign(P, { yaw: S.yaw, taunt: 2 + t })); fin(3.2); return true;
+    }
+
+    if (S.ph === 'dumpster') { // drag you to a dumpster and toss you in with the trash
+      if (S.st === 0) { S.cam = 'duo'; if (this.goTo(S, this.standBy(ch, S.pos, 0.55), dt, 9.5)) { this.next(S); this.spawnDump(S, ch); S.wps = this.detour(car, S.pos, S.dfront); } return true; }
+      const D = S.dump;
+      if (S.st === 1) { // drag
+        const tgt = S.wps.length ? S.wps[0] : S.dfront, back = vSub(tgt, S.pos); back[1] = 0; const bl = vLen(back);
+        if (bl > 0.05) S.yaw = turnTo(S.yaw, Math.atan2(-back[0], -back[2]), 6 * dt);
+        if (bl > 0.12 && t > 0.2) { const st = Math.min(bl, 3.6 * dt); S.pos[0] += back[0] / bl * st; S.pos[2] += back[2] / bl * st; S.ph2 += dt * 8.5; this.keepOut(car, S.pos); } else if (bl <= 0.12 && S.wps.length) S.wps.shift();
+        this.pose(Object.assign({ x: S.pos[0], z: S.pos[2], yaw: S.yaw, drag: true, lean: 0.5, walk: t > 0.2 ? 0.9 : 0, ph: -S.ph2 })); this.dragBody(S, vLerp(N.J.haL, N.J.haR, 0.5), Math.min(1, t / 0.3));
+        if ((bl <= 0.12 && !S.wps.length && t > 0.4) || t > 9) { this.next(S); S.from = null; }
+        return true;
+      }
+      if (S.st === 2) { // lid up, heave, slam
+        S.cam = 'duo'; const fd = Math.atan2(D.c[0] - S.pos[0], D.c[2] - S.pos[2]); S.yaw = turnTo(S.yaw, fd, 8 * dt);
+        const open = t < 1.2 ? sstep(0, 0.3, t) : 1 - sstep(1.2, 1.4, t); this.dlid.quat = qAxis([0, 0, 1], open * 1.9);
+        if (t < 0.02 && !S.lo) { S.lo = true; AUD.metal ? AUD.metal(0.4) : AUD.doorOpen(); }
+        if (t < 0.35) { this.pose(Object.assign(P, { yaw: S.yaw, drag: true, lean: 0.5 })); this.dragBody(S, vLerp(N.J.haL, N.J.haR, 0.5), 1); return true; }
+        if (!S.from) { S.from = {}; const V = game.verlet, I = game.ragIdx; for (const j in this.LIE) S.from[j] = vCopy(V.P[I[j]].p); AUD.whoosh(); }
+        const k = sstep(0.35, 0.85, t); if (k > 0.5) S.snapNow = true; this.pose(Object.assign(P, { yaw: S.yaw, flex: k > 0.45 && k < 0.95, drag: k <= 0.45 }));
+        const tg = this.lay([D.c[0], 0, D.c[2]], [0, 0, 1], groundH(D.c[0]) + 0.55, this.CURLL); for (const j in tg) { tg[j] = vLerp(S.from[j], tg[j], k); tg[j][1] += Math.sin(k * PI) * 0.8; } this.setBody(tg, 1);
+        if (t > 1.4 && !S.slam2) { S.slam2 = true; AUD.carImpact(10, 'body'); AUD.metal ? AUD.metal(1) : AUD.crunch(); game.cam.shake = 0.5; game.rider.setVisible(false); S.hidRider = true; game.popup('🗑️ TAKEN OUT WITH THE TRASH', 'bad'); }
+        if (t > 1.6) this.next(S);
+        return true;
+      }
+      S.yaw = turnTo(S.yaw, face + PI, 4 * dt); this.pose(Object.assign(P, { yaw: S.yaw, cross: true })); fin(1.6); return true;
+    }
+
+    if (S.ph === 'boombox') { // a boombox, a beat, and the bass drop blows you down the street
+      if (S.st === 0) { S.cam = 'duo'; this.hold(this.boom, vAddS(N.J.shR, up, 0.16), F); if (this.goTo(S, this.standBy(ch, S.pos, 3.6), dt, 7)) this.next(S); return true; }
+      S.yaw = turnTo(S.yaw, face, 8 * dt); const f2 = [Math.sin(S.yaw), 0, Math.cos(S.yaw)];
+      if (!S.bp) S.bp = vAddS([S.pos[0], 0, S.pos[2]], f2, 1.1);
+      const bx = [S.bp[0], groundH(S.bp[0]) + 0.16, S.bp[2]], toYou = vNorm([ch[0] - bx[0], 0, ch[2] - bx[2]]);
+      if (S.st === 1) { const k = sstep(0, 0.5, t); this.pose(Object.assign(P, { yaw: S.yaw, drag: true, lean: 0.5 * k })); this.hold(this.boom, vLerp(vAddS(N.J.shR, up, 0.16), bx, k), toYou); if (t > 0.55) { this.next(S); game.popup('🔊 DROP THE BASS', 'chip'); } return true; }
+      if (S.st === 2) { // the beat builds
+        const beat = Math.floor(t / 0.3), bu = (t % 0.3) / 0.3, pulse = 1 + Math.max(0, 1 - bu * 4) * 0.25 * (1 + t / 2.4);
+        if (beat !== S.bt) { S.bt = beat; AUD.thud(0.6 + t / 4); AUD._tone && AUD._tone('sine', 70, 40, 0.25, 0.5); if (beat % 2) AUD.beep(220 * (1 + (beat % 4) / 4), 0.08); for (let i = 0; i < 24; i++) { const a = i / 24 * TAU; PARTS.spawn(2, vAdd(bx, [Math.cos(a) * 0.3, 0, Math.sin(a) * 0.3]), [Math.cos(a) * 6, 0.3, Math.sin(a) * 6], 0.35, 0.08, [0.4, 1, 0.5, 1]); } this.shove([toYou[0] * 0.6, 0.6, toYou[2] * 0.6], null, 0); }
+        this.hold(this.boom, bx, toYou); m4mul(this.boom.local, this.boom.local, m4trs(0, 0, 0, 0, 0, 0, pulse, pulse, pulse));
+        S.ph2 += dt * 9; this.pose(Object.assign(P, { yaw: S.yaw + Math.sin(t * 6) * 0.3, walk: 0.6, ph: S.ph2, hip: 0.9 - Math.abs(Math.sin(t * 10)) * 0.06 }));
+        if (t > 2.4) { this.next(S); S.snapNow = true; // THE DROP
+          AUD.boom(); AUD._tone && AUD._tone('sawtooth', 90, 30, 1.0, 0.8); game.flash = 0.9; game.cam.shake = 1.4;
+          this.shove([toYou[0] * 22, 8, toYou[2] * 22], null, 0); this.blood(ch, toYou, 20);
+          for (let i = 0; i < 80; i++) { const a = i / 80 * TAU; PARTS.spawn(2, vAdd(bx, [Math.cos(a) * 0.4, 0.2, Math.sin(a) * 0.4]), [Math.cos(a) * 24, rand(0.5, 2), Math.sin(a) * 24], 0.6, 0.18, [0.5, 1, 0.6, 1]); }
+          for (const pn of info.panes || []) WRECK.shatter(car, pn, pn.n, 12); game.popup('💥 BASS DROP', 'bad'); }
+        return true;
+      }
+      this.hold(this.boom, bx, toYou); S.ph2 += dt * 9; this.pose(Object.assign(P, { yaw: S.yaw + Math.sin(t * 5) * 0.5, walk: 0.7, ph: S.ph2, flex: Math.sin(t * 4) > 0 })); S.cam = t < 0.6 ? 'follow' : 'side'; fin(2.2); return true;
+    }
+
+    if (S.ph === 'revenge') { // steal your bike, wheelie over you, ride off on it
+      const V = game.verlet, bi = game.bikeIdx, bp = V.P[bi[0]].p;
+      if (S.st === 0) { S.cam = 'duo'; if (this.goTo(S, this.standBy([bp[0], 0, bp[2]], S.pos, 0.9), dt, 9.5)) { this.next(S); this.spawnBike(S, bp, ch); } return true; }
+      const B = S.bike; this.rideBike(S, B, dt);
+      if (S.st === 1) { if (t > 0.5) { this.next(S); AUD.horn(false); game.popup('😈 NICE BIKE', 'chip'); } return true; }
+      if (S.st === 2) { // throttle at you, wheelie up, over you
+        B.v = Math.min(9, B.v + 6 * dt); const dz = vDist([B.x, 0, B.z], [ch[0], 0, ch[2]]);
+        B.pt = damp(B.pt, dz < 6 || B.passed ? 0.75 : 0, 4, dt);
+        const rear = [B.x, 0, B.z]; if (!B.passed && vDist(rear, [ch[0], 0, ch[2]]) < 2.5) S.snapNow = true;
+        if (!B.passed && vDist(rear, [ch[0], 0, ch[2]]) < 0.7) { B.passed = true; AUD.crunch(); AUD.stomp(); game.cam.shake = 0.8; this.blood(ch, [0, 1, 0], 18); this.splat(ch, 0.4); this.impact(ch); B.bump = 1; }
+        if (B.passed && vDist(rear, [ch[0], 0, ch[2]]) > 10) this.next(S);
+        S.cam = 'duo'; return true;
+      }
+      B.v = Math.min(16, B.v + 5 * dt); B.pt = damp(B.pt, 0.6, 2, dt); S.cam = 'duo'; fin(2.2); return true;
+    }
+    return false;
+  },
+  CURLL: { head: [0.45, 0.05, 0.28], neck: [0.32, 0.02, 0.2], shL: [0.3, 0.18, 0.2], shR: [0.3, -0.18, 0.2], elL: [0.12, 0.26, 0.24], elR: [0.12, -0.26, 0.24], haL: [-0.05, 0.2, 0.32], haR: [-0.05, -0.2, 0.32],
+    pelvis: [0, 0, 0], hiL: [0.02, 0.1, 0], hiR: [0.02, -0.1, 0], knL: [0.3, 0.12, 0.32], knR: [0.3, -0.12, 0.32], ftL: [0.05, 0.14, 0.45], ftR: [0.05, -0.14, 0.45] },
+  // tow truck: a yellow pickup with a boom; reverses up so its back is right by your body
+  spawnTow(S, car, ch) {
+    const W = game.world, info = W.carGeos.pickup, n = carNode(info, false); n.setPaint(0xf2b705, 0x1a1a1d, null); n.p2 = n.p0.slice();
+    const bm = new Node(this.boomGeo); bm.pos = [0, CAR_TYPES.pickup.belt, -info.L / 2 + 0.6]; bm.mat = [0.35, 0.8, 0.2, 0]; n.add(bm);
+    const sg = Math.sign(ch[2] - car.z) || 1, tx = clamp(ch[0], -2.4, 2.4), tz = ch[2] + sg * (info.L / 2 + 1.2), z0 = tz + sg * 36;
+    n.pos = [tx, 0, z0]; n.quat = qAxis([0, 1, 0], sg > 0 ? 0 : PI); this.scene.add(n);
+    S.tow = { node: n, z: z0, tz, dz: sg, v: 0 }; S.towNodes = [n]; AUD.horn(true);
+  },
+  hookAt(top, hk) { this.ropeLine(1, top, vAddS(hk, [0, 1, 0], 0.1)); this.hook.visible = true; m4basis(this.hook.local, [1, 0, 0], [0, 1, 0], [0, 0, 1], hk); },
+  pinFeet(hk, k) { const V = game.verlet, I = game.ragIdx; for (const [j, o] of [['ftL', 0.1], ['ftR', -0.1]]) { const q = V.P[I[j]]; if (!q) continue; const tg = [hk[0] + o, hk[1] - 0.05, hk[2]]; const p = vLerp(q.p, tg, k); vCopy(p, q.p); q.o[0] = lerp(q.o[0], p[0], 0.6); q.o[1] = lerp(q.o[1], p[1], 0.6); q.o[2] = lerp(q.o[2], p[2], 0.6); } },
+  // dumpster on the nearest sidewalk, beside where you landed
+  spawnDump(S, ch) {
+    const right = ch[0] < 5, x = right ? -5.0 : 13.6, z = ch[2] + 1.2, front = right ? 1 : -1;
+    const c = [x, 0, z]; this.dump.visible = true; m4basis(this.dump.local, [front, 0, 0], [0, 1, 0], [0, 0, front], [x, groundH(x), z]);
+    this.dlid.pos = [-0.62, 1.22, 0]; this.dlid.quat = [0, 0, 0, 1];
+    S.dump = { c }; S.dfront = [x + front * 1.25, 0, z];
+  },
+  // your bike, ridden by him
+  spawnBike(S, bp, ch) {
+    const P = game.player, def = P.def, look = bikeLook(def.id), bk = buildBike(this.R, def, look); paintBike(bk, look); this.scene.add(bk.root);
+    P.bike.root.visible = false; S.hidBike = true;
+    const yaw = Math.atan2(ch[0] - bp[0], ch[2] - bp[2]), back = [Math.sin(yaw), 0, Math.cos(yaw)];
+    S.bike = { bk, x: bp[0] - back[0] * 2, z: bp[2] - back[2] * 2, yaw, v: 0, pt: 0, G: bk.G, def, wr: 0, bump: 0 };
+  },
+  rideBike(S, B, dt) {
+    const f = [Math.sin(B.yaw), 0, Math.cos(B.yaw)]; B.x += f[0] * B.v * dt; B.z += f[2] * B.v * dt; B.wr += B.v * dt / B.G.r; B.bump = Math.max(0, B.bump - dt * 4);
+    const p = B.pt + Math.sin(B.bump * 12) * 0.08 * B.bump, cp = Math.cos(p), sp = Math.sin(p);
+    const fw = [f[0] * cp, sp, f[2] * cp], uw = [-f[0] * sp, cp, -f[2] * sp], lw = vCross(uw, fw), o = [B.x, groundH(B.x) + B.G.r, B.z];
+    const M = B.bk.root.local; m4basis(M, lw, uw, fw, o); B.bk.rearWheel.quat = qAxis([1, 0, 0], B.wr); B.bk.frontWheel.quat = qAxis([1, 0, 0], B.wr);
+    S.pos = [B.x, 0, B.z]; S.yaw = B.yaw;
+    // sit him on it
+    const N = this.npc, J = N.J, G = B.G, w = v => m4pt(M, v), seat = w([0, G.seat[1] + 0.1, G.seat[2] + 0.02]);
+    vCopy(seat, J.pelvis); const tu = vNorm(vAddS(uw, fw, 0.35)); vAddS(seat, tu, 0.5, J.neck); vAddS(J.neck, vNorm(vAddS(uw, fw, 0.15)), 0.2, J.head);
+    const shC = vAddS(J.neck, tu, -0.04); vAddS(shC, lw, 0.19, J.shL); vAddS(shC, lw, -0.19, J.shR); vAddS(seat, lw, 0.11, J.hiL); vAddS(seat, lw, -0.11, J.hiR);
+    const grips = G.grips || [[0.33, 0.8, 0.72], [-0.33, 0.8, 0.72]], pegs = G.pegs || [vAdd(G.bb, [0.12, 0.05, 0]), vAdd(G.bb, [-0.12, 0.05, 0])];
+    ik2(J.shL, w(grips[0]), BODY.upper, BODY.fore, vAdd(lw, [0, -0.5, 0]), J.elL, J.haL); ik2(J.shR, w(grips[1]), BODY.upper, BODY.fore, vAdd(vScl(lw, -1), [0, -0.5, 0]), J.elR, J.haR);
+    ik2(J.hiL, w(vAdd(pegs[0], [0, 0.08, 0])), BODY.thigh, BODY.shin, vAdd(fw, vScl(lw, 0.3)), J.knL, J.ftL); ik2(J.hiR, w(vAdd(pegs[1], [0, 0.08, 0])), BODY.thigh, BODY.shin, vAdd(fw, vScl(lw, -0.3)), J.knR, J.ftR);
+    N.apply();
+    if (B.v > 1 && Math.random() < 0.3) smoke(w([0, -B.G.r + 0.05, -0.1]), 1, [0.45, 0.45, 0.47, 0.3]);
+  },
+  // tidy everything this file adds (called from STOMP.end)
+  end2(S) {
+    for (const k of ['loop', 'piano', 'shadow', 'cart', 'boom', 'dump', 'hook']) this[k].visible = false;
+    for (const r of this.ropes) r.visible = false;
+    if (S.towNodes) for (const n of S.towNodes) this.scene.remove(n);
+    if (S.bike) this.scene.remove(S.bike.bk.root);
+    if (S.hidBike && game.player.bike) game.player.bike.root.visible = true;
+    if (S.hidRider) game.rider.setVisible(true);
+  },
+});
 
 // ---- 95_ui.js ----
 // ================= UI =================
@@ -5404,7 +6170,7 @@ const UI = {
   renderCustom() {
     const b = $('c-body'); this.tokens();
     document.querySelectorAll('#custom .tab').forEach(t => t.classList.toggle('on', t.dataset.tab === this.cTab));
-    if (this.cTab === 'bikes') b.innerHTML = this._bikesHTML(); else if (this.cTab === 'brew') b.innerHTML = this._brewHTML(); else b.innerHTML = this._riderHTML();
+    if (this.cTab === 'bikes') b.innerHTML = this._bikesHTML(); else if (this.cTab === 'brew') b.innerHTML = this._brewHTML(); else if (this.cTab === 'powers') b.innerHTML = this._powersHTML(); else b.innerHTML = this._riderHTML();
   },
   _bikesHTML() {
     const sel = this.cBike || SAVE.bike, d = bikeDef(sel), own = SAVE.bikes[sel] && SAVE.bikes[sel].owned, eq = SAVE.bike === sel;
@@ -5437,6 +6203,18 @@ const UI = {
     return h + '</div>';
   },
   // ---------- Brewskies ----------
+  _powersHTML() {
+    const P = SAVE.powers, eq = P.eq, sel = this.cPower || eq || POWER_LIST[0].id;
+    let h = `<p class="brewnote">Equip one power. Its meter fills as you ride (twice as fast in a wheelie, near misses top it up). When it's full, hit <b>POWER</b> (or <b>G</b>). Single player only.</p>`;
+    h += '<div class="items">' + POWER_LIST.map(d => { const own = P.owned.includes(d.id), on = eq === d.id;
+      return `<button class="it pw ${d.id === sel ? 'sel' : ''}" data-power="${d.id}"><div class="pwi">${d.icon}</div><b>${esc(d.name)}</b><span class="${own ? '' : 'p'}">${on ? 'Equipped' : own ? 'Owned' : fmt(d.price) + ' tokens'}</span></button>`; }).join('') + '</div>';
+    const d = powerDef(sel), own = P.owned.includes(d.id), on = eq === d.id;
+    h += `<div class="det"><h2>${d.icon} ${esc(d.name)}</h2><p>${esc(d.desc)}</p><p style="opacity:.75;font-size:13px">Fills in about ${d.fill}s of riding (${Math.round(d.fill / 2)}s wheelieing).</p></div><div class="act">`;
+    if (on) h += `<button class="sbtn" data-unpower="1">Unequip <span class="arr">✕</span></button>`;
+    else if (own) h += `<button class="sbtn" data-eqpower="${d.id}">Equip <span class="arr">→</span></button>`;
+    else h += `<button class="sbtn y" data-buypower="${d.id}" ${SAVE.tokens < d.price ? 'disabled' : ''}>Buy · ${fmt(d.price)} <span class="arr">◆</span></button>${SAVE.tokens < d.price ? `<div style="font-weight:800;margin-top:6px;opacity:.85">Need ${fmt(d.price - SAVE.tokens)} more tokens</div>` : ''}`;
+    return h + '</div>';
+  },
   _brewHTML() {
     const eq = SAVE.brew.eq, sel = this.cDrink || eq || DRINKS[0].id;
     let h = `<p class="brewnote">Equip a drink, then hit <b>DRINK</b> (or <b>B</b>) while riding. Every sip fills the buzz meter; stronger stuff fills it faster and hits harder. It wears off slowly when you stop.</p>`;
@@ -5503,6 +6281,8 @@ const UI = {
       <label>Wheelie control${seg('wheelCtl', [['stick', 'Analog stick'], ['button', 'Wheelie button']])}<small style="display:block;font-weight:700;font-size:12px;opacity:.85;margin-top:4px">${S.wheelCtl === 'button' ? 'Stick only steers. WHEELIE (or Space) lifts the front as long as you hold it: feather it (tap, let go, tap) to balance, or you loop out.' : 'Pull the stick back to wheelie, push forward to lean.'}</small></label>
       <label${S.wheelCtl === 'button' ? '' : ' style="opacity:.55"'}>Wheelie button side${seg('wheelSide', [['left', 'Left'], ['right', 'Right']], S.wheelCtl !== 'button')}${S.wheelCtl === 'button' ? '' : '<small style="display:block;font-weight:700;font-size:12px;margin-top:4px">Turn on Wheelie button to choose</small>'}</label>
       <label>FPS counter${seg('showFps', [[false, 'Off'], [true, 'On']])}</label>
+      <label>Button layout<button class="sbtn sm" id="set-layout" style="margin-top:6px">Move buttons <span class="arr">✥</span></button><small style="display:block;font-weight:700;font-size:12px;opacity:.85;margin-top:4px">Drag the touch buttons wherever you like. Portrait and landscape are saved separately.</small></label>
+      <label>Backup progress<div class="seg"><button id="set-export">Copy save code</button><button id="set-import">Load save code</button></div><small style="display:block;font-weight:700;font-size:12px;opacity:.85;margin-top:4px">Updates never wipe your progress. Deleting the home screen icon does, so keep a save code somewhere safe.</small></label>
       <button class="sbtn r sm" id="set-reset">Reset all progress <span class="arr">⟲</span></button>`;
   },
   // ---------- HUD ----------
@@ -5880,7 +6660,7 @@ class Ghost {
     this.bike = buildBike(this.R, def, look); this.scene.add(this.bike.root); this.G = this.bike.G; this.def = def;
     paintBike(this.bike, look);
     const tint = {}; TINT_CATS.forEach(([k], i) => { if (col(lk[5 + i]) != null) tint[k] = lk[5 + i]; });
-    this.rider.setGear(tintGear({ helmet: gearItem('helmet', g[0]), top: gearItem('top', g[1]), pants: gearItem('pants', g[2]), shoes: gearItem('shoes', g[3]), gloves: gearItem('gloves', g[4]), skin: SKINS[clamp(g[5] | 0, 0, SKINS.length - 1)] || SKINS[1] }, tint));
+    this.rider.setGear(tintGear({ helmet: gearItem('helmet', g[0]), top: gearItem('top', g[1]), pants: gearItem('pants', g[2]), shoes: gearItem('shoes', g[3]), gloves: gearItem('gloves', g[4]), chain: gearItem('chain', g[6]), skin: SKINS[clamp(g[5] | 0, 0, SKINS.length - 1)] || SKINS[1] }, tint));
     this.setVisible(this.vis);
   }
   setVisible(v) {
@@ -6647,7 +7427,7 @@ const DUEL = {
     this.txT = now;
     const P = game.player, e = SAVE.gear.eq, st = bikeStats(SAVE.bike);
     const c = { r: this.role, n: this.name(), t: ++this.seq, b: SAVE.bike, pt: (SAVE.bikes[SAVE.bike] && SAVE.bikes[SAVE.bike].paint) || 0,
-      g: [e.helmet, e.top, e.pants, e.shoes, e.gloves, e.skin], st: [r2(st.top), r2(st.acc)], lk: this.lookCard(), ph: this.phase === 'connecting' ? 'lobby' : this.phase, mid: this.mid };
+      g: [e.helmet, e.top, e.pants, e.shoes, e.gloves, e.skin, e.chain || 'c_none'], st: [r2(st.top), r2(st.acc)], lk: this.lookCard(), ph: this.phase === 'connecting' ? 'lobby' : this.phase, mid: this.mid };
     if (this.role === 'host') { c.set = Object.assign({}, this.set); c.tn = this.tn.slice(); c.ro = this.roster.map(r => [r[0], r[1]]); c.pl = this.pl.map(r => r.slice()); }
     else if (this.tw) c.tw = this.tw;
     if (this.inMatch()) {
@@ -7099,6 +7879,7 @@ const COP = {
     const tr = this.tracers.find(x => x.t <= 0) || this.tracers[0];
     this.drawLine(tr.n, m, d, 60, 0.05); tr.n.visible = true; tr.t = 0.09;
     sparks(m, [0, 0, c.v], 5, 1.2);
+    if (P.isDecoy) { game.popup('THEY\'RE SHOOTING YOUR DECOY', 'nm'); return; }
     // did the locked line pass through the rider (or the bike)?
     const J = game.rider.J, pts = [J.pelvis, J.neck, J.head, vLerp(J.pelvis, J.neck, 0.5), P.wpt([0, P.G.r, P.G.wb * 0.5])];
     let hit = false;
@@ -7234,6 +8015,7 @@ function boot() {
   window.addEventListener('resize', resize); window.addEventListener('orientationchange', () => setTimeout(resize, 200));
   // warm-up: let traffic populate
   for (let i = 0; i < 90; i++) game.world.update(1 / 30, 0, null, false);
+  POWERS.init();
   goMenu();
   $('boot').classList.add('hidden');
   game.last = performance.now();
@@ -7268,6 +8050,7 @@ function onEdge(e, arg) {
   if (e === 'respawn' && st === 'crashed' && !DUEL.inMatch()) respawn();
   if (e === 'kick') DUEL.tryKick();
   if (e === 'drink') BREW.sip();
+  if (e === 'power') POWERS.fire();
   if (e === 'shoot') CPLAY.trigger();
   if (e === 'scope') CPLAY.toggleScope();
   if (e === 'target') CPLAY.nextTarget();
@@ -7279,7 +8062,7 @@ function setHUD(on) {
   $('keys').classList.toggle('hidden', !on || isTouch() || game.runT > 25);
 }
 function goMenu(keepDuel) {
-  KILLS.clear();
+  KILLS.clear(); POWERS.reset(); setTimeout(() => UPD.maybeApply(), 500);
   if (!keepDuel && DUEL.on) DUEL.cleanup();
   COP.reset(); CPLAY.exit();
   const P = game.player;
@@ -7316,7 +8099,7 @@ function startRun() {
   P.reset(P.z, ROAD.lanes[0], 0);
   COP.reset(); clearCarsNear(P.z, 30, 160); W.seedTraffic(P.z, P);
   game.runPts = 0; game.runTokens = 0; game.runLongest = 0; game.runTop = 0; game.runT = 0; game.lost = 0;
-  BREW.reset(); DEBRIS.clear();
+  BREW.reset(); DEBRIS.clear(); POWERS.reset();
   const c = game.cam; c.yaw = 0; c.pitch = c.defPitch; c.distT = c.fp ? c.distT : 6.5; c.lastInput = -99;
   UI.buildGauge(P);
   INPUT.clearTrick(); game.state = 'play'; UI.only([]); setHUD(true); UI.tokens(); focusGame();
@@ -7324,7 +8107,7 @@ function startRun() {
 function focusGame() { try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); $('gl').focus({ preventScroll: true }); } catch (e) { } }
 function respawn() {
   if (game.preview) { KILLS.play(game.preview.id); return; }
-  BREW.reset(); STOMP.end();
+  BREW.reset(); STOMP.end(); POWERS.reset();
   const P = game.player, W = game.world, V = game.verlet;
   let z = P.z; if (game.bikeIdx && V.P.length) z = Math.max(z, V.P[game.bikeIdx[0]].p[2]);
   z += 6;
@@ -7405,6 +8188,7 @@ function bindUI() {
   click('b-chal', () => { UI.only(['chal']); CHAL.render(); });
   click('chal-back', () => { UI.only(['menu']); UI.menuInfo(); });
   click('b-extras', () => KILLS.open());
+  click('lay-done', () => LAYOUT.close()); click('lay-reset', () => LAYOUT.reset());
   click('x-kills', () => KILLS.tab('kills')); click('x-codes', () => KILLS.tab('codes')); click('x-redeem', () => KILLS.redeem());
   click('extras-back', () => { UI.only(['menu']); UI.menuInfo(); });
   click('kd-replay', () => KILLS.play(game.preview ? game.preview.id : 'stomp'));
@@ -7454,6 +8238,11 @@ function bindUI() {
     else if (d.tint) { AUD.click(); const [k, c] = d.tint.split(':'); SAVE.gear.tint = SAVE.gear.tint || {}; if (+c < 0) delete SAVE.gear.tint[k]; else SAVE.gear.tint[k] = +c; storeSave(); game.rider.setGear(equippedGear()); UI.renderCustom(); }
     else if (d.faceedit) { AUD.click(); FACE.open(); }
     else if (d.face) { AUD.click(); SAVE.face.on = d.face === 'on'; storeSave(); game.rider.setGear(equippedGear()); UI.renderCustom(); }
+    else if (d.power) { AUD.click(); UI.cPower = d.power; UI.renderCustom(); }
+    else if (d.eqpower) { SAVE.powers.eq = d.eqpower; storeSave(); AUD.chime(false); UI.renderCustom(); }
+    else if (d.unpower) { SAVE.powers.eq = null; storeSave(); AUD.click(); UI.renderCustom(); }
+    else if (d.buypower) { const pd = powerDef(d.buypower); if (!pd || SAVE.tokens < pd.price || SAVE.powers.owned.includes(pd.id)) { AUD.deny(); return; }
+      SAVE.tokens -= pd.price; SAVE.powers.owned.push(pd.id); SAVE.powers.eq = pd.id; storeSave(); AUD.buy(); UI.tokens(); UI.renderCustom(); UI.info(pd.icon + ' ' + pd.name, 'Equipped. Fill the meter by riding, then hit POWER (or G).'); }
     else if (d.drink) { AUD.click(); UI.cDrink = d.drink; UI.renderCustom(); }
     else if (d.eqdrink) { SAVE.brew.eq = d.eqdrink; storeSave(); AUD.clink(); game.rider.setGear(equippedGear()); UI.renderCustom(); }
     else if (d.unbrew) { SAVE.brew.eq = null; storeSave(); AUD.click(); game.rider.setGear(equippedGear()); UI.renderCustom(); }
@@ -7479,6 +8268,9 @@ function bindUI() {
   });
   $('set-body').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; AUD.click();
+    if (b.id === 'set-layout') { LAYOUT.open(); return; }
+    if (b.id === 'set-export') { BACKUP.copy(); return; }
+    if (b.id === 'set-import') { BACKUP.load(); return; }
     if (b.id === 'set-reset') { UI.confirm('Reset progress?', 'This wipes your tokens, bikes, upgrades and gear on this device.', () => { const s = SAVE.settings, sec = SAVE.secret; SAVE = defaultSave(); SAVE.settings = s; SAVE.seenHelp = true; SAVE.secret = sec || {}; for (const id in SAVE.secret) SAVE.bikes[id] = { owned: true, up: { eng: 0, grip: 0, bal: 0 }, paint: 0 }; storeSave(); game.player.setBike('bmx'); game.rider.setGear(equippedGear()); UI.toast('Progress reset'); UI.menuInfo(); }); return; }
     const k = b.dataset.set; if (!k) return; let v = b.dataset.val; if (v === 'true') v = true; if (v === 'false') v = false;
     SAVE.settings[k] = v; storeSave();
@@ -7534,7 +8326,7 @@ function loop(now) {
   if (game.state === 'crashed' && game.ragIdx) focusZ = V.P[game.ragIdx.pelvis].p[2];
   if (sim) W.update(dt, focusZ, game.state === 'play' ? P : null, game.state === 'play');
   { const cz = game.cam.pos[2]; for (const L of [W.cars, W.farCars]) for (const c of L) { const d = c.node.driver; if (d && !c.stomp) d.visible = Math.abs(c.z - cz) < 110; } } // drivers only near the camera
-  if ((game.state === 'play' || game.state === 'crashed') && !DUEL.on) COP.update(dt, P, W);
+  if ((game.state === 'play' || game.state === 'crashed') && !DUEL.on) COP.update(dt, POWERS.copTarget(P), W);
   // menu traffic: keep lane 0 free near the showroom bike
   if (st === 'menu' || st === 'custom') for (const c of W.cars) if (c.lane === 0 && c.laneT >= 1 && c.blink === 0 && c.z > P.z + 60) { c.tLane = 1; c.fromX = c.bx; c.laneT = 0; c.blink = 1; }
   if (game.state === 'play' && CPLAY.on) { game.runTop = Math.max(game.runTop, P.speed); }
@@ -7639,7 +8431,7 @@ function loop(now) {
     DEBRIS.shift(s);
   }
   CPLAY.frame(real, now);
-  BREW.update(st === 'paused' ? 0 : real, now); BREW.camera(cam, now / 1000);
+  BREW.update(st === 'paused' ? 0 : real, now); POWERS.update(st === 'play' || st === 'crashed' ? dt : 0, now); BREW.camera(cam, now / 1000);
   game.R.post = BREW.amt;
   DEBRIS.update(st === 'paused' ? 0 : real);
   game.flash = Math.max(0, (game.flash || 0) - real * 2.5); game.R.exposure = (game.R.baseExp || 1) + 0.7 * game.flash;
@@ -7686,7 +8478,7 @@ function loop(now) {
     }
   }
 }
-window.__wc = { game, SAVE: () => SAVE, WRECK, STOMP, carNode, CAR_TYPES, m4, INPUT, UI, N3: Node, qAxis, AUD, DUEL, COP, CPLAY, CB, BREW, DEBRIS, FACE, CHAL, MUSIC, KILLS, goMenu, smash: smashCar, setNet: k => { NET_FORCE = k; }, setRelays: l => { NET_RELAYS = l; } };
+window.__wc = { game, SAVE: () => SAVE, WRECK, STOMP, carNode, CAR_TYPES, m4, INPUT, UI, N3: Node, qAxis, AUD, DUEL, COP, CPLAY, CB, BREW, DEBRIS, FACE, CHAL, MUSIC, KILLS, goMenu, UPD, LAYOUT, POWERS, smash: smashCar, setNet: k => { NET_FORCE = k; }, setRelays: l => { NET_RELAYS = l; } };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 
 })();
