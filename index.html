@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="wc-build" content="build 62">
+<meta name="wc-build" content="build 63">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -581,7 +581,7 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
     <button class="sbtn" id="mp-joinb">Join a game <span class="arr">→</span></button>
     <div class="joinrow hidden" id="mp-joinbox"><input id="mp-code" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Room code"><button class="sbtn" id="mp-join">Join <span class="arr">→</span></button></div>
     <p class="mpnote" id="mp-msg"></p>
-    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 62 (both players should see the same build)</p>
+    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 63 (both players should see the same build)</p>
     <button class="sbtn b sm" id="mp-back">Back <span class="arr">←</span></button>
   </div>
 </div></div></div>
@@ -5113,6 +5113,9 @@ const STOMP = {
       fc = [m[0], 0.95, m[2]]; yw = Math.atan2(o[0], -o[2]); dist = clamp(l * 0.75 + 4.2, 5, 11); pt = 0.28; }
     else if (S.cam === 'follow') { fc = [pel[0], pel[1] + 0.3, pel[2]]; dist = 7; pt = 0.2; yw = cam.yaw; }
     else if (S.cam === 'front' && S.pos) { const f = [Math.sin(S.yaw), 0, Math.cos(S.yaw)]; fc = [S.pos[0] + f[0] * 0.8, 1.2, S.pos[2] + f[2] * 0.8]; yw = Math.atan2(f[0], -f[2]); dist = 4.2; pt = 0.08; }
+    else if (S.cam === 'npc' && S.pos) { // keep the driver in shot from the road side; frame you too while he's near your body
+      const d = Math.hypot(pel[0] - S.pos[0], pel[2] - S.pos[2]), w = d < 8 ? 0.5 : Math.max(0, 0.5 - (d - 8) * 0.07), m = [lerp(S.pos[0], pel[0], w), 0, lerp(S.pos[2], pel[2], w)];
+      fc = [m[0], 0.95, m[2]]; yw = (3.5 - m[0]) >= 0 ? PI / 2 : -PI / 2; dist = clamp(d * w * 1.3 + 4.6, 4.6, 10); pt = 0.22; }
     else if (S.cam === 'gwalk' && S.pos) { // in front of him on his walking line, low, so the blast fills the frame behind his back
       const f = [Math.sin(S.away), 0, Math.cos(S.away)], sd0 = [f[2], 0, -f[0]], sg = (S.car.x - S.pos[0]) * sd0[0] + (S.car.z - S.pos[2]) * sd0[2] > 0 ? -1 : 1, sd = vScl(sd0, sg); /* shot leans away from his car */ fc = [S.pos[0] + f[0] * 0.6 + sd[0] * 0.35, 1.25, S.pos[2] + f[2] * 0.6 + sd[2] * 0.35]; yw = Math.atan2(f[0] + sd[0] * 0.25, -(f[2] + sd[2] * 0.25)); dist = 3.4; pt = 0.02; }
     else if (S.cam === 'throw' && S.pos) { const yw0 = S.tYaw != null ? S.tYaw : Math.atan2(pel[0] - S.pos[0], pel[2] - S.pos[2]), f = [Math.sin(yw0), 0, Math.cos(yw0)], d = Math.hypot(pel[0] - S.pos[0], pel[2] - S.pos[2]); fc = [S.pos[0] + f[0] * Math.min(3, d * 0.3) - f[2] * 0.95, 1.3, S.pos[2] + f[2] * Math.min(3, d * 0.3) + f[0] * 0.95]; yw = Math.atan2(-f[0], f[2]); dist = 5.2; pt = 0.14; }
@@ -6089,8 +6092,8 @@ Object.assign(STOMP, {
 
     if (S.ph === 'revenge') { // steal your bike, wheelie over you, ride off on it
       const V = game.verlet, bi = game.bikeIdx, bp = V.P[bi[0]].p;
-      if (S.st === 0) { S.cam = 'duo'; if (this.goTo(S, this.standBy([bp[0], 0, bp[2]], S.pos, 0.9), dt, 9.5)) { this.next(S); this.spawnBike(S, bp, ch); } return true; }
-      const B = S.bike; this.rideBike(S, B, dt);
+      if (S.st === 0) { S.cam = 'npc'; if (this.goTo(S, this.standBy([bp[0], 0, bp[2]], S.pos, 0.9), dt, 9.5)) { this.next(S); this.spawnBike(S, bp, ch); } return true; }
+      const B = S.bike; this.rideBike(S, B, dt); S.cam = 'npc';
       if (S.st === 1) { if (t > 0.5) { this.next(S); AUD.horn(false); game.popup('😈 NICE BIKE', 'chip'); } return true; }
       if (S.st === 2) { // throttle at you, wheelie up, over you
         B.v = Math.min(9, B.v + 6 * dt); const dz = vDist([B.x, 0, B.z], [ch[0], 0, ch[2]]);
@@ -6098,9 +6101,9 @@ Object.assign(STOMP, {
         const rear = [B.x, 0, B.z]; if (!B.passed && vDist(rear, [ch[0], 0, ch[2]]) < 2.5) S.snapNow = true;
         if (!B.passed && vDist(rear, [ch[0], 0, ch[2]]) < 0.7) { B.passed = true; AUD.crunch(); AUD.stomp(); game.cam.shake = 0.8; this.blood(ch, [0, 1, 0], 18); this.splat(ch, 0.4); this.impact(ch); B.bump = 1; }
         if (B.passed && vDist(rear, [ch[0], 0, ch[2]]) > 10) this.next(S);
-        S.cam = 'duo'; return true;
+        S.cam = 'npc'; return true;
       }
-      B.v = Math.min(16, B.v + 5 * dt); B.pt = damp(B.pt, 0.6, 2, dt); S.cam = 'duo'; fin(2.2); return true;
+      B.v = Math.min(16, B.v + 5 * dt); B.pt = damp(B.pt, 0.6, 2, dt); S.cam = 'npc'; fin(2.2); return true;
     }
     return false;
   },
