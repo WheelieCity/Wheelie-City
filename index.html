@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="wc-build" content="build 59">
+<meta name="wc-build" content="build 60">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -579,7 +579,7 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
     <button class="sbtn" id="mp-joinb">Join a game <span class="arr">→</span></button>
     <div class="joinrow hidden" id="mp-joinbox"><input id="mp-code" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Room code"><button class="sbtn" id="mp-join">Join <span class="arr">→</span></button></div>
     <p class="mpnote" id="mp-msg"></p>
-    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 59 (both players should see the same build)</p>
+    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 60 (both players should see the same build)</p>
     <button class="sbtn b sm" id="mp-back">Back <span class="arr">←</span></button>
   </div>
 </div></div></div>
@@ -2112,7 +2112,12 @@ class Rider {
       const fy = vNorm(vSub(J['ha' + s], J['el' + s])); let fz = vNorm(vAddS(fwd, fy, -vDot(fwd, fy)));
       m4basis(N['ha' + s].local, vCross(fz, fy), fz, fy, J['ha' + s]);
       // foot: y = up along shin, z = forward perpendicular
-      const sy = vNorm(vSub(J['kn' + s], J['ft' + s])); let sz = vAddS(fwd, sy, -vDot(fwd, sy)); if (vLen(sz) < 1e-3) sz = [0, 0, 1]; sz = vNorm(sz);
+      const sy = vNorm(vSub(J['kn' + s], J['ft' + s]));
+      // toes follow the front of the shin: with a bent knee that's the thigh's direction (so lying face-down with
+      // the knees bent, the soles face the sky and the toes point back), with a straight leg it's the body's front
+      const td = vNorm(vSub(J['kn' + s], A('hi' + s))), bend = clamp(1 + vDot(td, sy), 0, 1);
+      const fr = vAdd(fwd, vScl(td, 3 * bend));
+      let sz = vAddS(fr, sy, -vDot(fr, sy)); if (vLen(sz) < 1e-3) sz = [0, 0, 1]; sz = vNorm(sz);
       m4basis(N['ft' + s].local, vCross(sy, sz), sy, sz, J['ft' + s]);
     }
   }
