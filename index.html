@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="wc-build" content="build 63">
+<meta name="wc-build" content="build 66">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -581,7 +581,7 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
     <button class="sbtn" id="mp-joinb">Join a game <span class="arr">→</span></button>
     <div class="joinrow hidden" id="mp-joinbox"><input id="mp-code" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Room code"><button class="sbtn" id="mp-join">Join <span class="arr">→</span></button></div>
     <p class="mpnote" id="mp-msg"></p>
-    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 63 (both players should see the same build)</p>
+    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 66 (both players should see the same build)</p>
     <button class="sbtn b sm" id="mp-back">Back <span class="arr">←</span></button>
   </div>
 </div></div></div>
@@ -4003,16 +4003,24 @@ const INPUT = {
     const zone = document.getElementById('t-stickzone');
     zone.addEventListener('pointerdown', e => {
       e.preventDefault(); e.stopPropagation(); AUD.init(); this.usedTouch = true;
-      if (this.stick.id !== null) return;
+      // a new thumb on the stick always takes it over: if the phone lost the old finger's "up" (it happens with
+      // several fingers down or a system swipe), the stick used to stay stuck on that dead finger forever
+      if (this.stick.id !== null && this.stick.id !== e.pointerId) { try { zone.releasePointerCapture(this.stick.id); } catch (er) { } this._stickEnd(); }
       try { zone.setPointerCapture(e.pointerId); } catch (er) { }
       const zr = zone.getBoundingClientRect(), R = this.stickR;
       this.stick.id = e.pointerId;
       this.stick.cx = clamp(e.clientX, zr.left + R * 0.9, zr.right - R * 0.9); this.stick.cy = clamp(e.clientY, zr.top + R * 0.9, innerHeight - R * 0.9);
       this._stickMove(e.clientX, e.clientY); this._stickDraw(true);
     });
-    zone.addEventListener('pointermove', e => { if (e.pointerId === this.stick.id) this._stickMove(e.clientX, e.clientY); });
+    const zMove = e => { if (e.pointerId === this.stick.id) this._stickMove(e.clientX, e.clientY); };
+    zone.addEventListener('pointermove', zMove); window.addEventListener('pointermove', zMove, true); // keeps tracking even if the thumb slides off the zone
     const zEnd = e => { if (e.pointerId === this.stick.id) this._stickEnd(); };
     zone.addEventListener('pointerup', zEnd); zone.addEventListener('pointercancel', zEnd); zone.addEventListener('lostpointercapture', zEnd);
+    window.addEventListener('pointerup', zEnd, true); window.addEventListener('pointercancel', zEnd, true);
+    // safety nets: every finger lifted, app switched away, or the screen rotated -> let go of the stick
+    const allUp = e => { if (!e.touches || e.touches.length === 0) { this._stickEnd(); for (const [ids, b, k] of this._btnIds || []) { if (!ids.size) continue; ids.clear(); b.classList.remove('on'); if (k !== 'trick') this.touch[k] = 0; } } };
+    document.addEventListener('touchend', allUp, { passive: true, capture: true }); document.addEventListener('touchcancel', allUp, { passive: true, capture: true });
+    document.addEventListener('visibilitychange', () => this._stickEnd()); window.addEventListener('orientationchange', () => this._stickEnd());
     zone.addEventListener('contextmenu', e => e.preventDefault());
     const kb = document.getElementById('kickhud');
     kb.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); try { kb.setPointerCapture(e.pointerId); } catch (er) { } onEdge('kick'); });
@@ -4023,7 +4031,7 @@ const INPUT = {
     const items = TRICKS.map(t => [t.id, t.btn]);
     tg.innerHTML = items.map(([id, lab]) => `<button class="tb tr${id === 'stoppie' ? '' : ' tog'}" data-k="${id === 'stoppie' ? 'stoppie' : 'trick'}" data-trick="${id}" id="tt-${id}">${lab}</button>`).join('');
     document.querySelectorAll('.tb').forEach(b => {
-      const k = b.dataset.k, tid = b.dataset.trick; const ids = new Set();
+      const k = b.dataset.k, tid = b.dataset.trick; const ids = new Set(); (this._btnIds || (this._btnIds = [])).push([ids, b, k]);
       const on = e => {
         e.preventDefault(); e.stopPropagation(); AUD.init(); this.usedTouch = true;
         try { b.setPointerCapture(e.pointerId); } catch (er) { }
@@ -4593,8 +4601,8 @@ const STOMP = {
   // weights per ending; the big set pieces are the rare ones
   pickEnd(far, onRoad, d0 = 0) {
     if (this.forceEnd) return this.forceEnd;
-    const W = far ? { gun: 1, laser: 1, runover: 1, grenade: 1, blower: 1, elbow: 1, trunk: 1, friends: 1, orbital: 1, lasso: 1, carfu: 1, piano: 1, cart: 1, slam: 1, tow: 1, dumpster: 1, boombox: 1, revenge: 1 } // every ending equally likely
-      : { stomp: 1, gun: 1, laser: 1, runover: 1, bat: 1, blower: 1, grenade: 1, elbow: 1, trunk: 1, friends: 1, orbital: 1, lasso: 1, carfu: 1, piano: 1, cart: 1, slam: 1, tow: 1, dumpster: 1, boombox: 1, revenge: 1 };
+    const W = far ? { gun: 1, laser: 1, runover: 1, grenade: 1, blower: 1, elbow: 1, trunk: 1, friends: 1, orbital: 1, lasso: 1, carfu: 1, piano: 1, cart: 1, slam: 1, tow: 1, dumpster: 1, boombox: 1, revenge: 1, tristian: 1 } // every ending equally likely
+      : { stomp: 1, gun: 1, laser: 1, runover: 1, bat: 1, blower: 1, grenade: 1, elbow: 1, trunk: 1, friends: 1, orbital: 1, lasso: 1, carfu: 1, piano: 1, cart: 1, slam: 1, tow: 1, dumpster: 1, boombox: 1, revenge: 1, tristian: 1 };
     if (!onRoad) delete W.runover; // he won't drive up on the sidewalk
     if (d0 > 26) { delete W.trunk; delete W.slam; } // dragging / carrying you that far back to the car takes forever
     if (this.lastEnd && W[this.lastEnd] && Object.keys(W).length > 1) delete W[this.lastEnd]; // never the same kill twice in a row
@@ -5113,6 +5121,8 @@ const STOMP = {
       fc = [m[0], 0.95, m[2]]; yw = Math.atan2(o[0], -o[2]); dist = clamp(l * 0.75 + 4.2, 5, 11); pt = 0.28; }
     else if (S.cam === 'follow') { fc = [pel[0], pel[1] + 0.3, pel[2]]; dist = 7; pt = 0.2; yw = cam.yaw; }
     else if (S.cam === 'front' && S.pos) { const f = [Math.sin(S.yaw), 0, Math.cos(S.yaw)]; fc = [S.pos[0] + f[0] * 0.8, 1.2, S.pos[2] + f[2] * 0.8]; yw = Math.atan2(f[0], -f[2]); dist = 4.2; pt = 0.08; }
+    else if (S.cam === 'tri' && S.pc) { // Tristian Special: three-quarter view from the road side, you big in frame, the machine firing in from the side
+      const o = vNorm([S.sx[0] + S.pf[0] * 0.3, 0, S.sx[2] + S.pf[2] * 0.3]); fc = [S.pc[0] + S.pf[0] * 2.3, 1.0, S.pc[2] + S.pf[2] * 2.3]; yw = Math.atan2(o[0], -o[2]); dist = 5.6; pt = 0.1; }
     else if (S.cam === 'npc' && S.pos) { // keep the driver in shot from the road side; frame you too while he's near your body
       const d = Math.hypot(pel[0] - S.pos[0], pel[2] - S.pos[2]), w = d < 8 ? 0.5 : Math.max(0, 0.5 - (d - 8) * 0.07), m = [lerp(S.pos[0], pel[0], w), 0, lerp(S.pos[2], pel[2], w)];
       fc = [m[0], 0.95, m[2]]; yw = (3.5 - m[0]) >= 0 ? PI / 2 : -PI / 2; dist = clamp(d * w * 1.3 + 4.6, 4.6, 10); pt = 0.22; }
@@ -5283,13 +5293,14 @@ const KILL_LIST = [
   { id: 'dumpster', name: 'Dumpster', d: 'Dragged off and thrown out with the trash.' },
   { id: 'boombox', name: 'Bass Drop', d: 'The beat builds, then the bass blows you away.' },
   { id: 'revenge', name: 'Revenge Ride', d: 'He takes your bike and wheelies right over you.' },
+  { id: 'tristian', name: 'The 1000 Blows/Tristian\'s Special', d: 'A pole rises out of the road, you get tied to it, and a pitching machine opens fire.' },
   { id: 'arrest', name: 'Under Arrest', d: 'Shot down by the cops, cuffed and taken in.' },
 ];
 const KILL_KEY = 'wheelie-city-kills', KSNAP_KEY = 'wheelie-city-kill-snaps';
 const KILLS = {
   got: {}, snaps: {}, want: null, ver: { gun: 'close', laser: 'close' }, // which version to preview for kills that have a close and a far one
   // seconds into each kill when the snapshot looks best (explosions snap just after the blast instead)
-  SNAP: { stomp: 0.8, gun: 1.3, laser: 1.5, runover: 1.7, bat: 2.2, blower: 2.6, elbow: 2.1, trunk: 2.8, friends: 5.5, arrest: 2.4, grenade: 99, orbital: 99, lasso: 99, carfu: 99, piano: 99, cart: 99, slam: 99, tow: 99, dumpster: 99, boombox: 99, revenge: 99 },
+  SNAP: { stomp: 0.8, gun: 1.3, laser: 1.5, runover: 1.7, bat: 2.2, blower: 2.6, elbow: 2.1, trunk: 2.8, friends: 5.5, arrest: 2.4, grenade: 99, orbital: 99, lasso: 99, carfu: 99, piano: 99, cart: 99, slam: 99, tow: 99, dumpster: 99, boombox: 99, revenge: 99, tristian: 99 },
   load() {
     try { this.got = JSON.parse(localStorage.getItem(KILL_KEY) || '{}') || {}; } catch (e) { this.got = {}; }
     try { this.snaps = JSON.parse(localStorage.getItem(KSNAP_KEY) || '{}') || {}; } catch (e) { this.snaps = {}; }
@@ -5511,6 +5522,10 @@ const KART = {
         g.fillStyle = s.c('#9cc06a'); for (let i = 0; i < 6; i++) g.fillRect(180 + i * 15, Y - 66 - (i % 3) * 4, 6, 6); break;
       case 'boombox': s.car(g, 50, Y, 100, '#20262e', { door: 1 }); s.person(g, 112, Y, 60, 'flex', D); g.fillStyle = s.c('#1c1c20'); g.fillRect(140, Y - 18, 36, 18); g.fillStyle = s.c('#555'); g.beginPath(); g.arc(150, Y - 9, 6, 0, 7); g.arc(166, Y - 9, 6, 0, 7); g.fill();
         g.strokeStyle = s.c('#6aff8a'); g.lineWidth = 3; for (const r of [24, 40, 58]) { g.beginPath(); g.arc(158, Y - 9, r, -0.6, 0.6); g.stroke(); } vic(266, Y - 26, -0.6); break;
+      case 'tristian': g.fillStyle = s.c('#8a9098'); g.fillRect(84, Y - 82, 8, 82); s.person(g, 96, Y, 60, 'stand', V); g.strokeStyle = s.c('#c8a26a'); g.lineWidth = 3; for (const y of [-46, -30, -16]) { g.beginPath(); g.moveTo(80, Y + y); g.lineTo(104, Y + y); g.stroke(); }
+        blood(104, Y + 4, 22); g.strokeStyle = s.c('#2a2a2e'); g.lineWidth = 3; g.beginPath(); g.moveTo(222, Y - 22); g.lineTo(206, Y); g.moveTo(222, Y - 22); g.lineTo(238, Y); g.stroke(); g.fillStyle = s.c('#1f4fa8'); g.fillRect(208, Y - 36, 30, 16);
+        g.fillStyle = s.c('#1b1b1e'); g.beginPath(); g.arc(210, Y - 42, 8, 0, 7); g.fill(); g.fillStyle = s.c('#fff'); for (const [x, y] of [[180, Y - 44], [150, Y - 50], [124, Y - 54]]) { g.beginPath(); g.arc(x, y, 3.5, 0, 7); g.fill(); }
+        g.strokeStyle = s.c('#fff'); g.lineWidth = 1.5; for (const [x, y] of [[180, Y - 44], [150, Y - 50]]) { g.beginPath(); g.moveTo(x + 6, y); g.lineTo(x + 18, y + 2); g.stroke(); } s.person(g, 262, Y, 58, 'flex', D); break;
       case 'revenge': vic(160, Y - 2); blood(170, Y + 4, 26); g.save(); g.translate(200, Y); g.rotate(-0.5); g.strokeStyle = s.c('#2f6fd6'); g.lineWidth = 4; g.beginPath(); g.moveTo(-34, -10); g.lineTo(0, -22); g.lineTo(26, -10); g.moveTo(0, -22); g.lineTo(18, -36); g.stroke();
         g.strokeStyle = s.c('#111'); g.lineWidth = 3; g.beginPath(); g.arc(-34, -10, 14, 0, 7); g.stroke(); g.beginPath(); g.arc(26, -10, 14, 0, 7); g.stroke(); g.restore(); s.person(g, 196, Y - 24, 54, 'hold', D, -0.5); break;
       case 'arrest': s.car(g, 80, Y, 130, '#121214', { police: 1, door: 1 }); s.person(g, 236, Y, 58, 'cuff', V); s.person(g, 212, Y, 64, 'hold', { shirt: '#1a2a55', skin: '#a8754f', pants: '#15223f', cap: '#15223f' }); break;
@@ -5838,7 +5853,7 @@ const POWERS = {
 // ================= MORE KILLS =================
 // lasso, carfu, piano, cart, slam, tow, dumpster, boombox, revenge. They plug into STOMP: the exit sends the driver
 // into S.ph = <id> with S.st = 0 and a walking route in S.wps; endings2() runs them one frame at a time.
-const NEW_KILLS = ['lasso', 'carfu', 'piano', 'cart', 'slam', 'tow', 'dumpster', 'boombox', 'revenge'];
+const NEW_KILLS = ['lasso', 'carfu', 'piano', 'cart', 'slam', 'tow', 'dumpster', 'boombox', 'revenge', 'tristian'];
 Object.assign(STOMP, {
   init2(R, scene) {
     const prop = (g, mat) => { const n = new Node(g.build(R)); n.manual = true; n.visible = false; n.mat = mat || [0.35, 0.6, 0.1, 0]; scene.add(n); return n; };
@@ -5870,6 +5885,18 @@ Object.assign(STOMP, {
     q = new GB(); q.box(1.24, 0.05, 1.94, 0x174a2b, 0, m4trs(0.62, 0, 0)); this.dlid = new Node(q.build(R)); this.dlid.mat = [0.3, 0.7, 0.15, 0]; this.dump.add(this.dlid);
     // tow truck boom (added to a pickup)
     q = new GB(); q.box(0.16, 1.5, 0.16, 0xf2b705, 0, m4trs(0, 0.75, 0, -0.45)); q.box(0.5, 0.2, 0.5, 0x2a2a2e, 0, m4trs(0, 0.05, 0.1)); q.box(0.5, 0.1, 0.18, 0xff8a00, 4, m4trs(0, 0.2, 2.9)); this.boomGeo = q.build(R);
+    // Tristian Special: a steel pole that rises out of the road, rope bands, a pitching machine and its baseballs
+    q = new GB(); q.cyl(0.085, 0.085, 2.4, 14, 0x8a9098, 9, m4trs(0, 1.2, 0)); q.sphere(0.1, 12, 8, 0x8a9098, 9, m4trs(0, 2.42, 0)); q.cyl(0.32, 0.36, 0.06, 14, 0x3a3a3e, 0, m4trs(0, 0.03, 0));
+    this.pole = prop(q, [0.5, 1.0, 0.6, 0]);
+    this.bands = [0, 1, 2].map(() => { const g = new GB(); g.torus(1, 0.1, 6, 22, 0xc8a26a, 0, m4trs(0, 0, 0, 0, 0, PI / 2)); return prop(g, [0.2, 0.4, 0, 0]); });
+    q = new GB(); for (const e of [[-0.38, 0, -0.3], [0.38, 0, -0.3], [0, 0, 0.42]]) q.tube([0, 0.62, 0], e, 0.025, 0x2a2a2e, 9, 5);
+    q.box(0.42, 0.32, 0.5, 0x1f4fa8, 0, m4trs(0, 0.78, -0.02)); q.box(0.44, 0.04, 0.52, 0xe8e8e8, 0, m4trs(0, 0.95, -0.02));
+    for (const sx of [-1, 1]) { q.cyl(0.19, 0.19, 0.07, 18, 0x1b1b1e, 0, m4trs(sx * 0.12, 1.08, 0.1, 0, 0, PI / 2)); q.cyl(0.07, 0.07, 0.08, 10, 0xc0c4ca, 9, m4trs(sx * 0.12, 1.08, 0.1, 0, 0, PI / 2)); }
+    q.tube([0, 1.42, -0.42], [0, 1.12, -0.08], 0.05, 0xc0c4ca, 9, 8); q.box(0.34, 0.22, 0.3, 0xd8d8dc, 0, m4trs(0, 1.5, -0.48));
+    for (const [x, z] of [[-0.07, -0.5], [0.07, -0.44], [0, -0.56], [0.08, -0.56]]) q.sphere(0.05, 8, 6, 0xf4f2ea, 0, m4trs(x, 1.63, z));
+    q.box(0.14, 0.06, 0.02, 0xff3a2a, 4, m4trs(0, 0.82, 0.235));
+    this.pm = prop(q, [0.45, 0.9, 0.35, 0]);
+    this.balls = []; for (let i = 0; i < 12; i++) { const g = new GB(); g.sphere(0.04, 10, 8, 0xf4f2ea, 0); g.box(0.084, 0.006, 0.012, 0xd02020, 0); this.balls.push(prop(g, [0.3, 0.5, 0.1, 0])); }
     q = new GB(); q.box(0.12, 0.16, 0.05, 0x2a2a2e, 9); q.torus(0.06, 0.015, 4, 10, 0x2a2a2e, 9, m4trs(0, -0.11, 0)); this.hook = prop(q, [0.5, 0.9, 0.3, 0]);
   },
   // ---------- helpers ----------
@@ -6090,6 +6117,80 @@ Object.assign(STOMP, {
       this.hold(this.boom, bx, toYou); S.ph2 += dt * 9; this.pose(Object.assign(P, { yaw: S.yaw + Math.sin(t * 5) * 0.5, walk: 0.7, ph: S.ph2, flex: Math.sin(t * 4) > 0 })); S.cam = t < 0.6 ? 'follow' : 'side'; fin(2.2); return true;
     }
 
+    if (S.ph === 'tristian') { // THE TRISTIAN SPECIAL: a pole comes up out of the road, you get tied to it, then a pitching machine opens fire
+      const V = game.verlet, I = game.ragIdx;
+      if (S.st === 0) { S.cam = 'npc'; if (this.goTo(S, this.standBy(ch, S.pos, 3.2), dt, 8)) {
+        this.next(S); S.pc = [ch[0], 0, ch[2]]; const sg = Math.sign(ch[2] - car.z) || 1; S.pf = [0, 0, sg]; // you face down the road, away from his car
+        S.sx = [Math.sign(3.5 - ch[0]) || 1, 0, 0]; S.pm = vAddS(S.pc, S.pf, 5.2); S.off = {}; S.from = {}; for (const j in this.LIE) S.from[j] = vCopy(V.P[I[j]].p);
+        AUD.thud(1); game.cam.shake = 0.7; } return true; }
+      const pc = S.pc, pf = S.pf, sx = S.sx, gy = groundH(pc[0]);
+      // you, standing tied to the pole: arms pulled round behind it, chin up
+      const stand = slump => { const L = { head: [0.13 + slump * 0.16, 0, 1.69 - slump * 0.13], neck: [0.16, 0, 1.52], shL: [0.15, 0.19, 1.46], shR: [0.15, -0.19, 1.46], elL: [-0.04, 0.25, 1.21], elR: [-0.04, -0.25, 1.21],
+          haL: [-0.15, 0.06, 1.05], haR: [-0.15, -0.06, 1.05], pelvis: [0.17, 0, 0.98], hiL: [0.17, 0.11, 0.95], hiR: [0.17, -0.11, 0.95], knL: [0.2 + slump * 0.05, 0.12, 0.52], knR: [0.2 + slump * 0.05, -0.12, 0.52], ftL: [0.2, 0.13, 0.08], ftR: [0.2, -0.13, 0.08] };
+        const l = vCross([0, 1, 0], pf), o = {}; for (const j in L) { const d = L[j], off = S.off[j] || [0, 0, 0]; o[j] = [pc[0] + pf[0] * d[0] + l[0] * d[1] + off[0], gy + d[2] + off[1], pc[2] + pf[2] * d[0] + l[2] * d[1] + off[2]]; } return o; };
+      const bands = k => { const R = lerp(0.95, 0.27, k); [1.38, 0.98, 0.55].forEach((y, i) => { const b = this.bands[i]; b.visible = k > 0; m4basis(b.local, [R, 0, 0], [0, 0.32, 0], [0, 0, R], vAdd([pc[0] + pf[0] * 0.06, gy + y, pc[2] + pf[2] * 0.06], [0, 0, 0])); }); };
+      const machine = () => { this.hold(this.pm, [S.pm[0], groundH(S.pm[0]), S.pm[2]], vScl(pf, -1)); };
+      if (S.st === 1) { // the pole punches up out of the road, lifting you with it, and the ropes whip round
+        const k = sstep(0, 0.9, t), py = lerp(-2.45, 0, k); this.pole.visible = true; m4basis(this.pole.local, [1, 0, 0], [0, 1, 0], [0, 0, 1], [pc[0], gy + py, pc[2]]);
+        if (Math.random() < 0.6 && k < 1) PARTS.spawn(1, [pc[0] + rand(-0.4, 0.4), gy + 0.1, pc[2] + rand(-0.4, 0.4)], [rand(-1.5, 1.5), rand(1, 3), rand(-1.5, 1.5)], rand(0.6, 1.2), rand(0.25, 0.5), [0.45, 0.43, 0.4, 0.5]);
+        if (Math.floor(t * 8) !== S.rb && k < 1) { S.rb = Math.floor(t * 8); AUD.thud(0.5); game.cam.shake = Math.max(game.cam.shake, 0.3); }
+        const kb = sstep(0.25, 0.95, t), tg = stand(0); for (const j in tg) tg[j] = vLerp(S.from[j], tg[j], kb); this.setBody(tg, 1);
+        const kr = sstep(0.95, 1.35, t); bands(kr); if (kr > 0 && !S.tied) { S.tied = true; AUD.whoosh(); setTimeout(() => AUD.cuff(), 150); setTimeout(() => AUD.cuff(), 300); }
+        S.yaw = turnTo(S.yaw, face, 6 * dt); this.pose(Object.assign(P, { yaw: S.yaw, taunt: t > 0.2 ? 1 : 0 })); S.cam = 'tri';
+        if (t > 1.6) { this.next(S); game.popup('🪢 TIED TO THE POLE', 'chip'); S.wps = [vAdd(vAddS(pc, pf, -1.2), vScl(sx, 1.6)), vAdd(vAddS(pc, pf, 2.2), vScl(sx, 1.6))]; }
+        return true;
+      }
+      this.pole.visible = true; m4basis(this.pole.local, [1, 0, 0], [0, 1, 0], [0, 0, 1], [pc[0], gy, pc[2]]); bands(1);
+      for (const j in S.off) { const o = S.off[j], d = Math.exp(-9 * dt); o[0] *= d; o[1] *= d; o[2] *= d; }
+      this.setBody(stand(S.slump || 0), 1);
+      const F2 = [Math.sin(S.yaw), 0, Math.cos(S.yaw)];
+      if (S.st === 2) { // pulls a pitching machine out of nowhere and carries it round in front of you
+        const kp = sstep(0, 0.4, t), carry = [S.pos[0] + F2[0] * 0.5, groundH(S.pos[0]) + 0.2, S.pos[2] + F2[2] * 0.5];
+        if (t < 0.05 && !S.pulled) { S.pulled = true; AUD.poof ? AUD.poof() : AUD.whoosh(); }
+        this.hold(this.pm, carry, F2); m4mul(this.pm.local, this.pm.local, m4trs(0, 0, 0, 0, 0, 0, 0.2 + 0.6 * kp, 0.2 + 0.6 * kp, 0.2 + 0.6 * kp));
+        if (t < 0.4) { this.pose(Object.assign(P, { yaw: S.yaw, drag: true })); return true; }
+        const there = this.goTo(S, vAddS(S.pm, pf, 0.75), dt, 5.5, { drag: true });
+        if (there) { this.next(S); S.yaw = Math.atan2(-pf[0], -pf[2]); }
+        S.cam = 'npc'; return true;
+      }
+      S.cam = 'tri';
+      if (S.st === 3) { // set it down, aimed at you
+        const k = sstep(0, 0.5, t), from = [S.pos[0] - pf[0] * 0.5, groundH(S.pos[0]) + 0.2, S.pos[2] - pf[2] * 0.5];
+        this.hold(this.pm, vLerp(from, [S.pm[0], groundH(S.pm[0]), S.pm[2]], k), vScl(pf, -1)); if (k < 1) m4mul(this.pm.local, this.pm.local, m4trs(0, 0, 0, 0, 0, 0, 0.8 + 0.2 * k, 0.8 + 0.2 * k, 0.8 + 0.2 * k));
+        this.pose(Object.assign(P, { yaw: S.yaw, drag: true, hip: 0.93 - Math.sin(k * PI) * 0.2 }));
+        if (t > 0.55) { this.next(S); AUD.metal ? AUD.metal(0.5) : AUD.thud(0.5); game.popup('⚾ BATTER UP', 'chip'); S.nx = 0.5; S.shots = 0; S.flying = []; }
+        return true;
+      }
+      machine();
+      // he steps off to the side and watches
+      const spot = vAdd(vAddS(S.pm, pf, 0.4), vScl(sx, 1.0));
+      if (vDist([S.pos[0], 0, S.pos[2]], spot) > 0.15 && S.st === 4 && t < 0.8) this.walkTo(S, spot, dt, 2.5); else { S.yaw = turnTo(S.yaw, Math.atan2(pc[0] - S.pos[0], pc[2] - S.pos[2]), 6 * dt); this.pose(Object.assign(P, { yaw: S.yaw, taunt: S.st === 4 ? (t > 0.8 ? 1 + t : 0) : 1 + t, flex: S.st === 5 && t > 0.6 })); }
+      // baseballs in flight
+      for (const b of S.flying) {
+        b.t += dt; const n = this.balls[b.i];
+        if (!b.hit) { const k = Math.min(1, b.t / b.T); n.visible = true; const p = vLerp(b.a, b.b, k); m4basis(n.local, [1, 0, 0], [0, 1, 0], [0, 0, 1], p); b.p = p;
+          if (k >= 1) { b.hit = true; S.snapNow = S.shots > 6 || S.snapNow; const j = b.j, push = vAdd(vScl(pf, -0.13 * b.pow), [rand(-0.03, 0.03), rand(-0.02, 0.04), rand(-0.03, 0.03)]);
+            const add = (jj, w) => { const o = S.off[jj] || (S.off[jj] = [0, 0, 0]); vAddS(o, push, w, o); };
+            add(j, 1); for (const [jj, w] of ({ head: [['neck', 0.5]], neck: [['head', 0.7], ['shL', 0.4], ['shR', 0.4]], pelvis: [['hiL', 0.8], ['hiR', 0.8], ['neck', 0.3]], shL: [['elL', 0.5], ['neck', 0.4]], shR: [['elR', 0.5], ['neck', 0.4]], knL: [['hiL', 0.3]], knR: [['hiR', 0.3]] }[j] || [])) add(jj, w);
+            AUD.thwack(); if (j === 'head') AUD.hit && AUD.hit(0.7); this.blood(b.b, pf, j === 'head' ? 10 : 5); if (Math.random() < 0.5) this.splat([pc[0] + pf[0] * 0.4, 0, pc[2] + pf[2] * 0.4], rand(0.15, 0.35));
+            b.v = [pf[0] * rand(2, 4) + sx[0] * rand(-2, 2), rand(1.5, 3.5), pf[2] * rand(2, 4) + rand(-1, 1)]; }
+        } else if (b.t < b.T + 2.2) { b.v[1] -= 9.8 * dt; vAddS(b.p, b.v, dt, b.p); const g0 = groundH(b.p[0]) + 0.04; if (b.p[1] < g0) { b.p[1] = g0; b.v[1] = -b.v[1] * 0.45; b.v[0] *= 0.7; b.v[2] *= 0.7; } m4basis(n.local, [1, 0, 0], [0, 1, 0], [0, 0, 1], b.p); }
+        else n.visible = false;
+      }
+      if (S.st === 4) { // rapid fire, getting faster
+        S.nx -= dt;
+        if (S.nx <= 0 && t < 3.8) {
+          const T = ['head', 'neck', 'pelvis', 'shL', 'shR', 'knL', 'knR', 'head', 'neck', 'pelvis'], j = S.shots === 0 ? 'neck' : T[Math.floor(Math.random() * T.length)];
+          const tgt = vCopy(V.P[I[j]].p), mz = this.pm.local, a = m4pt(mz, [0, 1.08, 0.3]);
+          const i = S.shots % this.balls.length; S.flying = S.flying.filter(b => b.i !== i); S.flying.push({ i, a, b: tgt, j, t: 0, T: vDist(a, tgt) / 42, pow: 1 + Math.min(1, t / 3) });
+          S.shots++; S.nx = Math.max(0.11, 0.42 - t * 0.1); AUD.thud(0.35); AUD.beep(180, 0.04); for (let q = 0; q < 4; q++) PARTS.spawn(1, a, [-pf[0] * rand(1, 2) + rand(-0.5, 0.5), rand(0.2, 0.8), -pf[2] * rand(1, 2)], 0.3, rand(0.08, 0.15), [0.9, 0.9, 0.9, 0.4]);
+        }
+        if (t > 4.4) { this.next(S); game.popup('⚾ STRIKE OUT', 'bad'); }
+        return true;
+      }
+      S.slump = Math.min(1, (S.slump || 0) + dt * 1.5); fin(2.2); return true;
+    }
+
     if (S.ph === 'revenge') { // steal your bike, wheelie over you, ride off on it
       const V = game.verlet, bi = game.bikeIdx, bp = V.P[bi[0]].p;
       if (S.st === 0) { S.cam = 'npc'; if (this.goTo(S, this.standBy([bp[0], 0, bp[2]], S.pos, 0.9), dt, 9.5)) { this.next(S); this.spawnBike(S, bp, ch); } return true; }
@@ -6151,7 +6252,8 @@ Object.assign(STOMP, {
   },
   // tidy everything this file adds (called from STOMP.end)
   end2(S) {
-    for (const k of ['loop', 'piano', 'shadow', 'cart', 'boom', 'dump', 'hook']) this[k].visible = false;
+    for (const k of ['loop', 'piano', 'shadow', 'cart', 'boom', 'dump', 'hook', 'pole', 'pm']) this[k].visible = false;
+    for (const n of [...this.bands, ...this.balls]) n.visible = false;
     for (const r of this.ropes) r.visible = false;
     if (S.towNodes) for (const n of S.towNodes) this.scene.remove(n);
     if (S.bike) this.scene.remove(S.bike.bk.root);
