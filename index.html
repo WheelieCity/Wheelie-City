@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="wc-build" content="build 90">
+<meta name="wc-build" content="build 91">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -476,10 +476,10 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
 .mrow2{display:grid;grid-template-columns:1fr 1.25fr 1.1fr;gap:10px}#menu .mrow2 .sbtn{padding-left:10px;padding-right:10px;gap:6px;justify-content:center;font-size:16px}#menu .mrow2 .arr{display:none}
 @media (max-height:520px){.mrow2{gap:6px}#menu .mrow2 .sbtn{font-size:13px}}@media (max-height:360px){#menu .mrow2 .sbtn{font-size:11px;min-height:30px}}@media (max-width:420px){#menu .mrow2 .sbtn{font-size:14px;padding-left:6px;padding-right:6px}#menu .btns #b-chal{white-space:normal;line-height:1.05;font-size:14px}}
 #extras{display:grid;place-items:center;background:rgba(8,8,10,.45)}
-.xcard{width:min(920px,96vw);max-height:100%;display:flex;flex-direction:column;padding:14px 16px!important;overflow:hidden}
+.xcard{box-sizing:border-box;width:min(920px,100%);max-width:100%;min-width:0;max-height:100%;display:flex;flex-direction:column;padding:14px 16px!important;overflow:hidden}
 .xh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:10px}.xh h2{margin:0;font-size:28px;font-weight:900}
 .xh .tabs{display:flex;gap:8px}#kcount{margin-left:auto;font-weight:900;font-size:14px;background:rgba(0,0,0,.25);padding:5px 10px;border-radius:8px}
-.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));grid-auto-rows:max-content;align-content:start;gap:10px;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:2px;min-height:0;flex:1}
+.kgrid>*{min-width:0}.kt b{overflow-wrap:anywhere}.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));grid-auto-rows:max-content;align-content:start;gap:10px;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:2px;min-height:0;flex:1}
 .kc{border:0;padding:0;text-align:left;background:#15171c;border-radius:10px;overflow:hidden;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18);cursor:pointer;display:flex;flex-direction:column}
 .kc:not(.lock):hover,.kc:not(.lock):focus-visible{box-shadow:inset 0 0 0 3px var(--warn)}
 .kimg{position:relative;aspect-ratio:16/9;background:#000}.kimg img,.kimg canvas{display:block;width:100%;height:100%;object-fit:cover}
@@ -585,7 +585,7 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
     <button class="sbtn" id="mp-joinb">Join a game <span class="arr">→</span></button>
     <div class="joinrow hidden" id="mp-joinbox"><input id="mp-code" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Room code"><button class="sbtn" id="mp-join">Join <span class="arr">→</span></button></div>
     <p class="mpnote" id="mp-msg"></p>
-    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 90 (both players should see the same build)</p>
+    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 91 (both players should see the same build)</p>
     <button class="sbtn b sm" id="mp-back">Back <span class="arr">←</span></button>
   </div>
 </div></div></div>
