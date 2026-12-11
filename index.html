@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="wc-build" content="build 66">
+<meta name="wc-build" content="build 90">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -411,6 +411,9 @@ body.copmode #t-stickzone,body.copmode #t-stick,body.copmode #t-gas,body.copmode
 #pause,#settings,#help,#chal{display:grid;place-items:center;background:rgba(8,8,10,.35)}
 #crash{display:grid;place-items:end center;background:linear-gradient(transparent 45%,rgba(8,8,10,.55))}
 #crash .card{animation:slideup .45s cubic-bezier(.2,1.3,.4,1)}@keyframes slideup{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+#crash .dsw{display:flex;align-items:center;gap:9px;margin:10px auto 0;padding:7px 12px 7px 14px;border:0;border-radius:999px;background:rgba(10,10,12,.72);color:#fff;font:800 13px/1 inherit;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#crash .dsw i{position:relative;width:36px;height:20px;border-radius:999px;background:#55565c;transition:background .15s}#crash .dsw i b{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+#crash .dsw.on i{background:#31d158}#crash .dsw.on i b{left:18px}#crash .dsw em{font-style:normal;min-width:24px;text-align:left;opacity:.85}
 #crash .oct{width:min(330px,80vw);aspect-ratio:3.3/1}#crash .oct h2{font-size:clamp(28px,6vw,42px);white-space:nowrap}
 #crash .stats{grid-template-columns:repeat(3,1fr)}#crash .card{width:min(560px,96vw)}
 .card{width:min(460px,94vw);max-height:100%;overflow:auto;touch-action:pan-y}
@@ -436,6 +439,7 @@ input[type=range]{width:100%;accent-color:var(--warn);height:32px}
   <div class="oct"><h2>WIPED OUT</h2></div>
   <div class="stats" id="cr-stats"></div>
   <div class="btnrow"><button class="sbtn" id="cr-respawn">Respawn <span class="arr">↻</span></button><button class="sbtn b" id="cr-menu">Menu <span class="arr">≡</span></button></div>
+  <button id="cr-death" class="dsw on" aria-pressed="true"><span>Death scenes</span><i><b></b></i><em>ON</em></button>
 </div></div>
 
 <div id="pause" class="screen hidden"><div class="card"><div class="sign"><h2>PAUSED</h2><div class="set">
@@ -581,7 +585,7 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
     <button class="sbtn" id="mp-joinb">Join a game <span class="arr">→</span></button>
     <div class="joinrow hidden" id="mp-joinbox"><input id="mp-code" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Room code"><button class="sbtn" id="mp-join">Join <span class="arr">→</span></button></div>
     <p class="mpnote" id="mp-msg"></p>
-    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 66 (both players should see the same build)</p>
+    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 90 (both players should see the same build)</p>
     <button class="sbtn b sm" id="mp-back">Back <span class="arr">←</span></button>
   </div>
 </div></div></div>
@@ -2358,27 +2362,49 @@ const BIKES = [
     blurb: 'Tiny, loud and wheelie-happy.', paints: [[0xff6a00, 0x16161a, 0xc0c4ca], [0x1fa34a, 0xf2f2f2, 0xc0c4ca], [0x1f5fd6, 0xffcc00, 0xc0c4ca], [0xd62828, 0xf2f2f2, 0xc0c4ca], [0xf2f2f2, 0x16161a, 0x2a2a2a]] },
   { id: 'sumo', kind: 'sumo', name: 'Supermoto 450', price: 2500, top: 37, acc: 7.0, hand: 1.08, bal: 1.25, sound: 'single', idle: 30, rev: 150,
     blurb: 'Dirt bike bones, street tires. Flickable.', paints: [[0xf2f2f2, 0xd62828, 0xd62828], [0xffcc00, 0x16161a, 0x16161a], [0x16161a, 0x1fa3ff, 0x2a2a2a], [0x7a1fd6, 0xf2f2f2, 0xc0c4ca]] },
+  { id: 'scram', kind: 'naked', name: 'Scrambler 400', price: 3200, top: 40, acc: 7.1, hand: 1.0, bal: 1.3, sound: 'single', idle: 29, rev: 145,
+    blurb: 'Knobby-ish tires, upright bars. Does everything OK, nothing great.', paints: [[0xc9a227, 0x16161a, 0x2a2a2a], [0x3b4a2a, 0xe8dcc0, 0x2a2a2a], [0x9a1c1c, 0x16161a, 0x2a2a2a], [0xe8dcc0, 0x1f3fbf, 0x2a2a2a]] },
   { id: 'enduro', kind: 'sumo', name: 'Enduro 300 Rally', price: 4000, top: 44, acc: 7.8, hand: 0.95, bal: 1.4, sound: 'single', idle: 27, rev: 140, extra: 'rally',
     blurb: 'Tall, tough and planted. Rally tower up front, forgiving wheelies.', paints: [[0x1f5fd6, 0xffcc00, 0x2a2a2a], [0xff6a00, 0x16161a, 0x2a2a2a], [0xf2f2f2, 0x1fa34a, 0x2a2a2a], [0xd62828, 0xf2f2f2, 0x2a2a2a]] },
   { id: 'naked', kind: 'naked', name: 'Streetfighter 690', price: 6000, top: 52, acc: 8.5, hand: 1.05, bal: 1.3, sound: 'twin', idle: 24, rev: 130,
     blurb: 'No fairings, all torque. Trellis frame.', paints: [[0xd62828, 0x16161a, 0xd62828], [0x16161a, 0xffcc00, 0xffcc00], [0x9aa3ad, 0x16161a, 0xff6a00], [0x1f5fd6, 0xf2f2f2, 0xf2f2f2]] },
+  { id: 'mx', kind: 'sumo', name: 'MX 250 Two-Stroke', price: 7500, top: 50, acc: 9.0, hand: 1.15, bal: 1.35, sound: 'single', idle: 34, rev: 210,
+    blurb: 'Screaming two-stroke. Light, snappy, a bit of a handful.', paints: [[0xff6a00, 0xf2f2f2, 0x2a2a2a], [0x1f5fd6, 0xf2f2f2, 0x2a2a2a], [0xffcc00, 0x16161a, 0x2a2a2a], [0x1fa34a, 0xf2f2f2, 0x2a2a2a]] },
   { id: 'cafe', kind: 'naked', name: 'Café Racer 900', price: 9000, top: 57, acc: 8.2, hand: 0.9, bal: 1.2, sound: 'twin', idle: 22, rev: 118, extra: 'cafe',
     blurb: 'Old-school looks, long legs. Fast, but twitchy on the back wheel.', paints: [[0x0f3d2e, 0xc9a227, 0x16161a], [0x16161a, 0xf2f2f2, 0x16161a], [0x9a1c1c, 0xf2f2f2, 0x16161a], [0xe8dcc0, 0x16161a, 0x16161a]] },
   { id: 'stunt', kind: 'stunt', name: 'Stunt 600R', price: 12000, top: 60, acc: 9.2, hand: 1.1, bal: 1.55, sound: 'four', idle: 30, rev: 230,
     blurb: 'Built for stunts: cage, short tail and a 12 o\'clock bar for scrapers.', paints: [[0x1d1d22, 0x35d0ff, 0x35d0ff], [0xff2d55, 0x16161a, 0x16161a], [0x31d158, 0x16161a, 0x16161a], [0xf2f2f2, 0xff6a00, 0xff6a00]] },
+  { id: 'volt', kind: 'ev', name: 'Volt S Commuter', price: 15000, top: 58, acc: 10, hand: 1.05, bal: 1.4, sound: 'ev',
+    blurb: 'The sensible electric. Quick off the line, runs out of puff up top.', paints: [[0xf2f2f2, 0x31d158, 0x31d158], [0x16161a, 0xffcc00, 0xffcc00], [0x1f5fd6, 0xf2f2f2, 0xf2f2f2], [0x9aa3ad, 0xff2d55, 0xff2d55]] },
   { id: 'stuntpro', kind: 'stunt', name: 'Stunt Pro 750', price: 18000, top: 66, acc: 10, hand: 1.22, bal: 1.75, sound: 'four', idle: 32, rev: 240,
     blurb: 'Competition stunt build: the steadiest wheelie machine there is.', paints: [[0xff2d55, 0xf2f2f2, 0xf2f2f2], [0xffcc00, 0x16161a, 0x16161a], [0x35d0ff, 0x16161a, 0x16161a], [0x16161a, 0x39ff6a, 0x39ff6a]] },
+  { id: 'roadster', kind: 'naked', name: 'Roadster 800', price: 21000, top: 70, acc: 9.4, hand: 1.0, bal: 1.25, sound: 'twin', idle: 23, rev: 135,
+    blurb: 'Solid all-rounder. Not a stunt bike, not a rocket, never a bad pick.', paints: [[0x16161a, 0xc9a227, 0xc9a227], [0x9aa3ad, 0x16161a, 0xd62828], [0x0f3d2e, 0xf2f2f2, 0xf2f2f2], [0xd62828, 0x16161a, 0x16161a]] },
   { id: 'sport', kind: 'sport', name: 'Superbike 1000RR', price: 25000, top: 82, acc: 11, hand: 1.0, bal: 1.35, sound: 'four', idle: 28, rev: 250,
     blurb: '200 horsepower. Wheelies in third gear.', paints: [[0x1f3fbf, 0xf2f2f2, 0x9aa3ad], [0xd62828, 0xf2f2f2, 0x9aa3ad], [0x16161a, 0xd62828, 0x2a2a2a], [0x1fa34a, 0x16161a, 0x2a2a2a], [0xf2f2f2, 0x1f3fbf, 0x9aa3ad]] },
+  { id: 'tourer', kind: 'sport', name: 'Sport Tourer 1300', price: 35000, top: 88, acc: 10.4, hand: 0.88, bal: 1.3, sound: 'four', idle: 26, rev: 230,
+    blurb: 'Heavy, comfy and fast on the highway. Lazy in the corners.', paints: [[0x9aa3ad, 0x16161a, 0x2a2a2a], [0x1f3fbf, 0x9aa3ad, 0x2a2a2a], [0x7a1f1f, 0x16161a, 0x2a2a2a], [0xf2f2f2, 0x16161a, 0x2a2a2a]] },
   { id: 'ev', kind: 'ev', name: 'Hyperion EV', price: 50000, top: 95, acc: 13, hand: 1.12, bal: 1.45, sound: 'ev',
-    blurb: 'Silent, instant torque. The endgame.', paints: [[0xe8ecf2, 0x22e6ff, 0x22e6ff], [0x101014, 0xff2bd6, 0xff2bd6], [0x101014, 0x22e6ff, 0x22e6ff], [0xc9a227, 0x101014, 0x101014]] },
+    blurb: 'Silent, instant torque.', paints: [[0xe8ecf2, 0x22e6ff, 0x22e6ff], [0x101014, 0xff2bd6, 0xff2bd6], [0x101014, 0x22e6ff, 0x22e6ff], [0xc9a227, 0x101014, 0x101014]] },
   { id: 'hyper', kind: 'sport', name: 'Hyperbike H2R', price: 80000, top: 104, acc: 14.5, hand: 0.95, bal: 1.25, sound: 'four', idle: 30, rev: 275, extra: 'wings',
-    blurb: 'Supercharged, winglets, zero chill. The fastest bike you can buy.', paints: [[0x16161a, 0x39ff6a, 0x39ff6a], [0x9aa3ad, 0x16161a, 0x16161a], [0x16161a, 0xd62828, 0xd62828], [0xf2f2f2, 0x16161a, 0x16161a]] },
+    blurb: 'Supercharged, winglets, zero chill.', paints: [[0x16161a, 0x39ff6a, 0x39ff6a], [0x9aa3ad, 0x16161a, 0x16161a], [0x16161a, 0xd62828, 0xd62828], [0xf2f2f2, 0x16161a, 0x16161a]] },
+  { id: 'v4', kind: 'sport', name: 'V4 Superleggera', price: 120000, top: 112, acc: 15.5, hand: 1.02, bal: 1.3, sound: 'four', idle: 30, rev: 280, extra: 'wings',
+    blurb: 'Carbon everything, winglets, race brain. Sharper than the H2R.', paints: [[0xd62828, 0xf2f2f2, 0xd62828], [0x16161a, 0xd62828, 0xd62828], [0xf2f2f2, 0xd62828, 0x16161a], [0xc9a227, 0x16161a, 0x16161a]] },
+  { id: 'carbon', kind: 'sport', name: 'H2R Carbon Edition', price: 180000, top: 118, acc: 16.2, hand: 0.98, bal: 1.28, sound: 'four', idle: 30, rev: 285, extra: 'wings',
+    blurb: 'More boost, less weight. Unforgiving.', paints: [[0x1d1d22, 0x9aa3ad, 0x9aa3ad], [0x1d1d22, 0x39ff6a, 0x39ff6a], [0x1d1d22, 0xff6a00, 0xff6a00], [0x1d1d22, 0x35d0ff, 0x35d0ff]] },
+  { id: 'evx', kind: 'ev', name: 'Hyperion EV-X', price: 260000, top: 124, acc: 17.5, hand: 1.15, bal: 1.45, sound: 'ev',
+    blurb: 'Track-only electric. Violent off the line, eerily quiet.', paints: [[0x101014, 0x22e6ff, 0x22e6ff], [0xe8ecf2, 0xff2bd6, 0xff2bd6], [0x101014, 0x39ff6a, 0x39ff6a], [0xc9a227, 0x101014, 0x101014]] },
+  { id: 'turbo', kind: 'sport', name: 'Turbo Streamliner', price: 400000, top: 132, acc: 18.2, hand: 0.9, bal: 1.24, sound: 'four', idle: 32, rev: 290, extra: 'wings',
+    blurb: 'Twin turbos bolted to a superbike. Point it straight and hold on.', paints: [[0xf2f2f2, 0x1f3fbf, 0xd62828], [0xffcc00, 0x16161a, 0x16161a], [0x16161a, 0xff6a00, 0xff6a00], [0x1fa34a, 0xf2f2f2, 0xf2f2f2]] },
+  { id: 'jet', kind: 'sport', name: 'Jetbike Prototype', price: 650000, top: 141, acc: 19.2, hand: 0.94, bal: 1.3, sound: 'four', idle: 34, rev: 300, extra: 'wings',
+    blurb: 'Not street legal. Not really legal anywhere.', paints: [[0x9aa3ad, 0xff2d55, 0xff2d55], [0x16161a, 0x35d0ff, 0x35d0ff], [0xf2f2f2, 0x16161a, 0xffcc00], [0x5b2a86, 0x39ff6a, 0x39ff6a]] },
+  { id: 'apex', kind: 'ev', name: 'Apex Zero', price: 1000000, top: 150, acc: 21, hand: 1.18, bal: 1.5, sound: 'ev',
+    blurb: 'One million tokens. The fastest bike money can buy, and it wheelies like a dream.', paints: [[0xc9a227, 0x101014, 0x101014], [0x101014, 0xc9a227, 0xc9a227], [0xe8ecf2, 0xc9a227, 0xc9a227], [0x101014, 0xff2bd6, 0xff2bd6]] },
   // secret: unlocked with a code in the garage. Fastest thing in the game, can't crash, and smashes cars to bits.
-  { id: 'owner', kind: 'sport', name: 'Owner\'s Bike', price: 0, secret: true, owner: true, top: 125, acc: 18, hand: 1.3, bal: 1.8, sound: 'four', idle: 34, rev: 295, extra: 'owner',
+  { id: 'owner', kind: 'sport', name: 'Owner\'s Bike', price: 0, secret: true, owner: true, top: 165, acc: 23, hand: 1.3, bal: 1.8, sound: 'four', idle: 34, rev: 295, extra: 'owner',
     blurb: 'Untouchable. Can\'t crash, laughs at bullets, and turns traffic into scrap.', paints: [[0x16161a, 0xc9a227, 0xc9a227], [0xc9a227, 0x16161a, 0x16161a], [0x5b2a86, 0xc9a227, 0xc9a227], [0xf2f2f2, 0xc9a227, 0xc9a227]] },
 ];
-const SECRET_CODES = { beantoes: 'owner', cheekyboi: 'tokens100k' }; // typed in Extras > Codes
+const SECRET_CODES = { beantoes: 'owner', cheekyboi: 'tokens100k', unlockdeaths: 'allkills' }; // typed in Extras > Codes
 // garage colour palette (custom paint, rims, outfit colours)
 const PALETTE = [0xf2f2f2, 0x9aa3ad, 0x4d5056, 0x16161a, 0xd62828, 0xff2d55, 0xff6a00, 0xffcc00, 0xc9a227, 0x31d158, 0x1fa34a, 0x0f3d2e,
   0x35d0ff, 0x1f5fd6, 0x15264a, 0x8e5cff, 0x5b2a86, 0xff6fb5, 0x8b5a2b, 0xe8dcc0, 0x39ff6a];
@@ -2544,7 +2570,7 @@ function bikeStats(id) {
 function statBars(id, extra) {
   const s = bikeStats(id); const e = extra || {};
   const f = (v, lo, hi) => clamp((v - lo) / (hi - lo), 0.04, 1);
-  return [['Speed', f(s.top * (1 + 0.06 * (e.eng || 0)), 8, 128)], ['Accel', f(s.acc * (1 + 0.08 * (e.eng || 0)), 2, 19)], ['Handling', f(s.hand * (1 + 0.08 * (e.grip || 0)), 0.7, 1.55)], ['Balance', f(s.bal * (1 + 0.08 * (e.bal || 0)), 0.9, 2.1)]];
+  return [['Speed', f(s.top * (1 + 0.06 * (e.eng || 0)), 8, 172)], ['Accel', f(s.acc * (1 + 0.08 * (e.eng || 0)), 2, 24)], ['Handling', f(s.hand * (1 + 0.08 * (e.grip || 0)), 0.7, 1.55)], ['Balance', f(s.bal * (1 + 0.08 * (e.bal || 0)), 0.9, 2.1)]];
 }
 
 // ---- 60_audio.js ----
@@ -2809,7 +2835,20 @@ const AUD = {
   cuff() { if (!this.ok) return; const B = this._bus(), t = this.ctx.currentTime + 0.005; for (let i = 0; i < 4; i++) { this._nb(B, t + i * 0.035, 0.02, 'highpass', 4500, 0.5, 1); this._to(B, t + i * 0.035, 'square', 2600, 2400, 0.02, 0.05); } this._to(B, t + 0.16, 'triangle', 1800, 1700, 0.1, 0.08); },
   thwack() { if (!this.ok) return; const B = this._bus(), t = this.ctx.currentTime + 0.01; this._to(B, t, 'sine', 160, 60, 0.09, 0.45, 3); this._nb(B, t, 0.06, 'bandpass', 900, 0.35, 2); },
   laserEyes() { if (!this.ok) return; const c = this.ctx, B = this._bus(), t = c.currentTime + 0.01; this._to(B, t, 'sawtooth', 180, 900, 0.5, 0.12); const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(110, t); const lfo = c.createOscillator(); lfo.frequency.value = 23; const lg = c.createGain(); lg.gain.value = 30; lfo.connect(lg); lg.connect(o.frequency); const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1400; f.Q.value = 2; const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + 0.15); g.gain.setValueAtTime(0.16, t + 1.6); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.8); o.connect(f); f.connect(g); g.connect(B); o.start(t); lfo.start(t); o.stop(t + 1.85); lfo.stop(t + 1.85); this._nb(B, t + 0.1, 1.6, 'highpass', 3500, 0.12, 0.7); },
+  sniff() { if (!this.ok) return; const B = this._bus(), t = this.ctx.currentTime + 0.01; this._nb(B, t, 0.5, 'bandpass', 1800, 0.5, 2.5, 4200); this._nb(B, t + 0.55, 0.25, 'bandpass', 2400, 0.45, 3, 5000); },
   poof() { if (!this.ok) return; const B = this._bus(), t = this.ctx.currentTime + 0.01; this._nb(B, t, 0.9, 'lowpass', 1200, 0.8, 0.8, 200); this._nb(B, t, 0.5, 'bandpass', 3000, 0.3, 1); this._to(B, t, 'sine', 220, 40, 0.5, 0.5); },
+  // a synthesized "FIRE!": breathy F, then a gravelly shouted vowel gliding "ah-ee" and dropping off into an "r"
+  shout() {
+    if (!this.ok) return; const c = this.ctx, t = c.currentTime + 0.01, B = this.master;
+    const n = c.createBufferSource(); n.buffer = this.noise; const nf = c.createBiquadFilter(); nf.type = 'highpass'; nf.frequency.value = 2400; const ng = c.createGain();
+    ng.gain.setValueAtTime(0, t); ng.gain.linearRampToValueAtTime(0.35, t + 0.03); ng.gain.linearRampToValueAtTime(0, t + 0.1); n.connect(nf); nf.connect(ng); ng.connect(B); n.start(t, Math.random()); n.stop(t + 0.12);
+    const o = c.createOscillator(); o.type = 'sawtooth'; const t0 = t + 0.08; o.frequency.setValueAtTime(170, t0); o.frequency.linearRampToValueAtTime(210, t0 + 0.12); o.frequency.exponentialRampToValueAtTime(115, t0 + 0.45);
+    const ws = c.createWaveShaper(), cv = new Float32Array(512); for (let i = 0; i < 512; i++) { const x = i / 256 - 1; cv[i] = Math.tanh(x * 3); } ws.curve = cv; o.connect(ws);
+    const sum = c.createGain(); sum.gain.setValueAtTime(0, t0); sum.gain.linearRampToValueAtTime(0.55, t0 + 0.03); sum.gain.setValueAtTime(0.55, t0 + 0.28); sum.gain.exponentialRampToValueAtTime(0.001, t0 + 0.5); sum.connect(B);
+    const fm = (f0, f1, f2, q, g) => { const f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = q; f.frequency.setValueAtTime(f0, t0); f.frequency.linearRampToValueAtTime(f1, t0 + 0.22); f.frequency.linearRampToValueAtTime(f2, t0 + 0.45); const gg = c.createGain(); gg.gain.value = g; ws.connect(f); f.connect(gg); gg.connect(sum); };
+    fm(760, 420, 460, 5, 1.0); fm(1150, 2050, 1350, 7, 0.6); fm(2600, 2900, 1700, 9, 0.25);
+    o.start(t0); o.stop(t0 + 0.55);
+  },
   burst() { if (!this.ok) return; const B = this._bus(), t = this.ctx.currentTime + 0.003, r = 0.85 + Math.random() * 0.3; this._nb(B, t, 0.04, 'highpass', 1600, 0.55, 0.7); this._nb(B, t, 0.16, 'lowpass', 1100 * r, 0.45); this._to(B, t, 'sine', 150 * r, 50, 0.13, 0.4, 3); this._nb(B, t + 0.02, 0.2, 'bandpass', 2800, 0.07, 0.8); },
   shot() { if (!this.ok) return; this._noiseBurst(0.06, 'highpass', 1800, 0.9, 0.7); this._noiseBurst(0.35, 'lowpass', 900, 0.6); this._tone('sine', 140, 45, 0.25, 0.6); this._noiseBurst(0.5, 'bandpass', 2500, 0.12, 0.8, 0.05); },
   land(str) { if (!this.ok) return; this._tone('sine', 80, 45, 0.18, 0.45 * clamp(str, 0, 1)); this._noiseBurst(0.12, 'lowpass', 400, 0.3 * clamp(str, 0, 1)); },
@@ -2964,7 +3003,7 @@ class World {
   _spawnCar(main, pz, playerV, zAt) {
     const types = main ? ['sedan', 'sedan', 'sedan', 'hatch', 'hatch', 'suv', 'suv', 'suv', 'pickup', 'pickup', 'van', 'van', 'truck', 'truck', 'bus', 'taxi', 'taxi', 'sports', 'sports']
       : ['sedan', 'sedan', 'hatch', 'suv', 'suv', 'pickup', 'van', 'truck', 'bus', 'taxi', 'sports'];
-    const type = main && !this.menuMode && !this.noPolice && Math.random() < 0.015 ? 'police' : pick(types); const info = this.carGeos[type]; // cops are rare (about 1 car in 65)
+    const type = this.forceType ? this.forceType : main && !this.menuMode && !this.noPolice && !(COP.escapedAt && performance.now() / 1000 - COP.escapedAt < 20) && Math.random() < 0.026 ? 'police' : pick(types); const info = this.carGeos[type]; // cops: about 1 car in 38, and none for 20 s after you shake them
     let lane, x, z, v0, dir;
     if (main) {
       const big = type === 'truck' || type === 'bus';
@@ -3001,7 +3040,9 @@ class World {
     // cars spawned at the horizon take a while to reach you, so switch the stream early enough
     // that the road around you turns normal right at the 15 s mark
     const lead = clamp(450 / ((P.speed || 0) + 20), 6, 16);
-    return lerp(95, 44, sstep(15, 18, t + lead)) * (this.chaseThin ? 4.4 : 1); // first 15 s of a run (or after a respawn) is easy, then normal; a cop chase thins it to ~23%
+    // the faster you go, the thinner the traffic ahead: normal up to ~110 mph, about half as many cars from ~300 mph up
+    this._thinV = damp(this._thinV || 0, P && P.alive ? P.speed : 0, 0.6, 1 / 60); const fast = 1 + sstep(49, 134, this._thinV);
+    return lerp(95, 44, sstep(15, 18, t + lead)) * fast * (this.chaseThin ? 4.4 : 1); // first 15 s of a run (or after a respawn) is easy, then normal; a cop chase thins it to ~23%
   }
   // put cars on the road ahead right away (light, evenly spaced) so a run never starts on an empty street
   seedTraffic(z, P, spacing) {
@@ -3118,10 +3159,11 @@ class World {
       if (c.wide) offT = tc * (c.W / 2 - 1.8 + 0.32) + Math.sin(t * c.frq * TAU + c.ph) * 0.08;
       else if (c.hug) offT += tc * (0.3 + 0.75 * Math.max(0, Math.sin(t * 0.21 + c.hugPh)));
       if (c.ot || c.laneT < 1 || c.hit) offT = 0;
+      if (!c.wide) offT *= clamp(c.v / 8, 0, 1); // stopped in traffic: no weaving in place, just sit there
       c.off = damp(c.off, offT, 1.6, dt);
       c.xb = clamp(c.bx + c.off, -3.45 + c.W / 2, 3.45 - c.W / 2);
       const nx = clamp(c.xb + (c.gx || 0), -3.45 + c.W / 2, 3.45 - c.W / 2);
-      c.steer = damp(c.steer, Math.atan2(nx - c.x, Math.max(c.v * dt, 0.001)) * 0.8, 8, dt); c.x = nx;
+      c.steer = damp(c.steer, Math.atan2(nx - c.x, Math.max(c.v, 2.5) * dt) * 0.8 * clamp(c.v / 1.5, 0, 1), 8, dt); c.x = nx; // a stopped car doesn't swing its nose around
       c.node.mat[3] = flash;
       // lights: blink is a lane delta (+1 = toward +x); that's the car's left only when it drives +z
       const leftSig = c.blink * d > 0, rightSig = c.blink * d < 0;
@@ -3470,11 +3512,21 @@ class Player {
           if (this.scraping) { M += 1.5; ch.scrape = true; }
           if (this.footTouch > 0.5) { M += 0.5; ch.drag = true; }
         }
+        let act = null;
         if (th > 0 || th < -6 * DEG) for (const tr of TRICKS) {
-          if ((this.pw[tr.id] || 0) > 0.7) {
-            M += tr.bonus; ch[tr.id] = true;
-            if (!T.used[tr.id]) { T.used[tr.id] = 1; const n = Object.keys(T.used).length; if (n >= 2) { T.combo = 0.75 * (n - 1); T.comboN = n; this.g.popup('🔥 ' + n + '-TRICK COMBO  +' + T.combo.toFixed(2) + 'x', 'chip'); AUD.chime && AUD.chime(n >= 3); } } // chain different tricks in one wheelie
-          }
+          if ((this.pw[tr.id] || 0) > 0.7) { M += tr.bonus; ch[tr.id] = true; if (!act) act = tr.id; }
+        }
+        // COMBOS: every switch to a different trick in the same wheelie is a link, as many as you can chain.
+        // A trick only counts once it's been held ~0.4 s, and it must not be one of your last two tricks, so
+        // flicking A-B-A-B earns nothing: you need at least three tricks in rotation. Links pay less after the 5th.
+        if (act !== T.cur) { T.cur = act; T.curT = 0; T.curDone = false; } else if (act) T.curT += dt;
+        if (act && !T.curDone && T.curT >= 0.4) {
+          T.curDone = true; const ch2 = T.chain || (T.chain = []), last = ch2[ch2.length - 1], prev = ch2[ch2.length - 2];
+          if (!ch2.length) ch2.push(act);
+          else if (act !== last && act !== prev) {
+            ch2.push(act); const n = ch2.length - 1; T.combo = Math.min(8, n <= 5 ? 0.75 * n : 3.75 + 0.35 * (n - 5)); T.comboN = n + 1;
+            this.g.popup('🔥 ' + (n + 1) + '-TRICK COMBO  +' + T.combo.toFixed(2) + 'x', 'chip'); AUD.chime && AUD.chime(n >= 2);
+          } else if (act !== last && !T.hinted) { T.hinted = true; this.g.popup('↺ MIX IT UP: switch to a 3rd trick to keep the combo', 'nm'); }
         }
         M += T.combo;
         const C = Math.min(5, 1 + Math.floor(T.t / 2.5) * 0.25);
@@ -4563,14 +4615,15 @@ const STOMP = {
       pants: cop ? Object.assign({}, gearItem('pants', GEAR.pants[0].id), { c1: 0x15223f, c2: 0x15223f }) : gearItem('pants', pick(GEAR.pants.slice(0, 4)).id), shoes: gearItem('shoes', pick(GEAR.shoes.slice(0, 3)).id), gloves: Object.assign({}, GEAR.gloves[0], { c1: look.skin, c2: look.skin }), skin: look.skin };
     return g;
   },
+  deathsOff() { return SAVE.settings.deaths === false && !game.preview; }, // the WIPED OUT screen's switch (previews in Extras always play)
   start(car) {
-    this.end();
-    if (!car || DUEL.on || CPLAY.on || car.remote || car.police || !car.node || !car.node.info || car.node.info.bus || !car.node.info.doorGeo) return;
-    this.on = { car, ph: 'stop', t: 0, doorT: -1, pos: null, yaw: 0, ph2: 0, n: 0, done: false, total: 0 };
+    this.end(); if (this.deathsOff()) return;
+    if (!car || DUEL.on || CPLAY.on || car.remote || car.police || !car.node || !car.node.info || (!car.node.info.bus && !car.node.info.doorGeo)) return;
+    this.on = { car, ph: 'stop', t: 0, doorT: -1, pos: null, yaw: 0, ph2: 0, n: 0, done: false, total: 0, bus: !!car.node.info.bus };
     car.stomp = true;
   },
   arrest(u) {
-    this.end();
+    this.end(); if (this.deathsOff()) return;
     const car = u.car; if (!car || !car.node || !car.node.info || !car.node.info.doorGeo) return;
     COP.handOver(u); car.yawS = car.yaw || 0; car.dir = 1;
     this.on = { car, cop: true, ph: 'stop', t: 0, doorT: -1, pos: null, yaw: 0, ph2: 0, n: 0, done: false, total: 0, end: 'arrest' };
@@ -4601,8 +4654,8 @@ const STOMP = {
   // weights per ending; the big set pieces are the rare ones
   pickEnd(far, onRoad, d0 = 0) {
     if (this.forceEnd) return this.forceEnd;
-    const W = far ? { gun: 1, laser: 1, runover: 1, grenade: 1, blower: 1, elbow: 1, trunk: 1, friends: 1, orbital: 1, lasso: 1, carfu: 1, piano: 1, cart: 1, slam: 1, tow: 1, dumpster: 1, boombox: 1, revenge: 1, tristian: 1 } // every ending equally likely
-      : { stomp: 1, gun: 1, laser: 1, runover: 1, bat: 1, blower: 1, grenade: 1, elbow: 1, trunk: 1, friends: 1, orbital: 1, lasso: 1, carfu: 1, piano: 1, cart: 1, slam: 1, tow: 1, dumpster: 1, boombox: 1, revenge: 1, tristian: 1 };
+    const W = far ? { gun: 1, laser: 1, runover: 1, grenade: 1, blower: 1, elbow: 1, trunk: 1, friends: 1, orbital: 1, lasso: 1, carfu: 1, piano: 1, cart: 1, slam: 1, tow: 1, dumpster: 1, boombox: 1, revenge: 1, tristian: 1, rolando: 1 } // every ending equally likely
+      : { stomp: 1, gun: 1, laser: 1, runover: 1, bat: 1, blower: 1, grenade: 1, elbow: 1, trunk: 1, friends: 1, orbital: 1, lasso: 1, carfu: 1, piano: 1, cart: 1, slam: 1, tow: 1, dumpster: 1, boombox: 1, revenge: 1, tristian: 1, rolando: 1 };
     if (!onRoad) delete W.runover; // he won't drive up on the sidewalk
     if (d0 > 26) { delete W.trunk; delete W.slam; } // dragging / carrying you that far back to the car takes forever
     if (this.lastEnd && W[this.lastEnd] && Object.keys(W).length > 1) delete W[this.lastEnd]; // never the same kill twice in a row
@@ -4610,9 +4663,48 @@ const STOMP = {
     for (const k in W) { r -= W[k]; if (r <= 0) return k; } return far ? 'gun' : 'stomp';
   },
   farPick() { return this.forceFar || (this.lastEnd === 'gun' ? 'laser' : this.lastEnd === 'laser' ? 'gun' : Math.random() < 0.5 ? 'gun' : 'laser'); },
-  shift(dz) { for (const n of this.splats) n.pos[2] -= dz; const S = this.on; if (!S) return; if (S.cop) S.car.z -= dz; if (S.crater) S.crater.pos[2] -= dz; if (S.nadeP) S.nadeP[2] -= dz; if (S.friends) for (const f of S.friends) { f.car.z -= dz; f.car.node.pos[2] -= dz; if (f.pos) f.pos[2] -= dz; f.car.tz -= dz; } if (S.blowZ != null) S.blowZ -= dz; if (S.pos) S.pos[2] -= dz; if (S.wps) for (const w of S.wps) w[2] -= dz; },
+  shift(dz) { for (const n of this.splats) n.pos[2] -= dz; const S = this.on; if (!S) return; if (S.cop) S.car.z -= dz; if (S.crater) S.crater.pos[2] -= dz; if (S.nadeP) S.nadeP[2] -= dz; if (S.friends) for (const f of S.friends) { f.car.z -= dz; f.car.node.pos[2] -= dz; if (f.pos) f.pos[2] -= dz; f.car.tz -= dz; } if (S.blowZ != null) S.blowZ -= dz; if (S.pos) S.pos[2] -= dz; if (S.wps) for (const w of S.wps) w[2] -= dz; this.shift2(S, dz); },
   chest() { const V = game.verlet, I = game.ragIdx; if (!I || !V.P.length) return null; const a = V.P[I.shL].p, b = V.P[I.shR].p, c = V.P[I.pelvis].p; return [(a[0] + b[0] + c[0] * 2) / 4, (a[1] + b[1] + c[1] * 2) / 4, (a[2] + b[2] + c[2] * 2) / 4]; },
   update(dt) {
+    const S = this.on; this._update(dt);
+    if (S && this.on === S && game.state === 'crashed') { // kill-scene vehicles can't drive through the buildings
+      if (S.car && S.car.node) this.walls(S.car, { W: S.car.node.info.W, L: S.car.node.info.L, yawK: 'yawS', dentable: true }, dt);
+      if (S.bike) this.walls(S.bike, { W: 0.55, L: 1.9, yawK: 'yaw' }, dt);
+    }
+  },
+  // A vehicle in a kill scene meeting the building fronts (the same walls the ragdoll uses).
+  // Mostly head-on: it slams into the wall and stays there, front caved in.
+  // Glancing: it scrapes along, bounces off back toward the road, and gets a dent on the side that hit.
+  walls(v, o, dt) {
+    if (v.wallStop) { v.x = v.wallStop[0]; v.z = v.wallStop[1]; v[o.yawK] = v.wallStop[2]; v.v = 0; return; } // stuck in the wall: it stays put
+    if (!(v.v > 0.4)) return;
+    v.wallCd = Math.max(0, (v.wallCd || 0) - dt);
+    const y = v[o.yawK], f = [Math.sin(y), 0, Math.cos(y)], r = [Math.cos(y), 0, -Math.sin(y)], hl = o.L / 2, hw = o.W / 2;
+    const cs = []; for (const a of [-1, 1]) for (const b of [-1, 1]) cs.push([v.x + f[0] * hl * a + r[0] * hw * b, v.z + f[2] * hl * a + r[2] * hw * b]);
+    const xMax = Math.max(...cs.map(c => c[0])), xMin = Math.min(...cs.map(c => c[0]));
+    let n = null, pen = 0, wx = 0;
+    if (xMax > ROAD.walkLo) { n = [-1, 0, 0]; pen = xMax - ROAD.walkLo; wx = ROAD.walkLo; } else if (xMin < ROAD.walkRo) { n = [1, 0, 0]; pen = ROAD.walkRo - xMin; wx = ROAD.walkRo; }
+    if (!n) return;
+    v.x += n[0] * pen; // never inside the building
+    const into = -(f[0] * n[0]); if (into <= 0.02) return; // already heading away from it
+    const hitC = cs.filter(c => (c[0] - wx) * n[0] < 0.05).map(c => [c[0] + n[0] * pen, c[1]]); const hp = hitC.length ? [hitC.reduce((s, c) => s + c[0], 0) / hitC.length, 0.6, hitC.reduce((s, c) => s + c[1], 0) / hitC.length] : [wx, 0.6, v.z];
+    const sp = v.v;
+    if (into > 0.62 && sp > 6) { // straight into it at speed: SLAM
+      v.wallStop = [v.x, v.z, y]; v.v = 0;
+      if (o.dentable) { const fp = [v.x + f[0] * hl, 0.65, v.z + f[2] * hl]; WRECK.hit(v, fp, vScl(f, -1), 10 + sp * 1.8, 'metal'); WRECK.hit(v, vAdd(fp, vScl(r, hw * 0.6)), vScl(f, -1), 7 + sp * 1.2, 'metal'); WRECK.hit(v, vAdd(fp, vScl(r, -hw * 0.6)), vScl(f, -1), 7 + sp * 1.2, 'metal'); }
+      AUD.carImpact(12 + sp * 1.5, 'car');
+      game.cam.shake = Math.max(game.cam.shake, 0.6); sparks(hp, [0, 0, 0], 8, 3); for (let i = 0; i < 6; i++) PARTS.spawn(1, [hp[0], rand(0.3, 1.2), hp[2]], [n[0] * rand(0.5, 2), rand(0.5, 2), rand(-1, 1)], rand(0.8, 1.4), rand(0.3, 0.6), [0.55, 0.52, 0.5, 0.45]);
+      return;
+    }
+    // glancing: kill most of the speed going into the wall, kick it back out toward the road a bit
+    const fn = f[0] * n[0], nf = vNorm([f[0] - n[0] * fn * 1.35, 0, f[2]]); v[o.yawK] = Math.atan2(nf[0], nf[2]); v.v = sp * (0.82 - into * 0.3);
+    if (v.wallCd <= 0) {
+      v.wallCd = 0.3;
+      if (o.dentable) WRECK.hit(v, hp, n, 6 + sp * into * 2.2 + sp * 0.25, 'metal');
+      AUD.metal ? AUD.metal(Math.min(1, 0.3 + sp / 25)) : AUD.thud(0.5); sparks(hp, [0, 0, 0], 5, 2.5); game.cam.shake = Math.max(game.cam.shake, 0.25);
+    } else if (Math.random() < 0.5) sparks(hp, [0, 0, 0], 1, 1.5);
+  },
+  _update(dt) {
     const S = this.on; if (!S) return;
     const car = S.car, W = game.world;
     if (game.state !== 'crashed' || (!S.cop && !W.cars.includes(car)) || (S.cop && S.ph === 'driveoff' && S.t > 7)) { this.end(); return; }
@@ -4627,6 +4719,7 @@ const STOMP = {
       if ((car.v < 0.3 && S.t > 0.15) || S.t > 1.5) {
         car.v = 0; S.t = 0;
         const c0 = ch || [car.x, 0, car.z], d0 = Math.hypot(c0[0] - car.x, c0[2] - car.z), onRoad = c0[0] > -3.3 && c0[0] < 3.3;
+        if (S.bus) { S.end = S.ph = 'busmob'; S.st = 0; car.scripted = true; car.noBox = true; const f = this.dirLocalW(m, [0, 0, 1]); car.yawS = Math.atan2(f[0], f[2]); return; } // a bus: everybody on board gets off
         S.end = S.cop ? 'arrest' : this.pickEnd(d0 > this.gunAt + 3, onRoad, d0);
         for (let i = 0; i < 8 && S.end === 'trunk' && !this.hasTrunk(car) && !this.forceEnd; i++) S.end = this.pickEnd(d0 > this.gunAt + 3, onRoad, d0); // trucks and vans have no trunk
         if (S.end === 'trunk' && !this.hasTrunk(car)) S.end = this.lastEnd === 'stomp' ? 'gun' : 'stomp';
@@ -4639,11 +4732,12 @@ const STOMP = {
       }
     }
     if (!car.scripted) car.v = S.ph === 'stop' ? car.v : 0;
+    if (S.ph === 'busmob') { if (ch) this.busMob(S, car, ch, dt); return; }
     if (S.ph === 'runover') { this.runOver(S, car, ch, dt); return; }
     if (S.ph === 'pull') { if (this.pullUp(S, car, ch, dt)) { S.ph = 'door'; S.t = 0; this.openDoor(car); } return; }
     if (S.ph === 'driveoff') { this.driveOff(S, car, dt); return; }
     if (car.door) { S.doorT += dt; car.door.node.quat = qAxis([0, 1, 0], -1.15 * sstep(0, 1, S.doorT / 0.3)); car.door.hole.visible = S.doorT > 0.03; }
-    if (S.ph === 'door' && S.t > 0.12) { // swing the legs out and climb out
+    if (S.ph === 'door' && S.t > 0.22) { // swing the legs out and climb out
       S.ph = 'exit'; S.t = 0; car.node.driver.visible = false; this.npc.setGear(this.gear(car.node.look, S.cop)); this.npc.setVisible(true);
     }
     const out = this.dirLocalW(m, [1, 0, 0]), yawOut = Math.atan2(out[0], out[2]);
@@ -4772,12 +4866,23 @@ const STOMP = {
     }
   },
   // drive up beside you (driver's door toward you)
+  // where to pull up next to you. If the road edge won't let the car sit beside you, it stops short of you in your lane instead (never on top of you).
+  puTarget(S, car, ch, y0) {
+    const info = car.node.info, lt = [Math.cos(y0), 0, -Math.sin(y0)], f = [Math.sin(y0), 0, Math.cos(y0)];
+    const off = S.end === 'trunk' ? [0, 0, info.L / 2 + 1.1] : S.end === 'arrest' ? [-(info.W / 2 + 1.4), 0, -(info.seat.z - 0.9)] : [-(info.W / 2 + 1.3), 0, -info.seat.z];
+    const lo = -3.4 + info.W / 2, hi = 3.4 - info.W / 2; let tx = ch[0] + lt[0] * off[0] + f[0] * off[2], tz = ch[2] + lt[2] * off[0] + f[2] * off[2];
+    const cx = clamp(tx, lo, hi);
+    if (Math.abs(cx - tx) > 0.4) { // squeezed: stop short of you instead, in line with you
+      const sg = ((ch[2] - car.z) * f[2] + (ch[0] - car.x) * f[0]) >= 0 ? -1 : 1; // the side the car is coming from
+      tx = clamp(ch[0], lo, hi); tz = ch[2] + f[2] * sg * (info.L / 2 + 1.5); tx += f[0] * sg * (info.L / 2 + 1.5);
+    } else tx = cx;
+    return [tx, tz];
+  },
   pullUp(S, car, ch, dt) {
     if (!ch) return true;
     const info = car.node.info;
-    if (!S.pu) { const lt = [Math.cos(car.yawS), 0, -Math.sin(car.yawS)], f = [Math.sin(car.yawS), 0, Math.cos(car.yawS)], off = S.end === 'trunk' ? [0, 0, info.L / 2 + 1.1] : S.end === 'arrest' ? [-(info.W / 2 + 1.4), 0, -(info.seat.z - 0.9)] : [-(info.W / 2 + 1.3), 0, -info.seat.z];
-      let tx = ch[0] + lt[0] * off[0] + f[0] * off[2], tz = ch[2] + lt[2] * off[0] + f[2] * off[2]; tx = clamp(tx, -3.4 + info.W / 2, 3.4 - info.W / 2); S.pu = { tx, tz, y0: car.yawS }; AUD.horn(true); }
-    if (S.t < 1.2) { const lt = [Math.cos(S.pu.y0), 0, -Math.sin(S.pu.y0)], f = [Math.sin(S.pu.y0), 0, Math.cos(S.pu.y0)], off = S.end === 'trunk' ? [0, 0, info.L / 2 + 1.1] : S.end === 'arrest' ? [-(info.W / 2 + 1.4), 0, -(info.seat.z - 0.9)] : [-(info.W / 2 + 1.3), 0, -info.seat.z]; S.pu.tx = clamp(ch[0] + lt[0] * off[0] + f[0] * off[2], -3.4 + info.W / 2, 3.4 - info.W / 2); S.pu.tz = ch[2] + lt[2] * off[0] + f[2] * off[2]; } // the body may still be sliding
+    if (!S.pu) { const [tx, tz] = this.puTarget(S, car, ch, car.yawS); S.pu = { tx, tz, y0: car.yawS }; AUD.horn(true); }
+    if (S.t < 1.2) { const [tx, tz] = this.puTarget(S, car, ch, S.pu.y0); S.pu.tx = tx; S.pu.tz = tz; } // the body may still be sliding
     const P = S.pu, dx = P.tx - car.x, dz = P.tz - car.z, d = Math.hypot(dx, dz);
     if (d < 0.08 || S.t > 4) { car.v = 0; car.yawS = P.y0; return true; }
     const sp = Math.min(9, d * 2.2 + 1), st = Math.min(d, sp * dt); car.x += dx / d * st; car.z += dz / d * st; car.v = sp;
@@ -4909,10 +5014,10 @@ const STOMP = {
       if (S.st === 3) { // in you go
         const k = sstep(0, 0.5, t); this.pose({ x: S.pos[0], z: S.pos[2], yaw: S.yaw, drag: k < 0.6, flex: k >= 0.6, lean: 0.3 * (1 - k) });
         if (t > 0.5 && !S.tossed) { S.tossed = true; game.rider.setVisible(false); for (const q of V.P) if (q.body === 'rider') { const p = WRECK.toWorld(car, [rand(-0.3, 0.3), 0.9, info.seat.z - 0.9]); vCopy(p, q.p); vCopy(p, q.o); } AUD.thud(0.8); setTimeout(() => AUD.thud(0.6), 200); }
-        if (t > 0.9) { S.st = 4; S.t = 0; S.wps = [WRECK.toWorld(car, [info.W / 2 + 0.6, 0, info.seat.z + 0.15])].map(w => [w[0], 0, w[2]]); }
+        if (t > 0.9) { S.st = 4; S.t = 0; S.wps = this.doorPath(car, S.pos); }
         return true;
       }
-      if (S.st === 4) { if (this.walkTo(S, S.wps[0], dt, 4)) { this.npc.setVisible(false); car.node.driver.visible = true; S.st = 5; S.t = 0; } return true; }
+      if (S.st === 4) { if (this.goTo(S, S.pos, dt, 4)) { this.npc.setVisible(false); car.node.driver.visible = true; S.st = 5; S.t = 0; } return true; }
       if (car.door) car.door.node.quat = qAxis([0, 1, 0], -1.15 * (1 - sstep(0, 0.3, t)));
       if (t > 0.35) { if (car.door) { car.node.remove(car.door.node); car.node.remove(car.door.hole); car.door = null; car.node.glass.hide = 0; AUD.thud(0.6); } S.ph = 'driveoff'; S.t = 0; S.cam = 'bike'; car.scripted = true; car.v = 0; }
       return true;
@@ -4945,10 +5050,10 @@ const STOMP = {
         for (const j in tl) { const q = V.P[I[j]]; if (!q) continue; const p = vLerp(S.heaveFrom[j], tl[j], k); p[1] += Math.sin(k * PI) * 0.65; vCopy(p, q.p); vCopy(p, q.o); }
         if (k >= 1 && !S.tossed) { S.tossed = true; S.inTrunk = true; AUD.thud(1); setTimeout(() => AUD.carImpact(6, 'body'), 120); game.cam.shake = Math.max(game.cam.shake, 0.3); }
         if (t > 1.35 && !S.slammed) { S.slammed = true; AUD.carImpact(9, 'body'); game.cam.shake = Math.max(game.cam.shake, 0.4); if (!info.bed && !(CAR_TYPES[car.type] || {}).bed) game.rider.setVisible(false); }
-        if (t > 1.6) { S.st = 3; S.t = 0; S.wps = [WRECK.toWorld(car, [info.W / 2 + 0.6, 0, info.seat.z + 0.15])].map(w => [w[0], 0, w[2]]); }
+        if (t > 1.6) { S.st = 3; S.t = 0; S.wps = this.doorPath(car, S.pos); }
         return true;
       }
-      if (S.st === 3) { if (this.walkTo(S, S.wps[0], dt, 6.5)) { this.npc.setVisible(false); car.node.driver.visible = true; S.doorT = -0.4; S.st = 4; S.t = 0; } return true; }
+      if (S.st === 3) { if (this.goTo(S, S.pos, dt, 6.5)) { this.npc.setVisible(false); car.node.driver.visible = true; S.doorT = -0.4; S.st = 4; S.t = 0; } return true; }
       if (car.door) { car.door.node.quat = qAxis([0, 1, 0], -1.15 * (1 - sstep(0, 0.3, t))); }
       if (t > 0.35) { if (car.door) { car.node.remove(car.door.node); car.node.remove(car.door.hole); car.door = null; car.node.glass.hide = 0; AUD.thud(0.6); } S.ph = 'driveoff'; S.t = 0; S.cam = 'bike'; car.scripted = true; car.v = 0; }
       return true;
@@ -5121,6 +5226,7 @@ const STOMP = {
       fc = [m[0], 0.95, m[2]]; yw = Math.atan2(o[0], -o[2]); dist = clamp(l * 0.75 + 4.2, 5, 11); pt = 0.28; }
     else if (S.cam === 'follow') { fc = [pel[0], pel[1] + 0.3, pel[2]]; dist = 7; pt = 0.2; yw = cam.yaw; }
     else if (S.cam === 'front' && S.pos) { const f = [Math.sin(S.yaw), 0, Math.cos(S.yaw)]; fc = [S.pos[0] + f[0] * 0.8, 1.2, S.pos[2] + f[2] * 0.8]; yw = Math.atan2(f[0], -f[2]); dist = 4.2; pt = 0.08; }
+    else if (S.cam === 'fix' && S.fixF) { fc = S.fixF; yw = S.fixY; dist = S.fixD; pt = S.fixP; } // a shot set up by the kill itself
     else if (S.cam === 'tri' && S.pc) { // Tristian Special: three-quarter view from the road side, you big in frame, the machine firing in from the side
       const o = vNorm([S.sx[0] + S.pf[0] * 0.3, 0, S.sx[2] + S.pf[2] * 0.3]); fc = [S.pc[0] + S.pf[0] * 2.3, 1.0, S.pc[2] + S.pf[2] * 2.3]; yw = Math.atan2(o[0], -o[2]); dist = 5.6; pt = 0.1; }
     else if (S.cam === 'npc' && S.pos) { // keep the driver in shot from the road side; frame you too while he's near your body
@@ -5149,7 +5255,7 @@ const STOMP = {
     const info = car.node.info, n = new Node(info.doorGeo); n.mat = car.node.mat.slice(); n.p0 = car.node.p0.slice(); n.p1 = car.node.p1.slice(); n.p2 = car.node.p2.slice(); n.pos = info.hinge.slice();
     const g = new Node(info.doorGlassGeo); g.prog = 'glass'; g.castShadow = false; const cg = car.node.glass; g.broke = cg.broke & 4; g.crack = cg.crack & 4; g.hide = 0; n.add(g);
     const hole = new Node(info.holeGeo); hole.visible = false;
-    car.node.add(hole); car.node.add(n); cg.hide = 4; car.door = { node: n, glass: g, hole };
+    car.node.add(hole); car.node.add(n); cg.hide = 4; car.door = { node: n, glass: g, hole }; if (this.on) this.on.doorT = 0; // swing it open now, before anyone climbs out
     AUD.doorOpen();
   },
   // walk around the front or back of the car if the body is on the other side
@@ -5213,7 +5319,8 @@ const STOMP = {
       ik2(hip, foot, BODY.thigh, BODY.shin, F, J['kn' + s], J['ft' + s]);
       // arms
       const sh = J['sh' + s]; let hand, pole = vAddS(vScl(F, -1), up, -0.3);
-      if (o.tablet) { const c = vAddS(vAddS(vAddS(J.neck, up, -0.3), F, 0.34 * o.tablet + 0.05), up, 0); if (s === 'L') { this.tabC = c; hand = vAddS(vAddS(c, Lf, 0.14), up, -0.02); pole = vAddS(Lf, up, -0.6); }
+      if (o.hands && o.hands[s]) { hand = o.hands[s]; pole = o.poles && o.poles[s] || vAddS(vScl(Lf, sg), up, -0.6); }
+      else if (o.tablet) { const c = vAddS(vAddS(vAddS(J.neck, up, -0.3), F, 0.34 * o.tablet + 0.05), up, 0); if (s === 'L') { this.tabC = c; hand = vAddS(vAddS(c, Lf, 0.14), up, -0.02); pole = vAddS(Lf, up, -0.6); }
         else { const tp = o.tap * 7, ph2 = tp - Math.floor(tp), dip = ph2 < 0.35 ? Math.sin(ph2 / 0.35 * PI) : 0, rx = Math.sin(Math.floor(tp) * 2.7) * 0.06, ry = Math.cos(Math.floor(tp) * 1.9) * 0.03;
           hand = vAddS(vAddS(vAddS(c, Lf, -0.02 + rx), F, 0.02 + ry), up, 0.07 - 0.05 * dip); pole = vAddS(vScl(Lf, -1), up, -0.6); } }
       else if (o.phone && s === 'R') { hand = vAddS(vAddS(J.head, Lf, -0.11), up, -0.03); pole = vAddS(vScl(Lf, -1), up, -0.6); }
@@ -5221,6 +5328,7 @@ const STOMP = {
       else if (o.swing != null) { const b = o.swing, bd = vNorm(vAddS(vAddS(vScl(F, Math.sin(b)), up, -Math.cos(b)), Lf, -0.25 * Math.cos(b))); this.batDir = bd; const hc = vAddS(vAddS(J.pelvis, up, 0.42), bd, 0.32); hand = vAddS(hc, bd, s === 'R' ? 0 : 0.1); pole = vAddS(vScl(F, -1), up, -0.5); }
       else if (o.blow) { hand = vAddS(vAddS(vAddS(J.pelvis, up, s === 'R' ? 0.3 : 0.38), F, 0.3), Lf, s === 'R' ? -0.12 : 0.02); }
       else if (o.throwK != null && s === 'R') { const k = o.throwK; hand = vAddS(vAddS(sh, F, lerp(-0.35, 0.5, k)), up, lerp(0.2, 0.25, k) + Math.sin(k * PI) * 0.15); pole = vAddS(vScl(F, -1), up, -0.4); }
+      else if (o.grab) { hand = vAddS(o.grab, Lf, sg * 0.06); pole = vAddS(vScl(Lf, sg), up, -0.5); }
       else if (o.drag) { hand = vAddS(vAddS(vAddS(J.pelvis, F, 0.5), up, -0.25), Lf, sg * 0.15); }
       else if (o.taunt != null && o.taunt > 0 && s === 'R' && !o.cross) { const w = Math.sin(t * 14) * 0.08; hand = vAddS(vAddS(vAddS(sh, up, 0.5), F, 0.12 + w), Lf, -0.05); pole = vScl(Lf, -1); }
       else if (o.cross || (o.taunt != null && o.taunt > 0)) { hand = vAddS(vAddS(vAddS(J.pelvis, up, 0.12), Lf, sg * 0.2), F, 0.04); pole = vScl(Lf, sg); } // hands on hips
@@ -5285,7 +5393,7 @@ const KILL_LIST = [
   { id: 'friends', name: 'The Homies', d: 'One phone call and three cars pull up.' },
   { id: 'orbital', name: 'Orbital Strike', d: 'He hacks a satellite. From space.' },
   { id: 'lasso', name: 'The Lasso', d: 'Roped, tied to his bumper and dragged down the street.' },
-  { id: 'carfu', name: 'Car Fu', d: 'A flurry of hits, then a slow-mo flying kick.' },
+  { id: 'carfu', name: 'Gun Fu', d: 'A flurry of hits, then a slow-mo flying kick.' },
   { id: 'piano', name: 'Piano Drop', d: 'He points at the sky. You look up too late.' },
   { id: 'cart', name: 'Shopping Cart', d: 'Loaded into a cart and sent flying down the road.' },
   { id: 'slam', name: 'Body Slam', d: 'Lifted overhead and slammed onto his hood.' },
@@ -5294,13 +5402,15 @@ const KILL_LIST = [
   { id: 'boombox', name: 'Bass Drop', d: 'The beat builds, then the bass blows you away.' },
   { id: 'revenge', name: 'Revenge Ride', d: 'He takes your bike and wheelies right over you.' },
   { id: 'tristian', name: 'The 1000 Blows/Tristian\'s Special', d: 'A pole rises out of the road, you get tied to it, and a pitching machine opens fire.' },
+  { id: 'rolando', name: 'Rolando Style', d: 'A bump for courage, then he calls the crew. White vans, a matching outfit, and a firing line.' },
+  { id: 'busmob', name: 'Last Stop', d: 'Get hit by a bus and everybody on board gets off to stomp you, then pull you apart.' },
   { id: 'arrest', name: 'Under Arrest', d: 'Shot down by the cops, cuffed and taken in.' },
 ];
 const KILL_KEY = 'wheelie-city-kills', KSNAP_KEY = 'wheelie-city-kill-snaps';
 const KILLS = {
   got: {}, snaps: {}, want: null, ver: { gun: 'close', laser: 'close' }, // which version to preview for kills that have a close and a far one
   // seconds into each kill when the snapshot looks best (explosions snap just after the blast instead)
-  SNAP: { stomp: 0.8, gun: 1.3, laser: 1.5, runover: 1.7, bat: 2.2, blower: 2.6, elbow: 2.1, trunk: 2.8, friends: 5.5, arrest: 2.4, grenade: 99, orbital: 99, lasso: 99, carfu: 99, piano: 99, cart: 99, slam: 99, tow: 99, dumpster: 99, boombox: 99, revenge: 99, tristian: 99 },
+  SNAP: { stomp: 0.8, gun: 1.3, laser: 1.5, runover: 1.7, bat: 2.2, blower: 2.6, elbow: 2.1, trunk: 2.8, friends: 5.5, arrest: 2.4, grenade: 99, orbital: 99, lasso: 99, carfu: 99, piano: 99, cart: 99, slam: 99, tow: 99, dumpster: 99, boombox: 99, revenge: 99, tristian: 99, rolando: 99, busmob: 99 },
   load() {
     try { this.got = JSON.parse(localStorage.getItem(KILL_KEY) || '{}') || {}; } catch (e) { this.got = {}; }
     try { this.snaps = JSON.parse(localStorage.getItem(KSNAP_KEY) || '{}') || {}; } catch (e) { this.snaps = {}; }
@@ -5339,7 +5449,7 @@ const KILLS = {
     if (t === 'kills') this.render(); else this.codeList();
   },
   // ---------- secret codes (exact, lowercase) ----------
-  REWARD: { owner: 'Owner\'s Bike', tokens100k: '100,000 tokens' },
+  REWARD: { owner: 'Owner\'s Bike', tokens100k: '100,000 tokens', allkills: 'All kills unlocked' },
   codeList() { const got = Object.keys(this.REWARD).filter(k => SAVE.secret[k]); $('xc-got').innerHTML = got.length ? got.map(k => `<span>✓ ${this.REWARD[k]}</span>`).join('') : '<em>No codes used yet</em>'; },
   redeem() {
     const inp = $('x-code'), code = (inp.value || '').trim().toLowerCase(), id = Object.prototype.hasOwnProperty.call(SECRET_CODES, code) ? SECRET_CODES[code] : null;
@@ -5350,6 +5460,12 @@ const KILLS = {
       if (SAVE.secret.tokens100k) { AUD.deny(); UI.info('Already used', 'That code has already been used on this device.'); return; }
       SAVE.secret.tokens100k = true; SAVE.tokens += 100000; storeSave(); UI.tokens(); AUD.chime(true); AUD.buy();
       UI.info('+100,000 tokens', 'Cheeky. Go spend them in Customize.'); this.codeList(); return;
+    }
+    if (id === 'allkills') { // every kill shows up in the Discovered Kills gallery, ready to preview
+      const before = this.count(); for (const k of KILL_LIST) if (!this.got[k.id]) this.got[k.id] = Date.now();
+      try { localStorage.setItem(KILL_KEY, JSON.stringify(this.got)); } catch (e) { }
+      SAVE.secret.allkills = true; storeSave(); AUD.chime(true); this.render(); this.codeList();
+      UI.info('All kills unlocked', before >= KILL_LIST.length ? 'You already had every kill.' : `Unlocked ${KILL_LIST.length - before} kills. Check them out in Discovered Kills.`); return;
     }
     const bd = bikeDef(id), had = SAVE.bikes[id] && SAVE.bikes[id].owned;
     SAVE.secret[id] = true; if (!had) SAVE.bikes[id] = { owned: true, up: { eng: 0, grip: 0, bal: 0 }, paint: 0 };
@@ -5402,11 +5518,13 @@ const KILLS = {
       const u = COP.addUnit('cop', COP.spawnCar('cop', P.z - 24, P.x), 'chase'); u.nextShot = 1.4;
     } else {
       let car = null;
+      W.forceType = id === 'busmob' ? 'bus' : null;
       for (let i = 0; i < 60 && !car; i++) {
         const c = W._spawnCar(true, P.z, P.speed, P.z + 38 + i * 0.4); if (!c) continue;
-        if (c.police || !c.node.info || c.node.info.bus || !c.node.info.doorGeo || ['truck', 'van'].includes(c.type)) { W.scene.remove(c.node); continue; }
+        if (id === 'busmob' ? !(c.node.info && c.node.info.bus) : (c.police || !c.node.info || c.node.info.bus || !c.node.info.doorGeo || ['truck', 'van'].includes(c.type))) { W.scene.remove(c.node); continue; }
         car = c;
       }
+      W.forceType = null;
       if (car) { car.x = car.bx = P.x; car.amp = 0; W.cars.push(car); }
     }
     const c = game.cam; c.yaw = 0; c.pitch = c.defPitch; c.distT = 7; c.lastInput = -99;
@@ -5522,6 +5640,16 @@ const KART = {
         g.fillStyle = s.c('#9cc06a'); for (let i = 0; i < 6; i++) g.fillRect(180 + i * 15, Y - 66 - (i % 3) * 4, 6, 6); break;
       case 'boombox': s.car(g, 50, Y, 100, '#20262e', { door: 1 }); s.person(g, 112, Y, 60, 'flex', D); g.fillStyle = s.c('#1c1c20'); g.fillRect(140, Y - 18, 36, 18); g.fillStyle = s.c('#555'); g.beginPath(); g.arc(150, Y - 9, 6, 0, 7); g.arc(166, Y - 9, 6, 0, 7); g.fill();
         g.strokeStyle = s.c('#6aff8a'); g.lineWidth = 3; for (const r of [24, 40, 58]) { g.beginPath(); g.arc(158, Y - 9, r, -0.6, 0.6); g.stroke(); } vic(266, Y - 26, -0.6); break;
+      case 'rolando': { const T = { shirt: '#4a5236', pants: '#3d4430', skin: '#c58c5c', cap: '#23271c' }; s.car(g, 292, Y, 92, '#f1f1ee', { flip: 1 }); s.person(g, 70, Y, 60, 'stand', Object.assign({}, T, { skin: V.skin })); blood(78, Y + 3, 26);
+        g.fillStyle = s.c('#2f3527'); g.fillRect(62, Y - 50, 16, 20); g.fillStyle = s.c('#5c0707'); for (const [x, y] of [[66, Y - 44], [73, Y - 38], [69, Y - 34], [71, Y - 24]]) { g.beginPath(); g.arc(x, y, 1.8, 0, 7); g.fill(); }
+        for (const [i, x] of [180, 208, 236, 264].entries()) { s.person(g, x, Y, 58, 'aim', T, 0, -1); g.fillStyle = s.c('#1b1b1e'); g.fillRect(x - 40, Y - 46, 28, 5); g.fillStyle = s.c('#7a4a22'); g.fillRect(x - 14, Y - 46, 10, 5); g.fillStyle = s.c('#ffd24a'); s.star(g, x - 44, Y - 44, 7, 3, 7);
+          g.strokeStyle = s.c('#ffd24a'); g.lineWidth = 1.5; g.beginPath(); g.moveTo(x - 52, Y - 44 + i); g.lineTo(90, Y - 40 + i * 4); g.stroke(); } break; }
+      case 'busmob': { g.fillStyle = s.c('#c0262d'); g.fillRect(196, Y - 64, 120, 56); g.fillStyle = s.c('#bfe3ff'); for (let x = 202; x < 310; x += 22) g.fillRect(x, Y - 58, 16, 18); g.fillStyle = s.c('#1b1b1e'); for (const x of [218, 292]) { g.beginPath(); g.arc(x, Y - 6, 9, 0, 7); g.fill(); }
+        const Cs = [{ shirt: '#2a6fdb', pants: '#2b2b33', skin: '#c68642', cap: null }, { shirt: '#e0a21a', pants: '#3a3a44', skin: '#f1c9a5', cap: null }, { shirt: '#31d158', pants: '#23232a', skin: '#9a6033', cap: null }, { shirt: '#d62828', pants: '#2b2b33', skin: '#e0ac7e', cap: null }];
+        blood(110, Y + 4, 34); g.fillStyle = s.c(V.shirt || '#eee'); g.fillRect(96, Y - 14, 26, 10);
+        const L = [[58, Y - 30, 40, Y - 44], [150, Y - 30, 170, Y - 46], [70, Y - 6, 44, Y - 10], [140, Y - 6, 168, Y - 10]];
+        L.forEach(([x0, y0, x1, y1], i) => { g.strokeStyle = s.c(i < 2 ? (V.skin || '#c68642') : (V.pants || '#334')); g.lineWidth = 5; g.beginPath(); g.moveTo(x0 + (x1 > x0 ? 18 : -18) * 0.3, y0); g.lineTo(x1, y1); g.stroke(); });
+        s.person(g, 30, Y, 56, 'flex', Cs[0]); s.person(g, 180, Y, 56, 'flex', Cs[1], 0, -1); s.person(g, 58, Y, 50, 'stand', Cs[2]); s.person(g, 158, Y, 50, 'stand', Cs[3], 0, -1); break; }
       case 'tristian': g.fillStyle = s.c('#8a9098'); g.fillRect(84, Y - 82, 8, 82); s.person(g, 96, Y, 60, 'stand', V); g.strokeStyle = s.c('#c8a26a'); g.lineWidth = 3; for (const y of [-46, -30, -16]) { g.beginPath(); g.moveTo(80, Y + y); g.lineTo(104, Y + y); g.stroke(); }
         blood(104, Y + 4, 22); g.strokeStyle = s.c('#2a2a2e'); g.lineWidth = 3; g.beginPath(); g.moveTo(222, Y - 22); g.lineTo(206, Y); g.moveTo(222, Y - 22); g.lineTo(238, Y); g.stroke(); g.fillStyle = s.c('#1f4fa8'); g.fillRect(208, Y - 36, 30, 16);
         g.fillStyle = s.c('#1b1b1e'); g.beginPath(); g.arc(210, Y - 42, 8, 0, 7); g.fill(); g.fillStyle = s.c('#fff'); for (const [x, y] of [[180, Y - 44], [150, Y - 50], [124, Y - 54]]) { g.beginPath(); g.arc(x, y, 3.5, 0, 7); g.fill(); }
@@ -5853,7 +5981,7 @@ const POWERS = {
 // ================= MORE KILLS =================
 // lasso, carfu, piano, cart, slam, tow, dumpster, boombox, revenge. They plug into STOMP: the exit sends the driver
 // into S.ph = <id> with S.st = 0 and a walking route in S.wps; endings2() runs them one frame at a time.
-const NEW_KILLS = ['lasso', 'carfu', 'piano', 'cart', 'slam', 'tow', 'dumpster', 'boombox', 'revenge', 'tristian'];
+const NEW_KILLS = ['lasso', 'carfu', 'piano', 'cart', 'slam', 'tow', 'dumpster', 'boombox', 'revenge', 'tristian', 'rolando'];
 Object.assign(STOMP, {
   init2(R, scene) {
     const prop = (g, mat) => { const n = new Node(g.build(R)); n.manual = true; n.visible = false; n.mat = mat || [0.35, 0.6, 0.1, 0]; scene.add(n); return n; };
@@ -5896,11 +6024,55 @@ Object.assign(STOMP, {
     for (const [x, z] of [[-0.07, -0.5], [0.07, -0.44], [0, -0.56], [0.08, -0.56]]) q.sphere(0.05, 8, 6, 0xf4f2ea, 0, m4trs(x, 1.63, z));
     q.box(0.14, 0.06, 0.02, 0xff3a2a, 4, m4trs(0, 0.82, 0.235));
     this.pm = prop(q, [0.45, 0.9, 0.35, 0]);
-    this.balls = []; for (let i = 0; i < 12; i++) { const g = new GB(); g.sphere(0.04, 10, 8, 0xf4f2ea, 0); g.box(0.084, 0.006, 0.012, 0xd02020, 0); this.balls.push(prop(g, [0.3, 0.5, 0.1, 0])); }
+    q = new GB(); q.sphere(0.04, 8, 6, 0x6a0606, 0, m4trs(0, 0, 0, 0, 0, 0, 1, 1, 0.2)); q.sphere(0.024, 8, 6, 0xa01010, 0, m4trs(0, 0, 0.004, 0, 0, 0, 1, 1, 0.25)); q.sphere(0.012, 6, 4, 0x2a0303, 0, m4trs(0.004, 0.003, 0.007, 0, 0, 0, 1, 1, 0.3)); this.weltGeo = q.build(R); // a bloody welt where a ball lands
+    this.balls = []; for (let i = 0; i < 56; i++) { const g = new GB(); g.sphere(0.04, 10, 8, 0xf4f2ea, 0); g.box(0.084, 0.006, 0.012, 0xd02020, 0); this.balls.push(prop(g, [0.3, 0.5, 0.1, 0])); }
+    // ---- Rolando's Special: plate carriers with a name patch, rifles for the whole crew, bullet holes ----
+    { const cv = document.createElement('canvas'); cv.width = 256; cv.height = 64; const g = cv.getContext('2d');
+      g.fillStyle = '#16180f'; g.fillRect(0, 0, 256, 64); g.strokeStyle = '#b9a97a'; g.lineWidth = 4; g.strokeRect(5, 5, 246, 54);
+      g.fillStyle = '#f2ead2'; g.font = 'bold 42px Impact, "Arial Black", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('ROLANDO', 128, 34);
+      this.patchTex = R.makeTexture(cv);
+      const w = 0.125, h = 0.031, z = 0.1625, y = 0.37;
+      this.patchGeo = R.makeGeo({ P: [-w, y + h, z, w, y + h, z, -w, y - h, z, w, y - h, z], N: [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], C: [0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0], S: [0, 0, 0, 0], I: [0, 2, 1, 1, 2, 3] }); }
+    { const v = new GB(), vc = 0x2f3527, pc2 = 0x3b4230; // plate carrier, built in the torso's frame (origin at the pelvis, +z = chest)
+      v.box(0.31, 0.31, 0.04, vc, 0, m4trs(0, 0.29, 0.14)); v.box(0.3, 0.3, 0.035, vc, 0, m4trs(0, 0.29, -0.135));
+      v.box(0.37, 0.13, 0.255, vc, 0, m4trs(0, 0.13, 0.005)); for (const sx of [-1, 1]) v.box(0.06, 0.03, 0.28, vc, 0, m4trs(sx * 0.1, 0.47, 0));
+      for (const px of [-0.085, 0, 0.085]) v.box(0.072, 0.1, 0.045, pc2, 0, m4trs(px, 0.2, 0.172));
+      this.vestGeo = v.build(R); }
+    { const a = new GB(), blk = 0x1b1b1e, wood = 0x7a4a22, mag = 0x5a2a14; // AK-47: origin at the pistol grip, barrel along +z
+      a.box(0.05, 0.08, 0.34, blk, 0, m4trs(0, 0.05, 0.1)); a.box(0.044, 0.03, 0.3, blk, 0, m4trs(0, 0.1, 0.09));
+      a.box(0.056, 0.06, 0.2, wood, 0, m4trs(0, 0.045, 0.36)); a.box(0.03, 0.022, 0.2, blk, 0, m4trs(0, 0.095, 0.36));
+      a.tube([0, 0.065, 0.26], [0, 0.065, 0.72], 0.011, blk, 0, 6); a.box(0.012, 0.05, 0.015, blk, 0, m4trs(0, 0.095, 0.66)); a.cyl(0.018, 0.018, 0.06, 8, blk, 0, m4trs(0, 0.065, 0.73, PI / 2, 0, 0));
+      a.box(0.035, 0.11, 0.045, wood, 0, m4trs(0, -0.04, 0.0, -0.3, 0, 0));
+      a.box(0.032, 0.15, 0.06, mag, 0, m4trs(0, -0.06, 0.15, 0.35, 0, 0)); a.box(0.032, 0.09, 0.055, mag, 0, m4trs(0, -0.155, 0.2, 0.7, 0, 0));
+      a.box(0.04, 0.085, 0.3, wood, 0, m4trs(0, 0.02, -0.19, 0.12, 0, 0)); a.box(0.045, 0.11, 0.02, blk, 0, m4trs(0, 0.005, -0.34, 0.12, 0, 0));
+      const akGeo = a.build(R), fl = new GB();
+      for (let i = 0; i < 3; i++) fl.box(0.05, 0.05, 0.55, 0xffb347, 4, m4trs(0, 0, 0.24, 0, 0, i * PI / 3)); fl.box(0.34, 0.03, 0.03, 0xffd27a, 4, m4trs(0, 0, 0.05)); fl.box(0.03, 0.34, 0.03, 0xffd27a, 4, m4trs(0, 0, 0.05));
+      const flg = fl.build(R);
+      this.rifles = []; for (let i = 0; i < 13; i++) { const n = new Node(akGeo); n.manual = true; n.visible = false; n.mat = [0.4, 0.8, 0.15, 0]; scene.add(n); const f = new Node(flg); f.manual = true; f.visible = false; f.castShadow = false; f.mat = [0, 0, 0, 1]; n.add(f); n.fl = f; n.flT = 0; this.rifles.push(n); } }
+    q = new GB(); q.sphere(0.024, 8, 6, 0x5c0707, 0, m4trs(0, 0, 0, 0, 0, 0, 1, 1, 0.22)); q.sphere(0.012, 8, 6, 0x0b0404, 0, m4trs(0, 0, 0.004, 0, 0, 0, 1, 1, 0.3)); this.holeGeo = q.build(R);
+    this.squad = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(i => { const r = new Rider(R, scene); r.setGear(this.tacGear(SKINS[(i * 2 + 1) % SKINS.length])); this.rolVest(r); r.setVisible(false); return r; });
+    this.vestProp = new Node(this.vestGeo); this.vestProp.manual = true; this.vestProp.visible = false; this.vestProp.mat = [0.35, 0.6, 0.08, 0]; scene.add(this.vestProp);
+    { const pn = new Node(this.patchGeo); pn.prog = 'decal'; pn.tex = this.patchTex; pn.castShadow = false; pn.mat = [0.3, 0.3, 0, 0]; this.vestProp.add(pn); }
+    q = new GB(); q.box(0.075, 0.1, 0.014, 0xf6f6f2, 0, m4trs(0, -0.045, 0)); q.box(0.08, 0.014, 0.016, 0x2f6fd8, 0, m4trs(0, 0.012, 0)); q.box(0.06, 0.045, 0.016, 0xffffff, 0, m4trs(0, -0.065, 0.001));
+    this.bag = prop(q, [0.5, 0.2, 0, 0]);
+    q = new GB(); q.box(0.024, 0.012, 1, 0xffffff, 4, m4trs(0, 0, 0.5)); this.coke = prop(q, [0.7, 0.1, 0, 0]); this.coke.castShadow = false; // a line along +z, scaled to length
+    q = new GB(); q.box(0.05, 0.016, 0.014, 0xffffff, 4, m4trs(0, -0.038, 0.104)); q.box(0.016, 0.014, 0.012, 0xffffff, 4, m4trs(0.02, -0.053, 0.101)); q.box(0.01, 0.01, 0.01, 0xffffff, 4, m4trs(-0.017, -0.05, 0.102)); this.noseGeo = q.build(R);
+    this.rtr = []; for (let i = 0; i < 18; i++) this.rtr.push({ n: COP.mkLine(0xffd24a), t: 0 });
     q = new GB(); q.box(0.12, 0.16, 0.05, 0x2a2a2e, 9); q.torus(0.06, 0.015, 4, 10, 0x2a2a2e, 9, m4trs(0, -0.11, 0)); this.hook = prop(q, [0.5, 0.9, 0.3, 0]);
   },
   // ---------- helpers ----------
   next(S) { S.st++; S.t = 0; },
+  // walking from anywhere to the driver's door: around the car's corners, never through it
+  doorPath(car, from) {
+    const info = car.node.info, l = WRECK.toLocal(car, from), hw = info.W / 2 + 0.7, zr = -info.L / 2 - 0.55, zf = info.L / 2 + 0.55, door = [info.W / 2 + 0.6, 0, info.seat.z + 0.15], pts = [];
+    if (l[0] < info.W / 2 + 0.25) { // not already alongside the driver's side
+      const zEnd = l[2] < info.seat.z ? zr : zf; // go round whichever end is nearer
+      if (l[0] < -info.W / 2 - 0.1 && l[2] > zr + 0.3 && l[2] < zf - 0.3) pts.push([-hw, 0, zEnd]); // on the far side: along it to the corner first
+      pts.push([hw, 0, zEnd]);
+    }
+    pts.push(door);
+    return pts.map(q => { const w = WRECK.toWorld(car, q); return [w[0], 0, w[2]]; });
+  },
   goTo(S, tg, dt, sp, opts) { const g = S.wps && S.wps.length ? S.wps[0] : tg; if (this.walkTo(S, g, dt, sp, Object.assign({ persist: S.t < 10 }, opts || {}))) { if (S.wps && S.wps.length) { S.wps.shift(); return false; } return true; } return false; },
   // place the (limp) body: joint -> world target, blended in by k
   setBody(T, k) { const V = game.verlet, I = game.ragIdx; for (const j in T) { const q = V.P[I[j]]; if (!q) continue; const p = vLerp(q.p, T[j], k); vCopy(p, q.p); vCopy(p, q.o); } },
@@ -5914,6 +6086,205 @@ Object.assign(STOMP, {
     const V = game.verlet, I = game.ragIdx; let pulled = 0;
     for (const j of joints) { const q = V.P[I[j]]; if (!q) continue; const d = vSub(q.p, anchor), l = vLen(d); if (l > len) { const c = (l - len) / l; q.p[0] -= d[0] * c; q.p[1] -= d[1] * c; q.p[2] -= d[2] * c; q.o[0] -= d[0] * c * 0.55; q.o[1] -= d[1] * c * 0.55; q.o[2] -= d[2] * c * 0.55; pulled = Math.max(pulled, l - len); } }
     return pulled;
+  },
+  // ---------- LAST STOP: hit by a bus, the passengers get off, stomp you, then pull you apart ----------
+  busMob(S, car, ch, dt) {
+    const V = game.verlet, I = game.ragIdx, up = [0, 1, 0], t = S.t, info = car.node.info;
+    if (!this.busR) this.busR = [0, 1, 2, 3, 4, 5].map(() => new Rider(this.R, this.scene));
+    if (!S.mob) { // who's on board, and where the door is (front, kerb side)
+      const door = WRECK.toWorld(car, [-(info.W / 2 + 0.45), 0, info.L / 2 - 1.4]), out = vNorm(vSub(door, WRECK.toWorld(car, [0, 0, info.L / 2 - 1.4]))); door[1] = 0; out[1] = 0;
+      S.mob = this.busR.map((r, i) => { r.setGear(this.gear({ shirt: pick(DRIVER_SHIRTS), skin: pick(SKINS), hair: pick(HAIR) })); r.setVisible(false);
+        return { r, on: false, at: 0.5 + i * 0.32, pos: vCopy(door), yaw: Math.atan2(out[0], out[2]), ph2: rand(0, 3), wps: [vAddS(door, out, 1.4)], hit: false, ang: 0, grab: null }; });
+      S.door = door; S.dOut = out; S.st = 0;
+    }
+    const M = S.mob, pel = V.P[I.pelvis].p, fix = (f, yw, d, p) => { S.cam = 'fix'; S.fixF = f; S.fixY = yw; S.fixD = d; S.fixP = p; };
+    const sideYaw = (() => { const o = [Math.sign(3.5 - ch[0]) || 1, 0, 0.35]; return Math.atan2(o[0], -o[2]); })();
+    const walk = (m, tg, sp) => { const d = vSub(tg, m.pos); d[1] = 0; const dl = vLen(d); if (dl < 0.08) return true; const st = Math.min(dl, sp * dt); m.pos[0] += d[0] / dl * st; m.pos[2] += d[2] / dl * st; m.yaw = turnTo(m.yaw, Math.atan2(d[0], d[2]), 10 * dt); m.ph2 += dt * sp * 2.6; this.pose({ npc: m.r, x: m.pos[0], z: m.pos[2], yaw: m.yaw, walk: Math.min(1.8, sp / 2.5), ph: m.ph2 }); return false; };
+    const done = d => { if (!S.done && t > d) { S.done = true; $('skiphint').classList.add('hidden'); } };
+    if (S.st === 0) { // doors hiss open, everybody piles out and surrounds you
+      if (t > 0.3 && !S.hiss) { S.hiss = true; AUD.poof(); }
+      { const ax = M.filter(m => m.on), cz = ax.length ? ax.reduce((a, m) => a + m.pos[2], 0) / ax.length : S.door[2], sep = Math.abs(cz - ch[2]) + Math.abs(S.door[2] - ch[2]) * 0.3; fix([lerp(S.door[0], ch[0], 0.5), 1.0, lerp(cz, ch[2], 0.5)], sideYaw, clamp(sep * 0.75 + 4, 6, 15), 0.3); } // keep the bus, the crowd and you in frame
+      let all = true;
+      M.forEach((m, i) => {
+        if (!m.on) { if (t < m.at) { all = false; return; } m.on = true; m.r.setVisible(true); }
+        const a = Math.atan2(S.door[0] - ch[0], S.door[2] - ch[2]) + (i - 2.5) * (TAU / 6.4), slot = [ch[0] + Math.sin(a) * 0.72, 0, ch[2] + Math.cos(a) * 0.72];
+        if (m.wps.length) { if (walk(m, m.wps[0], 5)) m.wps.shift(); all = false; return; }
+        if (!walk(m, slot, 6.5)) all = false; else { m.yaw = turnTo(m.yaw, Math.atan2(ch[0] - m.pos[0], ch[2] - m.pos[2]), 10 * dt); this.pose({ npc: m.r, x: m.pos[0], z: m.pos[2], yaw: m.yaw }); }
+      });
+      if ((all && t > 1.2) || t > 10) { S.st = 1; S.t = 0; }
+      return;
+    }
+    if (S.st === 1) { // everybody stomps
+      S.orb = (S.orb || sideYaw) + dt * 0.35; fix([ch[0], 0.6, ch[2]], S.orb, 4.6, 0.45);
+      M.forEach((m, i) => {
+        const a = Math.atan2(m.pos[0] - ch[0], m.pos[2] - ch[2]), slot = [ch[0] + Math.sin(a) * 0.62, 0, ch[2] + Math.cos(a) * 0.62], d = vSub(slot, m.pos); d[1] = 0; const dl = vLen(d); if (dl > 0.12) { const st = Math.min(dl, 6 * dt); m.pos[0] += d[0] / dl * st; m.pos[2] += d[2] / dl * st; } // stay on the body
+        m.yaw = turnTo(m.yaw, Math.atan2(ch[0] - m.pos[0], ch[2] - m.pos[2]), 10 * dt);
+        const u = ((t + i * 0.13) % 0.4) / 0.4, lift = u < 0.45 ? sstep(0, 0.45, u) : u < 0.55 ? 1 - sstep(0.45, 0.55, u) : 0;
+        if (u >= 0.53 && !m.hit) { m.hit = true; if (t - (S.lastImp ?? -1) > 0.09) { S.lastImp = t; this.impact(ch); } if (Math.random() < 0.5) this.blood(ch, [0, 0, 0], 3); if (Math.random() < 0.2) this.splat(ch, rand(0.15, 0.3)); }
+        if (u < 0.5) m.hit = false;
+        this.pose({ npc: m.r, x: m.pos[0], z: m.pos[2], yaw: m.yaw, stomp: lift, target: ch });
+      });
+      if (t > 3.6) { S.st = 2; S.t = 0; // pick who grabs what: whoever's closest to each limb
+        const parts = ['head', 'haL', 'haR', 'ftL', 'ftR'], free = M.slice();
+        for (const j of parts) { const p = V.P[I[j]].p; free.sort((a, b) => vDist(a.pos, p) - vDist(b.pos, p)); const m = free.shift(); m.grab = j; }
+        game.popup('🫳 GRAB A LIMB', 'chip'); }
+      return;
+    }
+    // grab / pull / rip / show off
+    const pelP = vCopy(pel);
+    S.orb = (S.orb || sideYaw) + dt * (S.st === 3 ? 0.12 : 0.25); fix([pelP[0], 0.75, pelP[2]], S.orb, S.st >= 4 ? 6.2 : 5.2, 0.5);
+    let ready = true;
+    M.forEach(m => {
+      if (!m.grab) { m.yaw = turnTo(m.yaw, Math.atan2(pelP[0] - m.pos[0], pelP[2] - m.pos[2]), 6 * dt); this.pose({ npc: m.r, x: m.pos[0], z: m.pos[2], yaw: m.yaw, taunt: 1 + t }); return; }
+      const q = V.P[I[m.grab]];
+      if (!m.dir) { const d = vSub(q.p, pelP); d[1] = 0; m.dir = vLen(d) > 0.05 ? vNorm(d) : vNorm([rand(-1, 1), 0, rand(-1, 1)]); m.hand = vCopy(q.p); }
+      if (S.st === 2) { // walk to it, crouch, take hold (it lifts off the road)
+        const stand = vAddS([q.p[0], 0, q.p[2]], m.dir, 0.55);
+        if (!m.held) { if (!walk(m, stand, 3.5)) { ready = false; return; } m.held = true; m.hand = vCopy(q.p); AUD.thud(0.3); }
+        const F = vScl(m.dir, -1); m.yaw = turnTo(m.yaw, Math.atan2(F[0], F[2]), 10 * dt);
+        const k = sstep(0, 0.6, Math.min(1, t)); m.hand = vLerp(m.hand, [m.pos[0] + F[0] * 0.45, lerp(q.p[1], 0.75, k), m.pos[2] + F[2] * 0.45], Math.min(1, dt * 6));
+        this.pose({ npc: m.r, x: m.pos[0], z: m.pos[2], yaw: m.yaw, hip: lerp(0.62, 0.86, k), grab: m.hand, lean: 0.25 });
+        if (t < 0.9) ready = false;
+      } else if (S.st === 3) { // everybody leans back and PULLS
+        const F = vScl(m.dir, -1), str = sstep(0, 1.3, t); m.pos[0] += m.dir[0] * 0.32 * dt; m.pos[2] += m.dir[2] * 0.32 * dt; m.ph2 += dt * 2;
+        m.hand = [m.pos[0] + F[0] * 0.5, 0.78 + Math.sin(t * 30) * 0.01 * str, m.pos[2] + F[2] * 0.5];
+        this.pose({ npc: m.r, x: m.pos[0], z: m.pos[2], yaw: m.yaw, hip: 0.8, grab: m.hand, lean: -0.32 * str, walk: 0.4, ph: m.ph2 });
+      } else { // ripped clean off: stagger back, then wave it in the air
+        const F = vScl(m.dir, -1);
+        if (t < 0.5) { const k = 1 - t / 0.5; m.pos[0] += m.dir[0] * 3.2 * k * dt; m.pos[2] += m.dir[2] * 3.2 * k * dt; m.hand = [m.pos[0] + F[0] * 0.45, 0.85, m.pos[2] + F[2] * 0.45]; this.pose({ npc: m.r, x: m.pos[0], z: m.pos[2], yaw: m.yaw, hip: 0.86, grab: m.hand, lean: -0.35 * k }); }
+        else { const w = Math.sin(t * 9 + m.ph2) * 0.12; m.hand = [m.pos[0] + F[0] * 0.15, 2.05 + w, m.pos[2] + F[2] * 0.15]; this.pose({ npc: m.r, x: m.pos[0], z: m.pos[2], yaw: m.yaw, grab: m.hand }); }
+      }
+      vCopy(m.hand, q.p); vCopy(m.hand, q.o); // the limb goes where his hands go
+    });
+    if (S.st === 2 && ready) { S.st = 3; S.t = 0; game.popup('PULL!', 'bad'); AUD.shout(); }
+    if (S.st === 3) {
+      game.cam.shake = Math.max(game.cam.shake, 0.08 + 0.2 * sstep(0, 1.3, t));
+      if (Math.random() < 0.3) AUD.thwack && t > 0.6 && Math.random() < 0.2 && AUD.thwack();
+      if (t > 1.45) { // RIIIP
+        S.st = 4; S.t = 0; this.gib(S, pelP); S.snapNow = true; AUD.crunch(); AUD.carImpact(16, 'body'); game.cam.shake = Math.max(game.cam.shake, 0.9); game.flash = Math.max(game.flash || 0, 0.25); game.popup('🩸 TORN APART', 'bad');
+        for (const m of M) if (m.grab) { const q = V.P[I[m.grab]]; for (let i = 0; i < 10; i++) PARTS.spawn(3, q.p, [rand(-3, 3), rand(1, 4), rand(-3, 3)], rand(0.5, 0.9), rand(0.05, 0.1), [0.55, 0.02, 0.02, 0.95]); }
+      }
+    }
+    if (S.st === 4) done(3.2);
+  },
+  // ---------- Rolando's Special helpers ----------
+  tacGear(skin, faceTex) {
+    const g = { helmet: Object.assign({}, gearItem('helmet', 'h_camocap'), { c1: 0x23271c }), top: Object.assign({}, gearItem('top', 't_flannel'), { c1: 0x4a5236, c2: 0x4a5236 }),
+      pants: Object.assign({}, gearItem('pants', 'p_camo'), { c1: 0x3d4430, c2: 0x3d4430 }), shoes: Object.assign({}, gearItem('shoes', 's_boot'), { c1: 0x1d1b17, c2: 0x2a2a2e }), gloves: Object.assign({}, GEAR.gloves[0]), skin };
+    if (faceTex) g.faceTex = faceTex; return g;
+  },
+  rolVest(r) { const t = r.nodes.torso; if (!t) return; const v = new Node(this.vestGeo); v.mat = [0.35, 0.6, 0.08, 0]; t.add(v); const pn = new Node(this.patchGeo); pn.prog = 'decal'; pn.tex = this.patchTex; pn.castShadow = false; pn.mat = [0.3, 0.3, 0, 0]; t.add(pn); },
+  rolRifle(i, rider) { const rf = this.rifles[i], z = this.aimDir, x0 = vNorm(vCross([0, 1, 0], z)), y = vNorm(vCross(z, x0)), x = vCross(y, z); m4basis(rf.local, x, y, z, rider.J.haR); rf.visible = true; },
+  // your body: standing (arms at your sides) -> on your knees -> face down, facing the firing line; plus the flinches from every hit
+  ROL_STAND: { head: [0.03, 0, 1.70], neck: [0, 0, 1.52], shL: [0, 0.19, 1.46], shR: [0, -0.19, 1.46], elL: [-0.01, 0.24, 1.17], elR: [-0.01, -0.24, 1.17], haL: [0.03, 0.25, 0.9], haR: [0.03, -0.25, 0.9],
+    pelvis: [0, 0, 0.98], hiL: [0, 0.11, 0.95], hiR: [0, -0.11, 0.95], knL: [0.03, 0.12, 0.52], knR: [0.03, -0.12, 0.52], ftL: [0, 0.13, 0.08], ftR: [0, -0.13, 0.08] },
+  ROL_KNEEL: { head: [0.14, 0, 1.13], neck: [0.1, 0, 0.97], shL: [0.08, 0.19, 0.91], shR: [0.08, -0.19, 0.91], elL: [0.1, 0.25, 0.63], elR: [0.1, -0.25, 0.63], haL: [0.16, 0.24, 0.37], haR: [0.16, -0.24, 0.37],
+    pelvis: [0, 0, 0.45], hiL: [0, 0.11, 0.43], hiR: [0, -0.11, 0.43], knL: [0.3, 0.12, 0.07], knR: [0.3, -0.12, 0.07], ftL: [-0.12, 0.13, 0.07], ftR: [-0.12, -0.13, 0.07] },
+  ROL_FACE: { head: [1.34, 0, 0.1], neck: [1.15, 0, 0.12], shL: [1.09, 0.19, 0.12], shR: [1.09, -0.19, 0.12], elL: [0.88, 0.31, 0.07], elR: [0.88, -0.31, 0.07], haL: [0.64, 0.3, 0.05], haR: [0.64, -0.3, 0.05],
+    pelvis: [0.63, 0, 0.16], hiL: [0.62, 0.11, 0.15], hiR: [0.62, -0.11, 0.15], knL: [0.22, 0.12, 0.07], knR: [0.22, -0.12, 0.07], ftL: [-0.2, 0.13, 0.08], ftR: [-0.2, -0.13, 0.08] },
+  rolBody(Rl, k1, k2, shake) {
+    const pf = Rl.pf, l = vCross([0, 1, 0], pf), gy = groundH(Rl.pc[0]), o = {};
+    for (const j in this.ROL_STAND) {
+      const a = this.ROL_STAND[j], b = this.ROL_KNEEL[j], c = this.ROL_FACE[j], K1 = typeof k1 === 'function' ? k1(j) : k1, K2 = typeof k2 === 'function' ? k2(j) : k2, d = [0, 1, 2].map(i => lerp(lerp(a[i], b[i], K1), c[i], K2)), off = Rl.off[j] || [0, 0, 0], sh = shake && j !== 'ftL' && j !== 'ftR' ? shake : 0;
+      o[j] = [Rl.pc[0] + pf[0] * d[0] + l[0] * d[1] + off[0] + rand(-sh, sh), gy + d[2] + off[1] + rand(-sh, sh) * 0.5, Rl.pc[2] + pf[2] * d[0] + l[2] * d[1] + off[2] + rand(-sh, sh)];
+    }
+    return o;
+  },
+  rolVans(S, g) { // three white vans come flying in: g 0 from his car's side (the way he came), g 1 from behind you
+    const Rl = S.rol, info = game.world.carGeos.van, pf = g ? vScl(Rl.pf, -1) : Rl.pf, ld = g ? Rl.ld2 : Rl.ld, xc = clamp(Rl.lc, -0.2, 7.2);
+    [-3.3, 0, 3.3].forEach((dx, i) => {
+      const n = carNode(info, false); n.setPaint(0xf1f1ee, 0xf1f1ee, null); n.p2 = n.p0.slice();
+      const x = xc + dx; let pd = ld + 5.4 + (i === 1 ? 1.4 : 0); // park behind the line; if his car's in this lane, pull up behind it instead of driving through it
+      for (let d = pd; d < pd + 40; d += 0.5) { if (Rl.inCar([x, 0, Rl.pc[2] + pf[2] * d], 3.0)) pd = d + 0.5; else if (d > pd + 1) break; }
+      const tz = Rl.pc[2] + pf[2] * pd, z0 = tz + pf[2] * (36 + i * 6);
+      const v = { node: n, x, z: z0, tz, v: 30, yawS: pf[2] > 0 ? PI : 0, t: 0, i, g, dir: pf, parked: false };
+      n.pos = [x, 0, z0]; n.quat = qAxis([0, 1, 0], v.yawS); this.scene.add(n); Rl.vans.push(v);
+    });
+    if (!g) AUD.horn(true); else setTimeout(() => AUD.horn(true), 400);
+  },
+  rolTick(S, ch, dt) {
+    const Rl = S.rol, pf = Rl.pf;
+    for (const v of Rl.vans) {
+      if (v.parked) continue; v.t += dt; const n = v.node, d = v.tz - v.z;
+      v.v = Math.max(0, Math.min(v.v, Math.abs(d) * 3.6)); v.z += Math.sign(d) * v.v * dt; n.pos[2] = v.z; n.quat = qAxis([0, 1, 0], v.yawS + Math.sin(v.t * 8) * 0.03 * Math.min(1, v.v / 10));
+      if (Math.abs(d) < 10 && !v.skid) { v.skid = true; if (v.i !== 1) AUD.screech(); } if (v.skid && v.v > 2) smoke([v.x, 0.1, v.z - Math.sign(d) * 2], 1, [0.4, 0.4, 0.42, 0.35]);
+      if (Math.abs(d) < 0.12 || v.v < 0.05) { // parked: two of the crew jump out of each van, rifles in hand
+        v.parked = true; AUD.doorOpen(); const slots = (v.g ? [[0, 1], [2, 3], [4, 5]] : [[0, 1], [2, 4], [5, 6]])[v.i];
+        for (let k = 0; k < 2; k++) { const r = this.squad[v.g * 6 + v.i * 2 + k], side = k ? -1 : 1; r.setVisible(true);
+          Rl.men.push({ r, g: v.g, dir: v.dir, ri: (v.g ? 7 : 0) + v.i * 2 + k, slot: slots[k], pos: [v.x + side * (n.info.W / 2 + 0.55), 0, v.z - v.dir[2] * (k ? 0.5 : -0.3)], yaw: v.yawS, ph: 'run', ph2: rand(0, 3), kick: 0, nx: 0, jit: [rand(-0.12, 0.12), rand(-0.1, 0.15), rand(-0.12, 0.12)], wait: k * 0.3 }); }
+      }
+    }
+    const aimK = Rl.aimK != null ? Rl.aimK : 0.15;
+    for (const m of Rl.men) {
+      m.kick = Math.max(0, m.kick - dt * 12);
+      if (m.wait > 0) { m.wait -= dt; this.pose({ npc: m.r, x: m.pos[0], z: m.pos[2], yaw: m.yaw }); continue; }
+      const tg = m.g ? [Rl.lc + (m.slot - 2.5) * 0.95, 0, Rl.lz2] : [Rl.lc + (m.slot - 3) * 0.95, 0, Rl.lz], tgt = vAdd(ch, m.jit);
+      if (m.ph === 'run') {
+        const d = vSub(tg, m.pos); d[1] = 0; const dl = vLen(d);
+        if (dl < 0.08) m.ph = 'line'; else { const st = Math.min(dl, 5 * dt); m.pos[0] += d[0] / dl * st; m.pos[2] += d[2] / dl * st; m.yaw = turnTo(m.yaw, Math.atan2(d[0], d[2]), 10 * dt); m.ph2 += dt * 12; }
+        this.pose({ npc: m.r, x: m.pos[0], z: m.pos[2], yaw: m.yaw, walk: 1.7, ph: m.ph2, aim: 0.1, target: tgt }); this.rolRifle(m.ri, m.r); continue;
+      }
+      m.yaw = turnTo(m.yaw, Math.atan2(ch[0] - m.pos[0], ch[2] - m.pos[2]), 8 * dt);
+      this.pose({ npc: m.r, x: m.pos[0], z: m.pos[2], yaw: m.yaw, aim: aimK, target: tgt, kick: m.kick }); this.rolRifle(m.ri, m.r);
+    }
+    if (Rl.firing) { // everybody on the line, full auto
+      const shooters = Rl.men.filter(m => m.ph === 'line'); shooters.push(Rl.boss);
+      for (const sh of shooters) { sh.nx -= dt; while (sh.nx <= 0) { this.rolFire(S, sh); sh.nx += rand(0.08, 0.12); } }
+    }
+    for (const r of this.rifles) if (r.fl.visible && (r.flT -= dt) <= 0) r.fl.visible = false;
+    for (const tr of this.rtr) if (tr.t > 0 && (tr.t -= dt) <= 0) tr.n.visible = false;
+    for (const j in Rl.off) { const o = Rl.off[j], k = Math.exp(-10 * dt); o[0] *= k; o[1] *= k; o[2] *= k; }
+  },
+  // one round from one rifle: muzzle flash, brass, tracer, and (usually) a hit
+  rolFire(S, sh) {
+    const Rl = S.rol, r = this.rifles[sh.ri], L = r.local, mz = m4pt(L, [0, 0.065, 0.76]), d = vNorm([L[8], L[9], L[10]]), rg = vNorm([L[0], L[1], L[2]]);
+    sh.kick = 1; r.fl.visible = true; r.flT = 0.06; const sc = rand(0.8, 1.4); m4mul(r.fl.local, m4trs(0, 0.065, 0.78, 0, 0, rand(0, PI)), m4trs(0, 0, 0, 0, 0, 0, sc, sc, sc * rand(0.8, 1.5)));
+    PARTS.spawn(2, m4pt(L, [0.03, 0.1, 0.12]), [rg[0] * 2.5 + rand(-0.5, 0.5), rand(2, 3.5), rg[2] * 2.5 + rand(-0.5, 0.5)], rand(0.6, 0.9), 0.035, [0.95, 0.72, 0.25, 1]); // brass
+    PARTS.spawn(2, mz, [d[0] * 3 + rand(-1, 1), rand(-0.5, 1), d[2] * 3 + rand(-1, 1)], 0.06, rand(0.09, 0.15), [1, 0.75, 0.3, 1]);
+    const now = performance.now(); if (now - (Rl.lastB || 0) > 24) { Rl.lastB = now; AUD.burst(); }
+    game.flash = Math.max(game.flash || 0, 0.05); game.cam.shake = Math.max(game.cam.shake, 0.1);
+    let hp;
+    if (Math.random() < 0.1) { // a miss kicks up the road just past you
+      const dir = sh.dir || Rl.pf, dd = rand(1, 3.2); hp = [Rl.pc[0] - dir[0] * dd + rand(-1.5, 1.5), groundH(Rl.pc[0]) + 0.02, Rl.pc[2] - dir[2] * dd];
+      sparks(hp, [0, 0, 0], 2, 1.5); PARTS.spawn(1, hp, [rand(-0.5, 0.5), rand(0.4, 1), rand(-0.5, 0.5)], 0.5, rand(0.12, 0.2), [0.55, 0.52, 0.5, 0.4]);
+    } else hp = this.rolHit(S, mz);
+    const sd = vNorm(vSub(hp, mz)), tr = this.rtr.find(q => q.t <= 0) || this.rtr[(Rl.tr = (Rl.tr || 0) + 1) % this.rtr.length];
+    COP.drawLine(tr.n, mz, sd, vDist(mz, hp) + 0.3, 0.025); tr.n.visible = true; tr.t = 0.05;
+  },
+  // a round hits you: a bullet hole on whatever it hit, that part jerks back, blood out the back
+  rolHit(S, from) {
+    const Rl = S.rol, Rn = game.rider.nodes, r = Math.random();
+    const W = [['torso', 0.5], ['pelvis', 0.09], ['thL', 0.08], ['thR', 0.08], ['upL', 0.06], ['upR', 0.06], ['shL', 0.04], ['shR', 0.04], ['head', 0.05]];
+    let acc = 0, part = 'torso'; for (const [k, w] of W) { acc += w; if (r < acc) { part = k; break; } }
+    const back = vDot(vSub(Rl.pc, from), Rl.pf) > 0; // fired from behind you -> the hole goes in your back
+    const lp = { torso: [rand(-0.12, 0.12), rand(0.15, 0.43), 0.163], pelvis: [rand(-0.11, 0.11), rand(-0.05, 0.05), 0.107], thL: [rand(-0.03, 0.03), rand(0.08, 0.36), 0.08], thR: [rand(-0.03, 0.03), rand(0.08, 0.36), 0.08],
+      upL: [0, rand(0.05, 0.24), 0.056], upR: [0, rand(0.05, 0.24), 0.056], shL: [0, rand(0.08, 0.34), 0.064], shR: [0, rand(0.08, 0.34), 0.064], head: [rand(-0.05, 0.05), rand(-0.02, 0.06), 0.1] }[part];
+    if (back) lp[2] = part === 'torso' ? -0.128 : -lp[2];
+    const n = Rn[part]; if (!n) return vCopy(Rl.pc);
+    const hp = m4pt(n.local, lp);
+    if (part !== 'head' && Rl.holes < 64) { Rl.holes++; const h = new Node(this.holeGeo); h.castShadow = false; h.mat = [0.5, 0.5, 0.05, 0]; h.pos = [lp[0], lp[1], lp[2] + (back ? -0.002 : 0.002)]; h.quat = back ? qAxis([0, 1, 0], PI) : qAxis([0, 0, 1], rand(0, TAU)); n.add(h); (S.weltN = S.weltN || []).push([n, h]); }
+    const sd = vNorm(vSub(hp, from)), J = { torso: [['neck', 1], ['shL', 0.8], ['shR', 0.8], ['head', 0.9], ['pelvis', 0.25]], pelvis: [['pelvis', 1], ['hiL', 0.9], ['hiR', 0.9], ['neck', 0.3]], thL: [['knL', 1], ['hiL', 0.4]], thR: [['knR', 1], ['hiR', 0.4]],
+      upL: [['elL', 1], ['haL', 0.9], ['shL', 0.3]], upR: [['elR', 1], ['haR', 0.9], ['shR', 0.3]], shL: [['knL', 0.6], ['ftL', 0.15]], shR: [['knR', 0.6], ['ftR', 0.15]], head: [['head', 1.3], ['neck', 0.6]] }[part];
+    const push = vAdd(vScl(sd, 0.075), [rand(-0.035, 0.035), rand(-0.01, 0.03), rand(-0.035, 0.035)]);
+    for (const [j, w] of J) { const o = Rl.off[j] || (Rl.off[j] = [0, 0, 0]); vAddS(o, push, w, o); const l = vLen(o); if (l > 0.2) vScl(o, 0.2 / l, o); }
+    for (let i = 0; i < 3; i++) PARTS.spawn(3, hp, [sd[0] * rand(1, 3.5) + rand(-1, 1), rand(0.4, 2.2), sd[2] * rand(1, 3.5) + rand(-1, 1)], rand(0.4, 0.7), rand(0.04, 0.08), [0.55, 0.02, 0.02, 0.95]);
+    PARTS.spawn(3, hp, [-sd[0] * rand(0.4, 1.2) + rand(-0.5, 0.5), rand(0.2, 1), -sd[2] * rand(0.4, 1.2)], 0.4, 0.05, [0.6, 0.03, 0.03, 0.95]);
+    if (Math.random() < 0.18) this.splat([hp[0] + sd[0] * rand(0.3, 1.2), 0, hp[2] + sd[2] * rand(0.3, 1.2)], rand(0.1, 0.25));
+    const now = performance.now(); if (now - (Rl.lastT || 0) > 45) { Rl.lastT = now; AUD.thwack(); }
+    return hp;
+  },
+  say(text, lang, pitch, rate) { // a spoken line through the browser's voice (when it has one and sound is on)
+    try { if (!window.speechSynthesis || !window.SpeechSynthesisUtterance || !AUD.ok || !(AUD.vol > 0.02) || !(AUD.sfxVol > 0.02)) return false; const u = new SpeechSynthesisUtterance(text); u.lang = lang;
+      const vs = speechSynthesis.getVoices(), v = vs.find(x => x.lang && x.lang.toLowerCase().startsWith(lang.toLowerCase())) || vs.find(x => x.lang && x.lang.slice(0, 2) === lang.slice(0, 2)); if (v) u.voice = v;
+      u.pitch = pitch; u.rate = rate; u.volume = Math.min(1, AUD.vol * AUD.sfxVol * 1.3); speechSynthesis.cancel(); speechSynthesis.speak(u); return true; } catch (e) { return false; }
+  },
+  nosePowder(N) { const h = N.nodes && N.nodes.head; if (!h || h.powder) return; const n = new Node(this.noseGeo); n.mat = [0.7, 0.1, 0, 0]; n.castShadow = false; h.add(n); h.powder = n; },
+  // the commander's shout: a real voice where the browser has one, synthesized otherwise, plus a big low hit
+  shoutFire() {
+    let spoke = false;
+    try { if (window.speechSynthesis && window.SpeechSynthesisUtterance && AUD.ok && AUD.vol > 0.02 && AUD.sfxVol > 0.02) { const u = new SpeechSynthesisUtterance('¡Fuego!'); u.lang = 'es-MX'; try { const vs = speechSynthesis.getVoices(), es = vs.find(v => /^es[-_]MX/i.test(v.lang)) || vs.find(v => /^es/i.test(v.lang)); if (es) u.voice = es; } catch (e) { } u.rate = 1.1; u.pitch = 0.5; u.volume = Math.min(1, AUD.vol * AUD.sfxVol * 1.3); speechSynthesis.cancel(); speechSynthesis.speak(u); spoke = true; } } catch (e) { }
+    if (!spoke) AUD.shout();
+    AUD.thud(1); setTimeout(() => AUD.thud(0.8), 90);
   },
   // ---------- the kills ----------
   endings2(S, car, ch, dt, face) {
@@ -5935,7 +6306,7 @@ Object.assign(STOMP, {
       }
       if (S.st === 2) { // walk the rope back and tie it to the back bumper
         const tie = WRECK.toWorld(car, [0, 0, -info.L / 2 - 0.6]); this.ropeLine(0, N.J.haR, ch); this.tether(N.J.haR, Math.max(S.rl || 99, 2), ['neck', 'shL', 'shR']);
-        if (this.goTo(S, [tie[0], 0, tie[2]], dt, 7)) { AUD.metal ? AUD.metal(0.6) : AUD.thud(1); this.next(S); S.wps = [WRECK.toWorld(car, [info.W / 2 + 0.6, 0, info.seat.z + 0.15])].map(w => [w[0], 0, w[2]]); }
+        if (this.goTo(S, [tie[0], 0, tie[2]], dt, 7)) { AUD.metal ? AUD.metal(0.6) : AUD.thud(1); this.next(S); S.wps = this.doorPath(car, S.pos); }
         return true;
       }
       const anchor = WRECK.toWorld(car, [0, 0.45, -info.L / 2 - 0.05]); this.ropeLine(0, anchor, ch);
@@ -6125,10 +6496,13 @@ Object.assign(STOMP, {
         AUD.thud(1); game.cam.shake = 0.7; } return true; }
       const pc = S.pc, pf = S.pf, sx = S.sx, gy = groundH(pc[0]);
       // you, standing tied to the pole: arms pulled round behind it, chin up
-      const stand = slump => { const L = { head: [0.13 + slump * 0.16, 0, 1.69 - slump * 0.13], neck: [0.16, 0, 1.52], shL: [0.15, 0.19, 1.46], shR: [0.15, -0.19, 1.46], elL: [-0.04, 0.25, 1.21], elR: [-0.04, -0.25, 1.21],
-          haL: [-0.15, 0.06, 1.05], haR: [-0.15, -0.06, 1.05], pelvis: [0.17, 0, 0.98], hiL: [0.17, 0.11, 0.95], hiR: [0.17, -0.11, 0.95], knL: [0.2 + slump * 0.05, 0.12, 0.52], knR: [0.2 + slump * 0.05, -0.12, 0.52], ftL: [0.2, 0.13, 0.08], ftR: [0.2, -0.13, 0.08] };
-        const l = vCross([0, 1, 0], pf), o = {}; for (const j in L) { const d = L[j], off = S.off[j] || [0, 0, 0]; o[j] = [pc[0] + pf[0] * d[0] + l[0] * d[1] + off[0], gy + d[2] + off[1], pc[2] + pf[2] * d[0] + l[2] * d[1] + off[2]]; } return o; };
-      const bands = k => { const R = lerp(0.95, 0.27, k); [1.38, 0.98, 0.55].forEach((y, i) => { const b = this.bands[i]; b.visible = k > 0; m4basis(b.local, [R, 0, 0], [0, 0.32, 0], [0, 0, R], vAdd([pc[0] + pf[0] * 0.06, gy + y, pc[2] + pf[2] * 0.06], [0, 0, 0])); }); };
+      const stand = slump => { const L = { head: [0.2 + slump * 0.2, 0, 1.69 - slump * 0.24], neck: [0.22 + slump * 0.06, 0, 1.52 - slump * 0.06], shL: [0.21, 0.19, 1.46], shR: [0.21, -0.19, 1.46], elL: [-0.04, 0.25, 1.21], elR: [-0.04, -0.25, 1.21],
+          haL: [-0.15, 0.06, 1.05], haR: [-0.15, -0.06, 1.05], pelvis: [0.22, 0, 0.98], hiL: [0.22, 0.11, 0.95], hiR: [0.22, -0.11, 0.95], knL: [0.24 + slump * 0.05, 0.12, 0.52], knR: [0.24 + slump * 0.05, -0.12, 0.52], ftL: [0.23, 0.13, 0.08], ftR: [0.23, -0.13, 0.08] };
+        const l = vCross([0, 1, 0], pf), o = {}; for (const j in L) { const d = L[j], off = S.off[j] || [0, 0, 0]; o[j] = [pc[0] + pf[0] * d[0] + l[0] * d[1] + off[0], gy + d[2] + off[1], pc[2] + pf[2] * d[0] + l[2] * d[1] + off[2]];
+          // never through the pole: the torso, head and legs can be knocked back against it, not into it
+          const mf = { head: 0.2, neck: 0.21, shL: 0.2, shR: 0.2, pelvis: 0.21, hiL: 0.2, hiR: 0.2, knL: 0.17, knR: 0.17, ftL: 0.15, ftR: 0.15 }[j];
+          if (mf) { const fw = (o[j][0] - pc[0]) * pf[0] + (o[j][2] - pc[2]) * pf[2]; if (fw < mf) { o[j][0] += pf[0] * (mf - fw); o[j][2] += pf[2] * (mf - fw); } } } return o; };
+      const bands = k => { const R = lerp(0.95, 0.3, k); [1.38, 0.98, 0.55].forEach((y, i) => { const b = this.bands[i]; b.visible = k > 0; m4basis(b.local, [R, 0, 0], [0, 0.32, 0], [0, 0, R], vAdd([pc[0] + pf[0] * 0.09, gy + y, pc[2] + pf[2] * 0.09], [0, 0, 0])); }); };
       const machine = () => { this.hold(this.pm, [S.pm[0], groundH(S.pm[0]), S.pm[2]], vScl(pf, -1)); };
       if (S.st === 1) { // the pole punches up out of the road, lifting you with it, and the ropes whip round
         const k = sstep(0, 0.9, t), py = lerp(-2.45, 0, k); this.pole.visible = true; m4basis(this.pole.local, [1, 0, 0], [0, 1, 0], [0, 0, 1], [pc[0], gy + py, pc[2]]);
@@ -6169,26 +6543,152 @@ Object.assign(STOMP, {
       for (const b of S.flying) {
         b.t += dt; const n = this.balls[b.i];
         if (!b.hit) { const k = Math.min(1, b.t / b.T); n.visible = true; const p = vLerp(b.a, b.b, k); m4basis(n.local, [1, 0, 0], [0, 1, 0], [0, 0, 1], p); b.p = p;
-          if (k >= 1) { b.hit = true; S.snapNow = S.shots > 6 || S.snapNow; const j = b.j, push = vAdd(vScl(pf, -0.13 * b.pow), [rand(-0.03, 0.03), rand(-0.02, 0.04), rand(-0.03, 0.03)]);
-            const add = (jj, w) => { const o = S.off[jj] || (S.off[jj] = [0, 0, 0]); vAddS(o, push, w, o); };
+          if (k >= 1) { b.hit = true; S.snapNow = S.shots > 6 || S.snapNow; const j = b.j, pk = 0.16 * clamp((S.iv || 0.4) / 0.25, 0.42, 1) * (j === 'head' ? 1.5 : 1), push = vAdd(vScl(pf, -pk * b.pow), [rand(-0.035, 0.035), rand(-0.02, 0.04), rand(-0.035, 0.035)]);
+            const add = (jj, w) => { const o = S.off[jj] || (S.off[jj] = [0, 0, 0]); vAddS(o, push, w, o); const l = vLen(o); if (l > 0.32) vScl(o, 0.32 / l, o); };
             add(j, 1); for (const [jj, w] of ({ head: [['neck', 0.5]], neck: [['head', 0.7], ['shL', 0.4], ['shR', 0.4]], pelvis: [['hiL', 0.8], ['hiR', 0.8], ['neck', 0.3]], shL: [['elL', 0.5], ['neck', 0.4]], shR: [['elR', 0.5], ['neck', 0.4]], knL: [['hiL', 0.3]], knR: [['hiR', 0.3]] }[j] || [])) add(jj, w);
-            AUD.thwack(); if (j === 'head') AUD.hit && AUD.hit(0.7); this.blood(b.b, pf, j === 'head' ? 10 : 5); if (Math.random() < 0.5) this.splat([pc[0] + pf[0] * 0.4, 0, pc[2] + pf[2] * 0.4], rand(0.15, 0.35));
+            const fast = (S.iv || 0.4) < 0.08; if (S.t - (S.lhT ?? -1) > 0.035) { S.lhT = S.t; AUD.thwack(); if (j === 'head' && !fast) AUD.hit && AUD.hit(0.7); } this.blood(b.b, pf, fast ? (j === 'head' ? 6 : 4) : j === 'head' ? 14 : 7);
+            for (let q = 0; q < (j === 'head' ? 5 : 2); q++) PARTS.spawn(3, b.b, [pf[0] * rand(1.5, 4) + rand(-1.5, 1.5), rand(0.5, 3), pf[2] * rand(1.5, 4) + rand(-1.5, 1.5)], rand(0.4, 0.8), rand(0.04, 0.09), [0.55, 0.02, 0.02, 0.95]); // spray out the back
+            if (j === 'head') { game.cam.shake = Math.max(game.cam.shake, fast ? 0.25 : 0.45); if (!fast || Math.random() < 0.3) AUD.crunch(); }
+            { const part = { head: 'head', neck: 'torso', pelvis: 'pelvis', shL: 'upL', shR: 'upR', knL: 'thL', knR: 'thR' }[j], nd = game.rider.nodes[part]; // the welts pile up on you
+              if (nd && (S.welts || 0) < 70) { S.welts = (S.welts || 0) + 1; const lp = { head: [rand(-0.06, 0.06), rand(-0.03, 0.07), 0.105], torso: [rand(-0.13, 0.13), rand(0.22, 0.46), 0.125], pelvis: [rand(-0.11, 0.11), rand(-0.04, 0.05), 0.108], upL: [0, rand(0.05, 0.22), 0.058], upR: [0, rand(0.05, 0.22), 0.058], thL: [0, rand(0.22, 0.4), 0.082], thR: [0, rand(0.22, 0.4), 0.082] }[part];
+                const h = new Node(this.weltGeo); h.castShadow = false; h.mat = [0.55, 0.3, 0.05, 0]; h.pos = lp; h.quat = qAxis([0, 0, 1], rand(0, TAU)); const sc = rand(0.8, 1.4); h.scl = [sc, sc, 1]; nd.add(h); S.weltN = S.weltN || []; S.weltN.push([nd, h]); } }
+            if (Math.random() < (fast ? 0.2 : 0.5)) this.splat([pc[0] + pf[0] * 0.4, 0, pc[2] + pf[2] * 0.4], rand(0.15, 0.35));
             b.v = [pf[0] * rand(2, 4) + sx[0] * rand(-2, 2), rand(1.5, 3.5), pf[2] * rand(2, 4) + rand(-1, 1)]; }
         } else if (b.t < b.T + 2.2) { b.v[1] -= 9.8 * dt; vAddS(b.p, b.v, dt, b.p); const g0 = groundH(b.p[0]) + 0.04; if (b.p[1] < g0) { b.p[1] = g0; b.v[1] = -b.v[1] * 0.45; b.v[0] *= 0.7; b.v[2] *= 0.7; } m4basis(n.local, [1, 0, 0], [0, 1, 0], [0, 0, 1], b.p); }
         else n.visible = false;
       }
       if (S.st === 4) { // rapid fire, getting faster
         S.nx -= dt;
-        if (S.nx <= 0 && t < 3.8) {
+        while (S.nx <= 0 && t < 5.3) { // starts slow, then winds up into an insane barrage (about 45 a second at the end)
           const T = ['head', 'neck', 'pelvis', 'shL', 'shR', 'knL', 'knR', 'head', 'neck', 'pelvis'], j = S.shots === 0 ? 'neck' : T[Math.floor(Math.random() * T.length)];
           const tgt = vCopy(V.P[I[j]].p), mz = this.pm.local, a = m4pt(mz, [0, 1.08, 0.3]);
-          const i = S.shots % this.balls.length; S.flying = S.flying.filter(b => b.i !== i); S.flying.push({ i, a, b: tgt, j, t: 0, T: vDist(a, tgt) / 42, pow: 1 + Math.min(1, t / 3) });
-          S.shots++; S.nx = Math.max(0.11, 0.42 - t * 0.1); AUD.thud(0.35); AUD.beep(180, 0.04); for (let q = 0; q < 4; q++) PARTS.spawn(1, a, [-pf[0] * rand(1, 2) + rand(-0.5, 0.5), rand(0.2, 0.8), -pf[2] * rand(1, 2)], 0.3, rand(0.08, 0.15), [0.9, 0.9, 0.9, 0.4]);
+          const i = S.shots % this.balls.length; S.flying = S.flying.filter(b => b.i !== i); S.flying.push({ i, a, b: tgt, j, t: 0, T: vDist(a, tgt) / (42 + 40 * sstep(0, 3, t)), pow: 1 + Math.min(1, t / 3) });
+          S.shots++; S.iv = Math.max(0.022, 0.42 * Math.exp(-1.25 * t)); S.nx += S.iv; if (t - (S.lsT ?? -1) > 0.03) { S.lsT = t; AUD.thud(0.35); AUD.beep(180 + Math.min(1, t / 3) * 120, 0.03); } if (S.iv < 0.06) game.cam.shake = Math.max(game.cam.shake, 0.18); for (let q = 0; q < (S.iv < 0.06 ? 1 : 4); q++) PARTS.spawn(1, a, [-pf[0] * rand(1, 2) + rand(-0.5, 0.5), rand(0.2, 0.8), -pf[2] * rand(1, 2)], 0.3, rand(0.08, 0.15), [0.9, 0.9, 0.9, 0.4]);
         }
-        if (t > 4.4) { this.next(S); game.popup('⚾ STRIKE OUT', 'bad'); }
+        if (t > 5.9) { this.next(S); game.popup('⚾ STRIKE OUT · ' + S.shots + ' HITS', 'bad'); }
         return true;
       }
-      S.slump = Math.min(1, (S.slump || 0) + dt * 1.5); fin(2.2); return true;
+      // the finisher: one last ball, straight to the face, then the head drops like a stone
+      if (!S.fin1) { S.fin1 = true; const i = S.shots % this.balls.length, a2 = m4pt(this.pm.local, [0, 1.08, 0.3]), tg = vCopy(V.P[I.head].p); S.flying = S.flying.filter(q => q.i !== i); S.flying.push({ i, a: a2, b: tg, j: 'head', t: 0, T: vDist(a2, tg) / 70, pow: 2.6 }); S.shots++; AUD.thud(0.8); }
+      const fk = clamp((t - 0.22) / 0.16, 0, 1); S.slump = fk * fk; if (fk > 0 && !S.dropped) { S.dropped = true; AUD.crunch(); game.cam.shake = Math.max(game.cam.shake, 0.7); this.blood(V.P[I.head].p, pf, 18); }
+      if (fk >= 1) { const bo = Math.max(0, 0.5 - (t - 0.38)) * Math.sin((t - 0.38) * 26) * 0.12; S.slump = 1 + bo; } // a little bounce at the bottom
+      fin(2.2); return true;
+    }
+
+    if (S.ph === 'rolando') { // ROLANDO'S SPECIAL: he calls in the crew, three white vans, they stand you up, suit you up, firing line
+      const V = game.verlet, I = game.ragIdx;
+      if (!S.rol) {
+        // everything happens on his car's side of you: the vans come in the way he came, the line forms there, and you get stood up facing it
+        const pc = [ch[0], 0, ch[2]], sg = Math.sign(car.z - ch[2]) || 1, pf = [0, 0, sg], sx = [Math.sign(3.5 - ch[0]) || 1, 0, 0], lc = clamp(ch[0], -5.2, 12.2);
+        const inCar = (p, m) => { const l = WRECK.toLocal(car, p), cinf = car.node.info; return Math.abs(l[0]) < cinf.W / 2 + m && Math.abs(l[2]) < cinf.L / 2 + m; };
+        let ld = 7.2; for (const d of [7.2, 6.4, 5.6, 8.2, 4.8, 9.4, 10.6, 12, 4.2]) { let ok = true; for (let k = 0; k < 7 && ok; k++) if (inCar([lc + (k - 3) * 0.95, 0, pc[2] + pf[2] * d], 0.7)) ok = false; if (ok) { ld = d; break; } } // a firing line that's clear of his car
+        S.rol = { pc, pf, sx, lc, ld, lz: pc[2] + pf[2] * ld, ld2: 7.2, lz2: pc[2] - pf[2] * 7.2, vans: [], men: [], off: {}, holes: 0, boss: { ri: 6, nx: 0, kick: 0, dir: pf }, inCar };
+        S.holdWas = this.maxHold; this.maxHold = Math.max(this.maxHold, 36000); // this one takes a while: don't cut it off
+      }
+      const Rl = S.rol, pc = Rl.pc, pf = Rl.pf, sx = Rl.sx, Bs = Rl.boss;
+      const at = (k, y) => [pc[0] + pf[0] * k, y, pc[2] + pf[2] * k];
+      const fix = (f, o, d, p) => { S.cam = 'fix'; S.fixF = f; const on = vNorm(o); S.fixY = Math.atan2(on[0], -on[2]); S.fixD = d; S.fixP = p; };
+      const side = (w, k) => vAdd(sx, vScl(pf, w)); // camera directions: from the road side, leaning toward the firing line by w
+      this.rolTick(S, ch, dt);
+      Bs.kick = Math.max(0, Bs.kick - dt * 12);
+      if (S.st === 0 && !S.introDone) { // before the call: the threat, then a bump off his arm
+        const it = t, F = [Math.sin(S.yaw), 0, Math.cos(S.yaw)], Lf = [Math.cos(S.yaw), 0, -Math.sin(S.yaw)], J = N.J, cs = (car.x - S.pos[0]) * Lf[0] + (car.z - S.pos[2]) * Lf[2] > 0 ? -1 : 1, o2 = vNorm(vAdd(F, vScl(Lf, 0.45 * cs))); // camera in front of him, on the side away from his car
+        S.cam = 'fix'; S.fixF = [S.pos[0], 1.45, S.pos[2]]; S.fixY = Math.atan2(o2[0], -o2[2]); S.fixD = it < 1.5 ? 2.4 : 1.25; S.fixP = 0.06;
+        S.yaw = turnTo(S.yaw, face, 6 * dt);
+        if (!S.yelled) { S.yelled = true; game.popup('YOU FUCKED WITH THE WRONG ONE, PERRA!', 'bad'); if (!this.say('You fucked with the wrong one, perra!', 'en-US', 0.6, 1.05)) AUD.shout(); game.cam.shake = Math.max(game.cam.shake, 0.3); }
+        if (it < 1.5) { this.pose({ x: S.pos[0], z: S.pos[2], yaw: S.yaw, taunt: 1 + it, lean: 0.12 }); this.bag.visible = false; return true; }
+        // left forearm out flat across his chest, palm down; the baggie comes out in his right hand
+        const armL = vAddS(vAddS(vAddS(J.neck, up, -0.22), F, 0.36), Lf, -0.1), elb = vAddS(vAddS(vAddS(J.neck, up, -0.26), F, 0.2), Lf, 0.2);
+        const k1 = sstep(1.5, 1.9, it), pour = sstep(2.15, 2.9, it), snort = sstep(3.1, 3.8, it);
+        // snorting: the forearm comes up level under his nose and slides across it, so his nose runs along the line from wrist to elbow
+        const raise = it < 3.0 ? 0 : sstep(3.0, 3.2, it) * (1 - sstep(3.85, 4.2, it)), FL = 0.26;
+        const noseHand = vAddS(vAddS(vAddS(J.head, up, -0.175), F, 0.16), Lf, -snort * 0.72 * FL);
+        const hL = vLerp(armL, noseHand, raise), hR = it < 3.0 ? vAddS(vAddS(vLerp(armL, elb, lerp(0.05, 0.75, pour)), up, 0.12), Lf, -0.02) : vAddS(vAddS(J.pelvis, F, 0.12), Lf, -0.2);
+        this.pose({ x: S.pos[0], z: S.pos[2], yaw: S.yaw, hands: { L: vLerp(vAddS(J.pelvis, Lf, 0.2), hL, k1), R: vLerp(vAddS(J.pelvis, Lf, -0.2), hR, k1) }, poles: { L: vNorm(vLerp(vAddS(Lf, up, -1.2), vAddS(vAddS(Lf, up, 0.25), F, -0.3), raise)), R: vAddS(vScl(Lf, -1), up, -0.6) }, lean: 0.05 + raise * 0.1 }); // arm up: elbow swings out level so the forearm lies flat under his nose
+        this.bag.visible = it > 1.55 && it < 3.0; if (this.bag.visible) this.hold(this.bag, N.J.haR, vAddS(up, F, pour > 0 && pour < 1 ? -1.6 : 0.2));
+        if (pour > 0 && pour < 1 && Math.random() < 0.6) PARTS.spawn(1, vAddS(N.J.haR, up, -0.06), [rand(-0.1, 0.1), -0.6, rand(-0.1, 0.1)], 0.15, 0.012, [1, 1, 1, 0.9]);
+        // the line sits on top of his actual forearm (wrist -> 72% of the way to the elbow): poured in, then eaten from the wrist end
+        const wr = vAddS(N.J.haL, up, 0.04), eb = vAddS(N.J.elL, up, 0.04), a0 = vLerp(wr, eb, snort * 0.72), a1 = vLerp(wr, eb, Math.max(snort, pour) * 0.72), len = vDist(a0, a1);
+        this.coke.visible = pour > 0.02 && len > 0.01; if (this.coke.visible) { const z = vNorm(vSub(a1, a0)), x = vNorm(vCross(up, z)), y = vCross(z, x); m4basis(this.coke.local, x, y, vScl(z, len), a0); }
+        if (it > 3.05 && !S.sniffed) { S.sniffed = true; AUD.sniff(); }
+        if (it > 3.8 && !S.powdered) { S.powdered = true; this.nosePowder(N); game.cam.shake = Math.max(game.cam.shake, 0.35); }
+        if (it > 3.8 && it < 4.4) { N.J.head[1] += Math.sin(it * 40) * 0.012; N.J.head[0] += Math.sin(it * 33) * 0.015; N.apply(); } // head snaps back, shakes it off
+        if (it > 4.6) { S.introDone = true; S.t = 0; this.coke.visible = false; this.bag.visible = false; }
+        return true;
+      }
+      if (S.st === 0) { // the call
+        S.cam = 'call'; S.yaw = turnTo(S.yaw, face, 6 * dt); this.pose({ x: S.pos[0], z: S.pos[2], yaw: S.yaw, phone: t > 0.35 });
+        this.hold(this.phone, t > 0.35 ? N.J.haR : vAddS(N.J.haR, up, 0.05), t > 0.35 ? vSub(N.J.head, N.J.haR) : up); this.callFx(S, t, 'MANDA A TODOS. TRAIGAN LAS CAMIONETAS.');
+        if (t > 2.4) { this.phone.visible = false; this.rolVans(S, 0); this.rolVans(S, 1); this.next(S); S.wps = vDot(vSub(S.pos, pc), pf) < 0.4 ? [vAdd(pc, vScl(sx, 1.4))] : []; }
+        return true;
+      }
+      if (S.st === 1) { // the vans come in from both ends while he walks round in front of you
+        fix(at(1.5, 1.0), side(0.1), 17, 0.24);
+        if (this.goTo(S, at(0.8, 0), dt, 4.2)) {
+          S.yaw = turnTo(S.yaw, Math.atan2(-pf[0], -pf[2]), 8 * dt); this.pose(Object.assign(P, { yaw: S.yaw }));
+          if ((Rl.vans.every(v => v.parked) && t > 1.2) || t > 9) { this.next(S); S.from = {}; for (const j in this.ROL_STAND) S.from[j] = vCopy(V.P[I[j]].p); }
+        }
+        return true;
+      }
+      if (S.st === 2) { // he hauls you up onto your feet
+        fix(at(0.4, 1.0), side(0.55), 3.8, 0.12);
+        const k = sstep(0.35, 1.5, t), tg = this.rolBody(Rl, 0, 0); for (const j in tg) tg[j] = vLerp(S.from[j], tg[j], k); this.setBody(tg, 1);
+        this.pose(Object.assign(P, { yaw: S.yaw, drag: t < 1.6, hip: 0.93 - Math.sin(Math.min(1, t / 1.5) * PI) * 0.3 }));
+        if (t > 0.35 && !S.lift) { S.lift = true; AUD.whoosh(); }
+        if (t > 1.8) this.next(S);
+        return true;
+      }
+      if (S.st >= 3 && S.st <= 5) this.setBody(this.rolBody(Rl, 0, 0, Rl.firing ? 0.012 : 0), 1);
+      if (S.st === 3) { // he gears up like the rest of the crew: vest on, then the full outfit (you stay in your own clothes)
+        fix(at(0.4, 1.0), side(0.55), 3.8, 0.12);
+        const vp = this.vestProp, Fn = [Math.sin(S.yaw), 0, Math.cos(S.yaw)], l = vCross(up, Fn), hand = vLerp(N.J.haL, N.J.haR, 0.5);
+        if (t < 0.9) { const k = sstep(0.3, 0.85, t), p0 = [hand[0], hand[1] - 0.29, hand[2]]; vp.visible = true; m4basis(vp.local, l, up, Fn, vLerp(p0, N.J.pelvis, k)); }
+        else if (!S.bossSuit) { S.bossSuit = true; vp.visible = false; N.setGear(this.tacGear((S.car.node.look || {}).skin || SKINS[1])); this.rolVest(N); if (S.powdered) this.nosePowder(N); N.setVisible(true); AUD.cuff(); setTimeout(() => AUD.cuff(), 120); }
+        this.pose(Object.assign(P, { yaw: S.yaw, drag: t < 0.9 }));
+        if (t > 1.7) this.next(S);
+        return true;
+      }
+      if (S.st === 4) { // backs up into the firing line, pulling out his own AK
+        fix(at(3.8, 1.1), side(0.12), 10.5, 0.15);
+        const tg = [Rl.lc, 0, Rl.lz], d = vSub(tg, S.pos); d[1] = 0; const dl = vLen(d);
+        S.yaw = turnTo(S.yaw, Math.atan2(pc[0] - S.pos[0], pc[2] - S.pos[2]), 8 * dt);
+        const mv = t > 0.3 && dl > 0.08; if (mv) { const st = Math.min(dl, 2.4 * dt); S.pos[0] += d[0] / dl * st; S.pos[2] += d[2] / dl * st; S.ph2 = (S.ph2 || 0) - dt * 8; }
+        const aimK = 0.15 * sstep(0.15, 0.5, t);
+        this.pose({ x: S.pos[0], z: S.pos[2], yaw: S.yaw, walk: mv ? 1 : 0, ph: S.ph2 || 0, aim: aimK > 0.01 ? aimK : null, target: ch }); this.gun.visible = false;
+        if (aimK > 0.01) this.rolRifle(6, N);
+        if (t > 0.2 && !S.akOut) { S.akOut = true; AUD.metal(0.4); }
+        if (!mv && t > 0.6 && Rl.men.length === 12 && Rl.men.every(m => m.ph === 'line')) { this.next(S); game.popup('¡LISTOS…!', 'chip'); AUD.cuff(); setTimeout(() => AUD.metal(0.3), 150); }
+        return true;
+      }
+      if (S.st === 5) { // READY... AIM... FIRE!
+        Rl.aimK = t < 0.7 ? 0.15 : lerp(0.15, 1, sstep(0.7, 1.05, t));
+        if (t > 0.7 && !S.aimSaid) { S.aimSaid = true; game.popup('¡APUNTEN…!', 'chip'); AUD.cuff(); }
+        if (t > 1.35 && !S.fireSaid) { S.fireSaid = true; this.shoutFire(); game.popup('🔥 ¡FUEGO! 🔥', 'bad'); game.cam.shake = Math.max(game.cam.shake, 0.5); }
+        if (t > 1.5 && !Rl.firing && !Rl.fired) { Rl.firing = true; Rl.fireT = 0; for (const m of Rl.men) m.nx = 0; Bs.nx = 0; } // the first volley goes off all at once
+        if (Rl.firing) { Rl.fireT += dt; if (Rl.fireT > 0.6) S.snapNow = true; if (Rl.fireT > 3.6) { Rl.firing = false; Rl.fired = true; this.next(S); } }
+        if (!Rl.firing || Rl.fireT < 1.2) fix(at(2.4, 1.3), vAdd(vScl(pf, -1), vScl(sx, 0.2)), 4.6, 0.12); // over your shoulder: the whole line opening up on you
+        else if (Rl.fireT < 2.4) fix(at(0, 1.1), sx, 10.5, 0.2); // pull out wide: both lines, you caught in the middle
+        else fix(at(0.3, 1.15), vAdd(vScl(sx, 0.6), pf), 3.3, 0.06); // then close on your front, taking it
+        S.yaw = turnTo(S.yaw, Math.atan2(ch[0] - S.pos[0], ch[2] - S.pos[2]), 8 * dt);
+        this.pose({ x: S.pos[0], z: S.pos[2], yaw: S.yaw, aim: Rl.aimK, target: ch, kick: Bs.kick }); this.gun.visible = false; this.rolRifle(6, N);
+        return true;
+      }
+      // cease fire: you drop to your knees and go face first into the road
+      Rl.aimK = lerp(1, 0.15, sstep(0.4, 1.2, t));
+      // knees buckle like the legs just quit (gravity, not a slow lerp), right knee a beat after the left, a wobble, then he pitches
+      // forward face first: head and shoulders lead, arms flop after, and the head bounces once off the road
+      const ein = (x0, x1, p) => Math.pow(clamp((t - x0) / (x1 - x0), 0, 1), p);
+      const lagK = { knR: 0.05, ftR: 0.05, hiR: 0.03 }, lagF = { elL: 0.05, elR: 0.06, haL: 0.09, haR: 0.1, knL: 0.03, knR: 0.03, ftL: 0.05, ftR: 0.05, pelvis: 0.02, hiL: 0.02, hiR: 0.02 };
+      const K1 = jn => ein(0.45 + (lagK[jn] || 0), 0.8 + (lagK[jn] || 0), 2), K2 = jn => ein(1.0 + (lagF[jn] || 0), 1.22 + (lagF[jn] || 0), 2.6);
+      const body = this.rolBody(Rl, K1, K2, t < 0.45 ? 0.01 : 0);
+      if (t > 0.85 && t < 1.0) { const w = Math.sin((t - 0.85) * 40) * 0.025 * (1 - (t - 0.85) / 0.15); for (const jn of ['head', 'neck', 'shL', 'shR']) { body[jn][0] += pf[0] * w; body[jn][2] += pf[2] * w; } } // sways on his knees
+      if (t > 1.22) { const bt = t - 1.22, bo = Math.max(0, Math.sin(bt * 18)) * 0.05 * Math.exp(-bt * 7); body.head[1] += bo; body.neck[1] += bo * 0.5; } // head bounce
+      this.setBody(body, 1); const k1 = K1('knL'), k2 = K2('head');
+      if (k1 >= 1 && !S.knees) { S.knees = true; AUD.thud(0.8); game.cam.shake = Math.max(game.cam.shake, 0.3); }
+      if (k2 >= 1 && !S.face) { S.face = true; AUD.thud(1); AUD.crunch(); game.cam.shake = Math.max(game.cam.shake, 0.45); for (let i = 0; i < 4; i++) this.splat(at(rand(0.6, 1.4), 0), rand(0.25, 0.45)); this.blood(at(1.3, 0.15), [0, 0, 0], 10); }
+      fix(at(0.7, 0.6), side(0.45), 4.4, 0.22);
+      this.pose({ x: S.pos[0], z: S.pos[2], yaw: S.yaw, aim: Rl.aimK, target: ch }); this.gun.visible = false; this.rolRifle(6, N);
+      fin(3.4); return true;
     }
 
     if (S.ph === 'revenge') { // steal your bike, wheelie over you, ride off on it
@@ -6259,6 +6759,19 @@ Object.assign(STOMP, {
     if (S.bike) this.scene.remove(S.bike.bk.root);
     if (S.hidBike && game.player.bike) game.player.bike.root.visible = true;
     if (S.hidRider) game.rider.setVisible(true);
+    if (S.rol) { for (const v of S.rol.vans) this.scene.remove(v.node); for (const r of this.squad) r.setVisible(false); for (const r of this.rifles) { r.visible = false; r.fl.visible = false; } for (const t of this.rtr) { t.n.visible = false; t.t = 0; } }
+    this.vestProp.visible = false; this.bag.visible = false; this.coke.visible = false;
+    if (this.busR) for (const r of this.busR) r.setVisible(false);
+    if (S.suited) { game.rider.setGear(equippedGear()); if (S.hidRider) game.rider.setVisible(false); } // back in your own clothes (bullet holes go with the old ones)
+    if (S.holdWas != null) this.maxHold = S.holdWas;
+    if (S.weltN) for (const [nd, h] of S.weltN) nd.remove(h); // bullet holes / welts come off with the respawn
+  },
+  // world rebase while a kill is playing: slide everything this file keeps in world space
+  shift2(S, dz) {
+    for (const k of ['pc', 'pm']) if (S[k]) S[k][2] -= dz;
+    if (S.from) for (const j in S.from) S.from[j][2] -= dz;
+    const R = S.rol; if (!R) return; R.pc[2] -= dz; R.lz -= dz; R.lz2 -= dz;
+    for (const v of R.vans) { v.z -= dz; v.tz -= dz; v.node.pos[2] -= dz; } for (const m of R.men) m.pos[2] -= dz;
   },
 });
 
@@ -6401,7 +6914,7 @@ const UI = {
       <label>Music while riding${seg('musicRide', [[false, 'Off'], [true, 'On']])}</label>
       <label>Touch controls${seg('touch', [['auto', 'Auto'], ['on', 'On'], ['off', 'Off']])}</label>
       <label>Wheelie control${seg('wheelCtl', [['stick', 'Analog stick'], ['button', 'Wheelie button']])}<small style="display:block;font-weight:700;font-size:12px;opacity:.85;margin-top:4px">${S.wheelCtl === 'button' ? 'Stick only steers. WHEELIE (or Space) lifts the front as long as you hold it: feather it (tap, let go, tap) to balance, or you loop out.' : 'Pull the stick back to wheelie, push forward to lean.'}</small></label>
-      <label${S.wheelCtl === 'button' ? '' : ' style="opacity:.55"'}>Wheelie button side${seg('wheelSide', [['left', 'Left'], ['right', 'Right']], S.wheelCtl !== 'button')}${S.wheelCtl === 'button' ? '' : '<small style="display:block;font-weight:700;font-size:12px;margin-top:4px">Turn on Wheelie button to choose</small>'}</label>
+      <label>Death scenes<div class="seg"><button data-set="deaths" data-val="true" class="${S.deaths !== false ? 'on' : ''}">On</button><button data-set="deaths" data-val="false" class="${S.deaths === false ? 'on' : ''}">Off</button></div><small style="display:block;font-weight:700;font-size:12px;opacity:.85;margin-top:4px">Off = no driver scenes when you crash, straight to the WIPED OUT screen. Kill previews in Extras still play.</small></label>
       <label>FPS counter${seg('showFps', [[false, 'Off'], [true, 'On']])}</label>
       <label>Button layout<button class="sbtn sm" id="set-layout" style="margin-top:6px">Move buttons <span class="arr">✥</span></button><small style="display:block;font-weight:700;font-size:12px;opacity:.85;margin-top:4px">Drag the touch buttons wherever you like. Portrait and landscape are saved separately.</small></label>
       <label>Backup progress<div class="seg"><button id="set-export">Copy save code</button><button id="set-import">Load save code</button></div><small style="display:block;font-weight:700;font-size:12px;opacity:.85;margin-top:4px">Updates never wipe your progress. Deleting the home screen icon does, so keep a save code somewhere safe.</small></label>
@@ -8014,7 +8527,7 @@ const COP = {
   handOver(u) { u.laser.visible = false; const i = this.units.indexOf(u); if (i >= 0) this.units.splice(i, 1); if (this.shooter === u) this.shooter = null; },
   drop(escaped) {
     if (this.phase !== 'chase') return;
-    if (escaped) CHAL.note('escape', this.stars);
+    if (escaped) { CHAL.note('escape', this.stars); this.escapedAt = performance.now() / 1000; } // no new police cars for 20 s
     const had = this.stars;
     this.phase = 'leave'; this.leftAt = performance.now() / 1000; this.stars = 0; this.whT = 0;
     for (const u of this.units) { u.aimT = -1; u.locked = false; u.laser.visible = false; if (u.state !== 'chase') u.state = 'chase'; }
@@ -8254,12 +8767,14 @@ function resume() {
   if (DUEL.inMatch()) { DUEL.paused = false; UI.only([]); setHUD(game.state === 'play'); if (game.state !== 'play') $('touch').classList.add('hidden'); focusGame(); return; }
   game.state = 'play'; UI.only([]); setHUD(true); focusGame();
 }
+function syncDeathSw() { const on = SAVE.settings.deaths !== false, b = $('cr-death'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.querySelector('em').textContent = on ? 'ON' : 'OFF'; }
 function showCrash() {
   const s = $('cr-stats'), P = game.player;
   const dist = SAVE.settings.units === 'kmh' ? (P.dist / 1000).toFixed(2) + ' km' : (P.dist / 1609.34).toFixed(2) + ' mi';
   s.innerHTML = `<div class="hl"><small>Run score</small><b>${fmt(game.runPts)}</b></div><div class="hl"><small>Tokens earned</small><b>+${fmt(game.runTokens)}</b></div>
     <div class="${game.lost ? 'lost' : ''}"><small>${game.lost ? 'Lost in crash' : 'Total tokens'}</small><b>${game.lost ? '−' + fmt(game.lost) : fmt(SAVE.tokens)}</b></div>
     <div><small>Longest wheelie</small><b>${game.runLongest.toFixed(1)}s</b></div><div><small>Top speed</small><b>${UI.speedStr(game.runTop)}</b></div><div><small>Distance</small><b>${dist}</b></div>`;
+  syncDeathSw();
   UI.only(['crash']); setHUD(false);
   setTimeout(() => { try { $('cr-respawn').focus({ preventScroll: true }); } catch (e) { } }, 50);
 }
@@ -8339,6 +8854,7 @@ function bindUI() {
   click('help-ok', () => { if (game.helpThenPlay) { game.helpThenPlay = false; startRun(); } else goMenu(); });
   click('c-back', leaveCustom);
   click('cr-respawn', respawn); click('cr-menu', goMenu);
+  click('cr-death', () => { SAVE.settings.deaths = SAVE.settings.deaths === false; storeSave(); syncDeathSw(); AUD.click && AUD.click(); });
   click('p-resume', resume); click('p-respawn', () => { game.state = 'crashed'; game.lost = 0; respawn(); }); click('p-menu', () => { if (DUEL.inMatch()) DUEL.leave(); else goMenu(); });
   click('p-settings', () => { UI.prevScreen = 'pause'; UI.renderSettings(); UI.only(['settings']); });
   click('set-done', () => { if (UI.prevScreen === 'pause') UI.only(['pause']); else if (DUEL.on && DUEL.phase === 'lobby') UI.only(['lobby']); else goMenu(); });
