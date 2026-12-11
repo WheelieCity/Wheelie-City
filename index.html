@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="wc-build" content="build 91">
+<meta name="wc-build" content="build 94">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -585,7 +585,7 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
     <button class="sbtn" id="mp-joinb">Join a game <span class="arr">→</span></button>
     <div class="joinrow hidden" id="mp-joinbox"><input id="mp-code" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Room code"><button class="sbtn" id="mp-join">Join <span class="arr">→</span></button></div>
     <p class="mpnote" id="mp-msg"></p>
-    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 91 (both players should see the same build)</p>
+    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 94 (both players should see the same build)</p>
     <button class="sbtn b sm" id="mp-back">Back <span class="arr">←</span></button>
   </div>
 </div></div></div>
@@ -4120,16 +4120,24 @@ const INPUT = {
     o.steer = clamp(((K.has('KeyD') || K.has('ArrowRight')) ? 1 : 0) - ((K.has('KeyA') || K.has('ArrowLeft')) ? 1 : 0) + ax, -1, 1);
     // curve: about half-way back holds the balance point, all the way back pops it / loops it
     // 'Button Wheelie' mode: the stick only steers; the WHEELIE button / Space holds the wheelie
-    const btn = SAVE.settings.wheelCtl === 'button';
+    const btn = SAVE.settings.wheelCtl === 'button' || SAVE.settings.wheelCtl === 'throttle';
     o.wheelBtn = btn && (K.has('Space') || T.wheelie) ? 1 : 0;
     o.wheelie = btn ? 0 : Math.max(K.has('Space') ? 1 : 0, Math.pow(clamp(back, 0, 1), 2.1));
     o.fwd = btn ? 0 : clamp(fwd, 0, 1);
+    // 'Realistic throttle': gas lifts the front, and the longer you hold it the harder it pulls (hold it forever and you
+    // loop out). Ease off to let it settle, brake to bring it down. The stick only steers.
+    if (SAVE.settings.wheelCtl === 'throttle') {
+      // WHEELIE pops the front up; once it's up, GAS is what keeps it there (gas on its own never starts one)
+      const now = performance.now() / 1000, up = typeof game !== 'undefined' && game.player && game.player.pitch > 0.04; if (o.wheelBtn) this.popT = now + 0.3; const pop = o.wheelBtn || now < (this.popT || 0); // a tap gives a proper pop
+      if (o.gas && !o.brake && up) { if (!this.gasT0) this.gasT0 = now; } else this.gasT0 = 0;
+      o.wheelie = pop ? 1 : this.gasT0 ? Math.min(1, 0.5 + (now - this.gasT0) * 0.28) : 0; o.wheelBtn = 0; o.fwd = 0;
+    }
     o.stoppie = 0;
     o.trick = this.active;
     return o;
   },
   applyWheelMode() {
-    const btn = SAVE.settings.wheelCtl === 'button';
+    const btn = SAVE.settings.wheelCtl === 'button' || SAVE.settings.wheelCtl === 'throttle';
     document.body.classList.toggle('wbtn', btn); document.getElementById('t-wheelie').classList.toggle('hidden', !btn);
     if (!btn) this.touch.wheelie = 0; this.layoutTouch();
   },
@@ -4158,7 +4166,7 @@ const INPUT = {
     const ts0 = s * 0.68, tg0 = Math.max(6, ts0 * 0.12), aboveY = bot + gs + g + bs + g * 1.2;
     const spots = land ? [...(H - (aboveY + ws) > 170 ? [[Rr + (gs - ws) / 2, aboveY]] : []), [Rr + gs + g * 1.5 + 2 * (ts0 + tg0) + g, bot], [Rr + gs + g * 2.5 + 2 * (ts0 + tg0) + ws, bot]]
       : [[Rr + gs + g * 1.5, bot + (gs - ws) / 2], [Rr + gs + g * 2.5 + ws, bot + (gs - ws) / 2]];
-    const wRight = SAVE.settings.wheelCtl === 'button' && SAVE.settings.wheelSide === 'right';
+    const wRight = (SAVE.settings.wheelCtl === 'button' || SAVE.settings.wheelCtl === 'throttle') && SAVE.settings.wheelSide === 'right';
     if (wRight) { const [x, y] = spots.shift(); pos('t-wheelie', x, y, ws, ws, true, ws * 0.19); }
     else pos('t-wheelie', sl + 10 + R - ws / 2, bot + 8 + 2 * R + g * 1.4, ws, ws, false, ws * 0.19);
     if (document.body.classList.contains('touchmode')) {
@@ -6770,6 +6778,9 @@ Object.assign(STOMP, {
   shift2(S, dz) {
     for (const k of ['pc', 'pm']) if (S[k]) S[k][2] -= dz;
     if (S.from) for (const j in S.from) S.from[j][2] -= dz;
+    if (S.tow) { S.tow.z -= dz; S.tow.tz -= dz; S.tow.node.pos[2] -= dz; } // the tow truck rides the rebase with everything else (it used to get left behind and vanish)
+    if (S.bike) S.bike.z -= dz;
+    if (S.door) S.door[2] -= dz; if (S.mob) for (const m of S.mob) { m.pos[2] -= dz; for (const w of m.wps) w[2] -= dz; if (m.hand) m.hand[2] -= dz; }
     const R = S.rol; if (!R) return; R.pc[2] -= dz; R.lz -= dz; R.lz2 -= dz;
     for (const v of R.vans) { v.z -= dz; v.tz -= dz; v.node.pos[2] -= dz; } for (const m of R.men) m.pos[2] -= dz;
   },
@@ -6913,7 +6924,7 @@ const UI = {
       <label>Effects (crashes, cops, coins) <input type="range" min="0" max="1" step="0.05" value="${S.sfxVol ?? 0.9}" data-range="sfxVol"></label>
       <label>Music while riding${seg('musicRide', [[false, 'Off'], [true, 'On']])}</label>
       <label>Touch controls${seg('touch', [['auto', 'Auto'], ['on', 'On'], ['off', 'Off']])}</label>
-      <label>Wheelie control${seg('wheelCtl', [['stick', 'Analog stick'], ['button', 'Wheelie button']])}<small style="display:block;font-weight:700;font-size:12px;opacity:.85;margin-top:4px">${S.wheelCtl === 'button' ? 'Stick only steers. WHEELIE (or Space) lifts the front as long as you hold it: feather it (tap, let go, tap) to balance, or you loop out.' : 'Pull the stick back to wheelie, push forward to lean.'}</small></label>
+      <label>Wheelie control${seg('wheelCtl', [['stick', 'Analog stick'], ['button', 'Wheelie button'], ['throttle', 'Realistic throttle']])}<small style="display:block;font-weight:700;font-size:12px;opacity:.85;margin-top:4px">${S.wheelCtl === 'throttle' ? 'Tap WHEELIE (or Space) to pop the front up, then hold GAS to keep it up: the longer you hold it the harder it pulls (too long and you loop out). Ease off to settle it, BRAKE to bring it down. Stick only steers.' : S.wheelCtl === 'button' ? 'Stick only steers. WHEELIE (or Space) lifts the front as long as you hold it: feather it (tap, let go, tap) to balance, or you loop out.' : 'Pull the stick back to wheelie, push forward to lean.'}</small></label>
       <label>Death scenes<div class="seg"><button data-set="deaths" data-val="true" class="${S.deaths !== false ? 'on' : ''}">On</button><button data-set="deaths" data-val="false" class="${S.deaths === false ? 'on' : ''}">Off</button></div><small style="display:block;font-weight:700;font-size:12px;opacity:.85;margin-top:4px">Off = no driver scenes when you crash, straight to the WIPED OUT screen. Kill previews in Extras still play.</small></label>
       <label>FPS counter${seg('showFps', [[false, 'Off'], [true, 'On']])}</label>
       <label>Button layout<button class="sbtn sm" id="set-layout" style="margin-top:6px">Move buttons <span class="arr">✥</span></button><small style="display:block;font-weight:700;font-size:12px;opacity:.85;margin-top:4px">Drag the touch buttons wherever you like. Portrait and landscape are saved separately.</small></label>
