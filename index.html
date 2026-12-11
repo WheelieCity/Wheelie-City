@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="wc-build" content="build 94">
+<meta name="wc-build" content="build 95">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -585,7 +585,7 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
     <button class="sbtn" id="mp-joinb">Join a game <span class="arr">→</span></button>
     <div class="joinrow hidden" id="mp-joinbox"><input id="mp-code" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Room code"><button class="sbtn" id="mp-join">Join <span class="arr">→</span></button></div>
     <p class="mpnote" id="mp-msg"></p>
-    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 94 (both players should see the same build)</p>
+    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 95 (both players should see the same build)</p>
     <button class="sbtn b sm" id="mp-back">Back <span class="arr">←</span></button>
   </div>
 </div></div></div>
@@ -3497,6 +3497,17 @@ class Player {
     const S = clamp(0.7 + v / 22, 0.7, 4.6);
     let T = this.trick;
     const up = th > 0.008 || th < -0.008 || this.burn > 0.5;
+    // points for everything, not just wheelies: just riding clean pays a trickle (banked every 10 s), and tricks done
+    // with both wheels down pay a bit when you let go of them. Wheelies (and tricks in a wheelie) still pay far more.
+    const G = this.g;
+    if (G.state !== 'play' || G.preview || !this.alive) { this.rideAcc = 0; this.rideT = 0; this.flatAcc = 0; }
+    else if (!up) {
+      if (v > 4) { this.rideAcc = (this.rideAcc || 0) + 5 * S * dt; this.rideT = (this.rideT || 0) + dt; }
+      if ((this.rideT || 0) >= 10) { const p2 = Math.round(this.rideAcc); this.rideAcc = 0; this.rideT = 0; if (p2 > 0) { G.runPts += p2; G.addTokens(Math.max(1, Math.round(p2 / 10)), true); G.popup('CLEAN RIDING +' + fmt(p2), 'tok'); } }
+      let ft = 0; for (const tr of TRICKS) if ((this.pw[tr.id] || 0) > 0.7) ft += tr.bonus;
+      if (ft > 0 && v > 2) this.flatAcc = (this.flatAcc || 0) + 22 * ft * S * dt;
+      else if (this.flatAcc > 0) { const p3 = Math.round(this.flatAcc); this.flatAcc = 0; if (p3 > 0) { G.runPts += p3; G.addTokens(Math.max(1, Math.round(p3 / 10)), true); G.popup('TRICK +' + fmt(p3), ''); } }
+    }
     if (up && !T) { T = this.trick = { t: 0, air: 0, pts: 0, kind: th < 0 ? 'stoppie' : (this.burn > 0.5 ? 'burnout' : 'wheelie'), chips: {}, mult: 1, nm: 0, used: {}, combo: 0 }; this.wasStand = this.stand; }
     if (!T) return;
     if (up) {
