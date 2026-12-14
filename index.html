@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="wc-build" content="build 112">
+<meta name="wc-build" content="build 116">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -250,7 +250,7 @@ body.touchmode #buzz{left:calc(96px + var(--sal));width:136px}
   </div>
 </div></div>
 <div id="custom" class="screen hidden">
-  <div class="left"><button class="sbtn sm" id="c-back"><span class="arr">←</span> Back</button><div class="hint">Drag to spin · Pinch or scroll to zoom</div><div class="tok" id="c-tok"><i></i><span>0</span></div></div>
+  <div class="left"><button class="sbtn sm" id="c-back"><span class="arr">←</span> Back</button><div class="hint">Drag to spin · Pinch or scroll to zoom</div><div class="giftbox hidden" id="c-gift"><b>🎁 Gift to <span id="cg-who"></span></b><label>Tokens<input id="cg-tok" inputmode="numeric" placeholder="Any amount" maxlength="17" autocomplete="off" aria-label="Tokens to gift"></label><label>Message (optional)<textarea id="cg-msg" maxlength="140" rows="2" placeholder="Say something…" aria-label="Gift message"></textarea></label><small id="cg-sum">Tap items on any tab to pick them</small><button class="sbtn y" id="cg-send">Gift <span class="arr">🎁</span></button><button class="sbtn b sm" id="cg-x">Cancel</button></div><div class="tok" id="c-tok"><i></i><span>0</span></div></div>
   <div class="panel">
     <div class="ph"><div class="tabs"><button class="tab on" data-tab="bikes">Bikes</button><button class="tab" data-tab="rider">Rider</button><button class="tab" data-tab="brew">Brewskies</button><button class="tab" data-tab="powers">Powers</button></div></div>
     <div class="pb" id="c-body"></div>
@@ -578,6 +578,24 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
 @media (max-height:520px){.codebox{margin:6px 0}.codebox b{font-size:26px}.players{margin-bottom:6px}.pl{padding:5px 8px}.pl b{font-size:15px}.lrow .seg button{min-height:36px;padding:5px 9px}.res h2{font-size:32px!important}#lobby .set{gap:5px}}
 
 /* ---- friends & public lobbies ---- */
+.sxrow{grid-template-columns:auto minmax(0,1fr) auto auto auto}
+.gfb{border:0;background:rgba(255,255,255,.14);border-radius:8px;font-size:18px;min-width:38px;min-height:36px;padding:0 6px}.rrow .gfb{grid-column:3;grid-row:1/3;margin-left:4px}.rrow .gfb+.sw.add{grid-column:4}.rrow{grid-template-columns:minmax(0,1fr) auto auto auto}
+.giftbox{display:flex;flex-direction:column;gap:7px;background:var(--sign);border-radius:14px;padding:12px 14px;width:min(260px,40vw);box-shadow:inset 0 0 0 3px var(--sign),inset 0 0 0 5px #fff,0 8px 24px rgba(0,0,0,.5)}
+.giftbox>b{font-weight:900;font-size:17px}.giftbox label{display:grid;gap:3px;font-weight:900;font-size:12px;opacity:.95}
+#cg-tok{font:inherit;font-weight:900;font-size:20px;border:0;border-radius:8px;padding:7px 10px;min-height:42px;background:#fff;color:#111;width:100%;box-sizing:border-box;-webkit-user-select:text;user-select:text}
+#cg-msg{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:8px;padding:6px 10px;background:#fff;color:#111;width:100%;box-sizing:border-box;resize:none;-webkit-user-select:text;user-select:text}
+#gotgift{position:fixed;inset:0;z-index:61;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:10px}#gotgift .card{width:min(480px,94vw);max-height:calc(100dvh - 20px);overflow:auto}
+#gotgift h2{margin:0 0 8px;overflow-wrap:anywhere}.ggmsg{background:#fff;color:#111;border-radius:12px;padding:12px 14px;font-weight:800;font-size:19px;line-height:1.3;margin:0 0 12px;overflow-wrap:anywhere;white-space:pre-wrap}
+.gglbl{font-weight:900;font-size:13px;opacity:.8;margin:0 0 6px}.ggtok{display:flex;align-items:center;gap:8px;background:var(--warn);color:#111;border-radius:10px;padding:8px 12px;margin-bottom:8px}.ggtok b{font-size:24px;font-weight:900}.ggtok span{font-weight:900}.ggtok i{width:16px;height:16px;background:#111;transform:rotate(45deg);border-radius:2px}
+.gggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin-bottom:12px}.gg{background:rgba(0,0,0,.25);border-radius:10px;padding:8px;display:grid;gap:2px;justify-items:start}.gg b{font-weight:900;font-size:14px;line-height:1.15}.gg small{font-weight:800;font-size:11px;opacity:.75}
+.ggi{height:34px;display:flex;align-items:center}.ggbk{display:grid;place-items:center;width:40px;height:30px;border-radius:7px;font-size:18px;box-shadow:inset -12px 0 0 var(--c2)}.ggc,.ggbt{display:flex;gap:3px}.ggc i{width:16px;height:16px;border-radius:4px}.ggbt i{width:9px;height:26px;border-radius:3px}.ggpw{font-size:26px}
+#gg-x{width:100%}
+.giftbox small{font-weight:800;font-size:12px;opacity:.9;line-height:1.3}.giftbox .sbtn{width:100%}#cg-send:disabled{opacity:.5}
+#custom.gifting .act,#custom.gifting .upg,#custom.gifting .gx,#custom.gifting .det .pal,#custom.gifting .rims,#custom.gifting .det .ghd,#custom.gifting .det .row,#custom.gifting .det>div[style]{display:none!important}
+#custom.gifting .gsel{box-shadow:inset 0 0 0 3px #31d158!important;position:relative}#custom.gifting .gsel::after{content:'✓';position:absolute;top:4px;right:6px;background:#31d158;color:#111;font-weight:900;font-size:13px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center}
+#custom.gifting .tabs::before{content:'🎁 Tap to pick';font-weight:900;font-size:12px;color:#31d158;align-self:center;margin-right:6px}
+@media (max-width:760px),(max-aspect-ratio:1/1){#custom.gifting .tabs::before{display:none}.giftbox{width:min(220px,56vw);padding:10px}}
+#lb-roster .rrow{grid-template-columns:minmax(0,1fr)}#lb-roster .rrow>b{grid-row:1;grid-column:1}#lb-roster .rrow>span{grid-row:2;grid-column:1}#lb-roster .rrow>button{grid-row:1/3!important;grid-column:auto!important;margin-left:4px;width:auto}.rrow .sw.kk{background:#ff3b30;color:#fff;font-size:15px}
 .frbtn{position:relative;font-size:20px}.frbtn i{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:#31d158;color:#111;font:900 12px/20px system-ui,sans-serif;font-style:normal;padding:0 4px;box-sizing:border-box;box-shadow:0 0 0 2px #111}
 #fp{position:fixed;inset:0;z-index:58;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:calc(10px + var(--sat)) 10px 10px}
 #fp .card{width:min(440px,94vw);max-height:calc(100vh - 30px);max-height:calc(100dvh - 30px);overflow:auto;-webkit-overflow-scrolling:touch}
@@ -619,7 +637,7 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
     <button class="sbtn" id="mp-joinb">Join a game <span class="arr">→</span></button>
     <div class="joinrow hidden" id="mp-joinbox"><input id="mp-code" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Room code"><button class="sbtn" id="mp-join">Join <span class="arr">→</span></button></div>
     <p class="mpnote" id="mp-msg"></p>
-    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 112 (both players should see the same build)</p>
+    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 116 (both players should see the same build)</p>
     <button class="sbtn b sm" id="mp-back">Back <span class="arr">←</span></button>
   </div>
 </div></div>
@@ -634,6 +652,12 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
   <p class="mpnote sxnet" id="sx-net"></p>
 </div></div></div></div>
 
+<div id="gotgift" class="hidden" role="dialog" aria-label="You got a gift"><div class="card"><div class="sign">
+  <h2>🎁 GIFT FROM <span id="gg-from"></span></h2>
+  <p class="ggmsg" id="gg-msg"></p>
+  <p class="gglbl">You got</p><div id="gg-items"></div>
+  <button class="sbtn r" id="gg-x">Close <span class="arr">✕</span></button>
+</div></div></div>
 <div id="fp" class="hidden" role="dialog" aria-label="Friends"><div class="card"><div class="sign">
   <div class="fphead"><h2>FRIENDS</h2><span id="fp-n"></span><button class="sxx" id="fp-x" aria-label="Close friends">✕</button></div>
   <div class="sxme"><span>Your friend code</span><b id="fp-code">······</b><button class="sbtn sm" id="fp-copy">Copy</button></div>
@@ -4136,7 +4160,7 @@ const INPUT = {
     this.cam = cam; this.onEdge = onEdge;
     const keyTrick = {}; for (const t of TRICKS) { keyTrick[t.key] = t.id; for (const k of t.alt) keyTrick[k] = t.id; }
     const kd = e => {
-      if (e.target && e.target.tagName === 'INPUT') return;
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
       const c = e.code;
       if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(c) || (c === 'Tab' && CPLAY.on)) e.preventDefault();
       if (!e.repeat) {
@@ -5569,8 +5593,8 @@ const KILLS = {
   REWARD: { owner: 'Owner\'s Bike', tokens100k: '100,000 tokens', allkills: 'All kills unlocked', admin: '♾️ Admin: everything unlocked, infinite tokens' },
   ADMIN: 'bd613a1a7958157865ca6ee09a5abc0148978b8a930627236d6f0944f3d1912a',
   // admin: every bike (maxed), every piece of gear, drink, power and kill; tokens show as infinity and never run out
-  admin() {
-    SAVE.secret.admin = true; SAVE.secret.owner = true; SAVE.secret.allkills = true;
+  admin(code) {
+    SAVE.secret.admin = true; if (code) SOCIAL.unlockGift(code); SAVE.secret.owner = true; SAVE.secret.allkills = true;
     for (const b of BIKES) SAVE.bikes[b.id] = Object.assign(SAVE.bikes[b.id] || { paint: 0 }, { owned: true, up: { eng: 3, grip: 3, bal: 3 } });
     for (const cat in GEAR) for (const it of GEAR[cat]) if (!SAVE.gear.owned.includes(it.id)) SAVE.gear.owned.push(it.id);
     for (const d of DRINKS) if (!SAVE.brew.owned.includes(d.id)) SAVE.brew.owned.push(d.id);
@@ -5578,7 +5602,7 @@ const KILLS = {
     for (const k of KILL_LIST) if (!this.got[k.id]) this.got[k.id] = Date.now();
     try { localStorage.setItem(KILL_KEY, JSON.stringify(this.got)); } catch (e) { }
     SAVE.tokens = 1e15; storeSave(); UI.tokens(); game.player.refreshStats && game.player.refreshStats(); this.render(); this.codeList();
-    AUD.chime(true); AUD.boom(); UI.info('♾️ Admin mode', 'Everything is unlocked and upgraded, and your tokens are infinite. Works on this device.');
+    AUD.chime(true); AUD.boom(); UI.info('♾️ Admin mode', 'Everything is unlocked and upgraded, and your tokens are infinite. You can also gift tokens and bikes: tap 🎁 next to a friend or anyone in your lobby. Works on this device.');
   },
   codeList() { const got = Object.keys(this.REWARD).filter(k => SAVE.secret[k]); $('xc-got').innerHTML = got.length ? got.map(k => `<span>✓ ${this.REWARD[k]}</span>`).join('') : '<em>No codes used yet</em>'; },
   redeem() {
@@ -5587,7 +5611,7 @@ const KILLS = {
     if (!id) { // the admin code is only kept as a hash, so it can't be read out of the page source
       const h = this.ADMIN;
       if (code && window.crypto && crypto.subtle) crypto.subtle.digest('SHA-256', new TextEncoder().encode('wheelie city:' + code)).then(b => {
-        if ([...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('') === h) { inp.value = ''; this.admin(); } else { AUD.deny(); UI.toast('That code doesn\'t do anything'); }
+        if ([...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('') === h) { inp.value = ''; this.admin(code); } else { AUD.deny(); UI.toast('That code doesn\'t do anything'); }
       }); else { AUD.deny(); UI.toast('That code doesn\'t do anything'); }
       return;
     }
@@ -7169,6 +7193,7 @@ const UI = {
     this.tokens(); CHAL.badge(); $('map-n').textContent = SAVE.map === 'night' ? 'Night' : 'Day'; $('b-map').querySelector('.arr').textContent = SAVE.map === 'night' ? '☾' : '☀'; $('wx-n').textContent = SAVE.weather === 'rain' ? 'Rain' : 'Clear'; $('b-wx').querySelector('.arr').textContent = SAVE.weather === 'rain' ? '☂' : '☁';
   },
   // ---------- customize ----------
+  giftTo: null, gs(c, id) { return this.giftTo && this.giftTo.sel.has(c + ':' + id) ? 'gsel' : ''; }, // admin gift picks
   renderCustom() {
     const b = $('c-body'); this.tokens();
     document.querySelectorAll('#custom .tab').forEach(t => t.classList.toggle('on', t.dataset.tab === this.cTab));
@@ -7178,7 +7203,7 @@ const UI = {
     const sel = this.cBike || SAVE.bike, d = bikeDef(sel), own = SAVE.bikes[sel] && SAVE.bikes[sel].owned, eq = SAVE.bike === sel;
     let h = '<div class="bikes">' + BIKES.filter(x => !x.secret || SAVE.secret[x.id] || (SAVE.bikes[x.id] && SAVE.bikes[x.id].owned)).map(x => {
       const o = SAVE.bikes[x.id] && SAVE.bikes[x.id].owned;
-      return `<button class="bk ${x.id === sel ? 'sel' : ''} ${o ? '' : 'lock'} ${x.owner ? 'own' : ''}" data-bike="${x.id}"><b>${esc(x.name)}</b><span>${o ? (SAVE.bike === x.id ? 'Riding' : 'Owned') : fmt(x.price) + ' tokens'}</span>${SAVE.bike === x.id ? '<i class="eq">ON</i>' : ''}</button>`;
+      return `<button class="bk ${this.gs('b', x.id)} ${x.id === sel ? 'sel' : ''} ${o ? '' : 'lock'} ${x.owner ? 'own' : ''}" data-bike="${x.id}"><b>${esc(x.name)}</b><span>${o ? (SAVE.bike === x.id ? 'Riding' : 'Owned') : fmt(x.price) + ' tokens'}</span>${SAVE.bike === x.id ? '<i class="eq">ON</i>' : ''}</button>`;
     }).join('') + '</div>';
     const up = (SAVE.bikes[sel] && SAVE.bikes[sel].up) || { eng: 0, grip: 0, bal: 0 };
     const bars = statBars(sel);
@@ -7209,7 +7234,7 @@ const UI = {
     const P = SAVE.powers, eq = P.eq, sel = this.cPower || eq || POWER_LIST[0].id;
     let h = `<p class="brewnote">Equip one power. Its meter fills as you ride (twice as fast in a wheelie, near misses top it up). When it's full, hit <b>POWER</b> (or <b>G</b>). Single player only.</p>`;
     h += '<div class="items">' + POWER_LIST.map(d => { const own = P.owned.includes(d.id), on = eq === d.id;
-      return `<button class="it pw ${d.id === sel ? 'sel' : ''}" data-power="${d.id}"><div class="pwi">${d.icon}</div><b>${esc(d.name)}</b><span class="${own ? '' : 'p'}">${on ? 'Equipped' : own ? 'Owned' : fmt(d.price) + ' tokens'}</span></button>`; }).join('') + '</div>';
+      return `<button class="it pw ${this.gs('p', d.id)} ${d.id === sel ? 'sel' : ''}" data-power="${d.id}"><div class="pwi">${d.icon}</div><b>${esc(d.name)}</b><span class="${own ? '' : 'p'}">${on ? 'Equipped' : own ? 'Owned' : fmt(d.price) + ' tokens'}</span></button>`; }).join('') + '</div>';
     const d = powerDef(sel), own = P.owned.includes(d.id), on = eq === d.id;
     h += `<div class="det"><h2>${d.icon} ${esc(d.name)}</h2><p>${esc(d.desc)}</p><p style="opacity:.75;font-size:13px">Fills in about ${d.fill}s of riding (${Math.round(d.fill / 2)}s wheelieing).</p></div><div class="act">`;
     if (on) h += `<button class="sbtn" data-unpower="1">Unequip <span class="arr">✕</span></button>`;
@@ -7222,7 +7247,7 @@ const UI = {
     let h = `<p class="brewnote">Equip a drink, then hit <b>DRINK</b> (or <b>B</b>) while riding. Every sip fills the buzz meter; stronger stuff fills it faster and hits harder. It wears off slowly when you stop.</p>`;
     h += '<div class="items">' + DRINKS.map(d => {
       const own = SAVE.brew.owned.includes(d.id), on = eq === d.id;
-      return `<button class="it dr ${d.id === sel ? 'sel' : ''}" data-drink="${d.id}"><div class="bt"><i style="background:${hex(d.bottle)}"></i><i style="background:${hex(d.liquid)}"></i><i style="background:${hex(d.label)}"></i></div><b>${esc(d.name)}</b><span class="str"><em style="width:${Math.round(d.str / DRINK_MAX * 100)}%"></em></span><span class="${own ? '' : 'p'}">${on ? 'Equipped' : own ? d.tier : d.price ? fmt(d.price) + ' tokens' : 'Free'}</span></button>`;
+      return `<button class="it dr ${this.gs('d', d.id)} ${d.id === sel ? 'sel' : ''}" data-drink="${d.id}"><div class="bt"><i style="background:${hex(d.bottle)}"></i><i style="background:${hex(d.liquid)}"></i><i style="background:${hex(d.label)}"></i></div><b>${esc(d.name)}</b><span class="str"><em style="width:${Math.round(d.str / DRINK_MAX * 100)}%"></em></span><span class="${own ? '' : 'p'}">${on ? 'Equipped' : own ? d.tier : d.price ? fmt(d.price) + ' tokens' : 'Free'}</span></button>`;
     }).join('') + '</div>';
     const d = drinkDef(sel), own = SAVE.brew.owned.includes(d.id), on = eq === d.id;
     h += `<div class="det"><h2>${esc(d.name)}</h2><p>${esc(d.tier)} · strength ${Math.round(d.str * 100)}% · +${d.sip}% per sip</p></div><div class="act">`;
@@ -7255,7 +7280,7 @@ const UI = {
     const sel = this.cItem || SAVE.gear.eq[cat];
     h += '<div class="items">' + GEAR[cat].map(it => {
       const own = SAVE.gear.owned.includes(it.id), eq = SAVE.gear.eq[cat] === it.id;
-      return `<button class="it ${it.id === sel ? 'sel' : ''}" data-item="${it.id}"><div class="c"><i style="background:${hex(it.c1)}"></i><i style="background:${hex(it.c2 != null ? it.c2 : it.c1)}"></i></div><b>${esc(it.name)}</b><span class="${own ? '' : 'p'}">${eq ? 'Wearing' : own ? 'Owned' : it.price ? fmt(it.price) + ' tokens' : 'Free'}</span></button>`;
+      return `<button class="it ${this.gs('g', it.id)} ${it.id === sel ? 'sel' : ''}" data-item="${it.id}"><div class="c"><i style="background:${hex(it.c1)}"></i><i style="background:${hex(it.c2 != null ? it.c2 : it.c1)}"></i></div><b>${esc(it.name)}</b><span class="${own ? '' : 'p'}">${eq ? 'Wearing' : own ? 'Owned' : it.price ? fmt(it.price) + ' tokens' : 'Free'}</span></button>`;
     }).join('') + '</div>';
     const it = gearItem(cat, sel), own = SAVE.gear.owned.includes(it.id), eq = SAVE.gear.eq[cat] === it.id;
     h += '<div class="act">';
@@ -7560,7 +7585,7 @@ class PeerTransport extends BaseTransport {
     });
   }
   _relayFromHost(topic, d) {
-    if (topic === this.base + 'k') { if (d && d.id === this.myId) this._state('full'); return; }
+    if (topic === this.base + 'k') { if (d && d.id === this.myId) this._state(d.why === 'kicked' ? 'kicked' : 'full'); return; }
     if (!d) return;
     if (d.t === 'bye') { this._state('dead', 'closed'); return; }
     this.lastW = performance.now(); this._fromHost(d);
@@ -7573,14 +7598,15 @@ class PeerTransport extends BaseTransport {
     const gone = () => { if (this.conns.get(id) === conn) { this.conns.delete(id); this.players.delete(id); this.seen.delete(id); this._changed(); } };
     conn.on('close', gone); conn.on('error', gone);
   }
-  kick(id) {
-    const c = this.conns.get(id); if (c) { try { c.send({ t: 'full' }); } catch (e) { } setTimeout(() => c.close(), 300); }
-    const m = this.rel.get(id); if (m) { m.pub(this.base + 'k', { id }); this.rel.delete(id); this.players.delete(id); this.seen.delete(id); this._changed(); }
+  kick(id, why) {
+    const c = this.conns.get(id); if (c) { try { c.send({ t: why || 'full' }); } catch (e) { } setTimeout(() => c.close(), 300); }
+    const m = this.rel.get(id); if (m) { m.pub(this.base + 'k', { id, why }); this.rel.delete(id); this.players.delete(id); this.seen.delete(id); this._changed(); }
   }
   // guest side: the host's combined world packet
   _fromHost(d) {
     if (!d || typeof d !== 'object') return;
     if (d.t === 'full') { this._state('full'); return; }
+    if (d.t === 'kicked') { this._state('kicked'); return; }
     if (d.t !== 'w' || !okCard(d.p)) return;
     const m = new Map(), now = performance.now();
     for (const id in d.p) { if (id === this.myId || !okCard(d.p[id])) continue; m.set(id, d.p[id]); if (this.players.get(id) !== d.p[id]) this.seen.set(id, now); }
@@ -7725,6 +7751,7 @@ const SOCIAL = {
     if (q.k === 'req' && age < 14 * 864e5) { // they added you: you're friends both ways
       if (!this.isFriend(q.fc)) { this.friends().push({ fc: q.fc, n: nm }); storeSave(); UI.toast('👋 ' + nm + ' added you as a friend'); }
       this.dirty = true;
+    } else if (q.k === 'gift' && age < 14 * 864e5) { this.gotGift(q);
     } else if (q.k === 'inv' && age < 180000 && typeof q.c === 'string') this.showInvite({ fc: q.fc, n: nm, c: netCleanCode(q.c), m: cleanName(q.m, 20) });
   },
   // ---------- outgoing ----------
@@ -7832,7 +7859,7 @@ const SOCIAL = {
   friendsHTML() {
     const order = { lobby: 0, game: 1, on: 2, off: 3 }, st = this.friends().map(f => [f, this.status(f.fc)]);
     st.sort((a, b) => order[a[1].k] - order[b[1].k] || (a[0].n || '').localeCompare(b[0].n || ''));
-    return st.map(([f, s]) => `<div class="sxrow"><i class="dot ${s.k}"></i><div><b>${esc2(f.n || f.fc)}</b><small>${esc2(s.txt)}</small></div>${s.join ? `<button class="sbtn sm y" data-sjoin="${esc2(s.join)}">Join</button>` : s.full ? '<span class="sxfull">Full</span>' : ''}<button class="sxx" data-sdel="${esc2(f.fc)}" aria-label="Remove ${esc2(f.n || f.fc)}">✕</button></div>`).join('')
+    return st.map(([f, s]) => `<div class="sxrow"><i class="dot ${s.k}"></i><div><b>${esc2(f.n || f.fc)}</b><small>${esc2(s.txt)}</small></div>${s.join ? `<button class="sbtn sm y" data-sjoin="${esc2(s.join)}">Join</button>` : s.full ? '<span class="sxfull">Full</span>' : ''}${this.giftBtn(f.fc, f.n)}<button class="sxx" data-sdel="${esc2(f.fc)}" aria-label="Remove ${esc2(f.n || f.fc)}">✕</button></div>`).join('')
       || '<p class="sxempty">No friends yet. Send them your friend code, or type theirs above. You can also tap <b>＋</b> next to anyone in a lobby with you.</p>';
   },
   onlineCount() { return this.friends().filter(f => this.status(f.fc).k !== 'off').length; },
@@ -7853,6 +7880,7 @@ const SOCIAL = {
     this.viewKey = ''; setTimeout(() => this.render(true), 700); this.render(true);
   },
   click(b) {
+    if (b.dataset.gift) { AUD.click(); this.openGift(b.dataset.gift, b.dataset.n); return; }
     if (b.dataset.sjoin) { AUD.click(); this.join(b.dataset.sjoin); }
     else if (b.dataset.sdel) { const fc = b.dataset.sdel, f = this.friends().find(x => x.fc === fc); UI.confirm('Remove friend?', 'Take ' + ((f && f.n) || fc) + ' off your friends list?', () => this.removeFriend(fc)); }
   },
@@ -7867,7 +7895,8 @@ const SOCIAL = {
   },
   lobbyKey() { return this.friends().map(f => f.fc + this.status(f.fc).k + (this.invT.has(f.fc) && Date.now() - this.invT.get(f.fc) < 15000 ? 's' : '')).join() + '|' + [...DUEL.cards.values()].map(c => c && c.fc).join(); },
   renderLobby() { if ($('lobby').classList.contains('hidden') || !DUEL.on) return; const k = this.lobbyKey(); if (k === this.lobKey) return; this.lobKey = k; DUEL.renderLobby(); },
-  addBtn(fc, n) { return fc && fc !== this.myFc() && /^[A-Z0-9]{6}$/.test(fc) && !this.isFriend(fc) ? `<button class="sw add" data-addf="${esc2(fc)}" data-n="${esc2(cleanName(n, 14))}" title="Add ${esc2(cleanName(n, 14))} as a friend" aria-label="Add ${esc2(cleanName(n, 14))} as a friend">＋</button>` : ''; },
+  addBtn(fc, n) { return this.giftBtn(fc, n) + this.addBtn2(fc, n); },
+  addBtn2(fc, n) { return fc && fc !== this.myFc() && /^[A-Z0-9]{6}$/.test(fc) && !this.isFriend(fc) ? `<button class="sw add" data-addf="${esc2(fc)}" data-n="${esc2(cleanName(n, 14))}" title="Add ${esc2(cleanName(n, 14))} as a friend" aria-label="Add ${esc2(cleanName(n, 14))} as a friend">＋</button>` : ''; },
   resultsAdds() { // on the results screen: quick-add whoever you just played with
     const D = DUEL, el = $('rs-add'); if (!el) return;
     const btns = []; for (const c of D.cards.values()) if (c && c.fc && c.fc !== this.myFc() && !this.isFriend(c.fc)) btns.push(`<button class="sbtn sm" data-addf="${esc2(c.fc)}" data-n="${esc2(cleanName(c.n, 14))}">＋ ${esc2(cleanName(c.n, 14) || 'Rider')}</button>`);
@@ -7885,7 +7914,7 @@ const SOCIAL = {
     this.publish(false);
     if (this.inv && DUEL.inMatch()) $('sx-inv').classList.add('hidden'); else if (this.inv) $('sx-inv').classList.remove('hidden');
     if (this.room) for (const u of this.users.values()) if (u.live && u.st !== 'off') u.t = Date.now();
-    this.render(false); this.renderLobby(); this.renderPop();
+    DUEL.guestKickCheck(); this.render(false); this.renderLobby(); this.renderPop();
   },
   bindUI() {
     $('sx-t-lob').onclick = () => { AUD.click(); this.tab = 'lob'; this.render(true); };
@@ -7903,11 +7932,106 @@ const SOCIAL = {
     const add2 = () => { if (this.addFriend($('fp-add').value)) { $('fp-add').value = ''; this.popKey = ''; this.renderPop(); } try { $('fp-add').blur(); } catch (e) { } };
     $('fp-addb').onclick = add2; $('fp-add').addEventListener('keydown', e => { if (e.key === 'Enter') add2(); });
     $('fp-list').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { this.click(b); this.popKey = ''; } });
+    $('cg-tok').addEventListener('input', () => { const v = $('cg-tok').value.replace(/[^0-9]/g, '').slice(0, 13); $('cg-tok').value = v ? Number(v).toLocaleString('en-US') : ''; this.giftUI(); });
+    $('cg-tok').addEventListener('keydown', e => { if (e.key === 'Enter') $('cg-tok').blur(); });
+    $('gg-x').onclick = () => { AUD.click(); $('gotgift').classList.add('hidden'); };
+    $('cg-send').onclick = () => { AUD.click(); this.sendGift(); };
+    $('cg-x').onclick = () => { AUD.click(); this.closeGift(); };
     $('sx-inv-y').onclick = () => { AUD.click(); if (this.inv) this.join(this.inv.c); };
     $('sx-inv-n').onclick = () => { AUD.click(); this.hideInvite(); };
   },
 };
 
+// ================= ADMIN GIFTS =================
+// Only the admin can gift. Gifts are signed with a private key that is stored in this file locked (encrypted) with the
+// admin code, so entering the code is the only way to unlock it; every game checks the signature with the public key
+// and throws away anything not signed by it. A gift is applied once (its id is remembered), even if it arrives twice.
+const GIFT_PUB = 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAETX3Py1HoFoqQMglhWD7UXZdzgIlRLOYMma+t7ElHM6H+d5jP9DU/F29viuB9eZQZP+OnAIto775KlAI2nAV1Gw==', GIFT_IV = '3SA2HaOe+X/+HkOi', GIFT_SEALED = '0n03QhGrEn+bzVlbTwbJp29VGbZlYkZadQHF3v4MwnB8K1ud87TJaDy3Nltv5ou/f104+7RFy0k1+irTEefExGVkb+r9oDVqZIwa6EZVnm9n7VW/9uIW9Qnmchq68ZJ+4BA8GTcR7KBZMtiNWmqkzVMSiEdBeeR1EJKo8xEzEKZcpddOa5NMnCwNKg/uRSkrio7+LKqqLg2SqQ==';
+const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), b64e = b => btoa(String.fromCharCode(...new Uint8Array(b)));
+Object.assign(SOCIAL, {
+  canGift() { return !!(SAVE.secret && SAVE.secret.admin && SAVE.secret.gk); },
+  async unlockGift(code) { // called when the admin code is entered: unlock the signing key with it
+    try {
+      const te = new TextEncoder(), km = await crypto.subtle.importKey('raw', te.encode(code), 'PBKDF2', false, ['deriveKey']);
+      const k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: te.encode('wheelie city gift'), iterations: 150000, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      const pk = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(GIFT_IV) }, k, b64d(GIFT_SEALED));
+      SAVE.secret.gk = b64e(pk); storeSave(); this.dirty = true; this.popKey = ''; this.viewKey = '';
+    } catch (e) { }
+  },
+  giftBtn(fc, n) { return this.canGift() && fc && fc !== this.myFc() && /^[A-Z0-9]{6}$/.test(fc) ? `<button class="gfb" data-gift="${esc2(fc)}" data-n="${esc2(cleanName(n, 14))}" title="Gift ${esc2(cleanName(n, 14))}" aria-label="Gift ${esc2(cleanName(n, 14))}">🎁</button>` : ''; },
+  // gifting happens in the Customize screen: tap items on every tab to pick them, type any number of tokens, hit Gift
+  openGift(fc, n) {
+    if (!this.canGift()) return;
+    this.closePop(); const from = !$('lobby').classList.contains('hidden') ? 'lobby' : 'menu';
+    UI.giftTo = { fc, n: cleanName(n, 14) || fc, sel: new Set(), from, st: game.state };
+    goCustom(); $('custom').classList.add('gifting'); $('c-gift').classList.remove('hidden'); $('cg-who').textContent = UI.giftTo.n; $('cg-tok').value = '';
+    $('cg-msg').value = ''; UI.renderCustom(); this.giftUI();
+  },
+  closeGift() {
+    const g = UI.giftTo; if (!g) return; UI.giftTo = null;
+    $('custom').classList.remove('gifting'); $('c-gift').classList.add('hidden');
+    if (g.from === 'lobby' && DUEL.on) { game.player.setBike(SAVE.bike); game.rider.setGear(equippedGear()); game.state = g.st; UI.only(['lobby']); DUEL.renderLobby(); }
+    else leaveCustom();
+  },
+  giftTokens() { const v = parseInt(String($('cg-tok').value).replace(/[^0-9]/g, ''), 10); return Math.min(1e12, Math.max(0, v || 0)); },
+  giftUI() {
+    const g = UI.giftTo; if (!g) return;
+    const c = { b: 0, g: 0, d: 0, p: 0 }; for (const k of g.sel) c[k[0]]++;
+    const a = this.giftTokens(), parts = [a ? fmt(a) + ' tokens' : '', c.b ? c.b + ' bike' + (c.b > 1 ? 's' : '') : '', c.g ? c.g + ' gear' : '', c.d ? c.d + ' drink' + (c.d > 1 ? 's' : '') : '', c.p ? c.p + ' power' + (c.p > 1 ? 's' : '') : ''].filter(Boolean);
+    $('cg-sum').textContent = parts.length ? parts.join(' · ') : 'Tap items on any tab to pick them';
+    $('cg-send').disabled = !parts.length;
+  },
+  giftPick(k) { const S = UI.giftTo.sel; if (S.has(k)) S.delete(k); else S.add(k); this.giftUI(); },
+  giftBody(g) { return { id: g.id, to: g.to, a: g.a, bk: g.bk, gr: g.gr, dr: g.dr, pw: g.pw, m: typeof g.m === 'string' ? g.m.slice(0, 140) : '', t: g.t }; }, // fixed field order: what gets signed
+  async sendGift() {
+    const G = UI.giftTo; if (!G || !this.canGift()) return;
+    const pick = c => [...G.sel].filter(k => k[0] === c).map(k => k.slice(2));
+    const body = this.giftBody({ id: Math.random().toString(36).slice(2, 12) + Date.now().toString(36), to: G.fc, a: this.giftTokens(), bk: pick('b'), gr: pick('g'), dr: pick('d'), pw: pick('p'), m: $('cg-msg').value.trim().slice(0, 140), t: Date.now() });
+    if (!body.a && !body.bk.length && !body.gr.length && !body.dr.length && !body.pw.length) return;
+    try {
+      const key = await crypto.subtle.importKey('pkcs8', b64d(SAVE.secret.gk), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+      const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, new TextEncoder().encode(JSON.stringify(body)));
+      this.send(G.fc, 'gift', { g: body, s: b64e(sig) }, 14 * 864e5);
+      UI.toast('🎁 Gift sent to ' + G.n + (this.online() ? '' : '. It\'ll go out when you\'re connected')); AUD.chime(true); this.closeGift();
+    } catch (e) { UI.toast('Couldn\'t sign the gift. Re-enter your admin code in Extras → Codes'); }
+  },
+  async gotGift(q) {
+    try {
+      const g = q.g; if (!g || g.to !== this.myFc() || typeof q.s !== 'string') return;
+      const got = SAVE.giftsGot || (SAVE.giftsGot = []); if (got.includes(g.id)) return;
+      const key = await crypto.subtle.importKey('spki', b64d(GIFT_PUB), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+      const ok = await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, b64d(q.s), new TextEncoder().encode(JSON.stringify(this.giftBody(g))));
+      if (!ok || got.includes(g.id)) return;
+      got.push(g.id); if (got.length > 80) got.splice(0, got.length - 80);
+      const L = (x, ok) => (Array.isArray(x) ? x : []).slice(0, 300).filter(id => typeof id === 'string' && ok(id));
+      const gearIds = new Set(); for (const c in GEAR) for (const it of GEAR[c]) gearIds.add(it.id);
+      const a = Math.max(0, Math.min(1e12, Math.floor(+g.a || 0))), bk = L(g.bk, id => BIKES.some(b => b.id === id)), gr = L(g.gr, id => gearIds.has(id)), dr = L(g.dr, id => DRINKS.some(d => d.id === id)), pw = L(g.pw, id => POWER_LIST.some(d => d.id === id));
+      if (a) SAVE.tokens += a;
+      for (const id of bk) SAVE.bikes[id] = Object.assign(SAVE.bikes[id] || { up: { eng: 0, grip: 0, bal: 0 }, paint: 0 }, { owned: true });
+      for (const id of gr) if (!SAVE.gear.owned.includes(id)) SAVE.gear.owned.push(id);
+      for (const id of dr) if (!SAVE.brew.owned.includes(id)) SAVE.brew.owned.push(id);
+      for (const id of pw) if (!SAVE.powers.owned.includes(id)) SAVE.powers.owned.push(id);
+      storeSave(); UI.tokens(); AUD.chime(true);
+      this.showGot(cleanName(q.n, 14) || 'the admin', typeof g.m === 'string' ? g.m.slice(0, 140) : '', a, bk, gr, dr, pw);
+    } catch (e) { }
+  },
+  // the pop-up on the receiving end: their message, then a preview of everything that came with it
+  showGot(from, msg, a, bk, gr, dr, pw) {
+    const gi = id => { for (const c in GEAR) for (const it of GEAR[c]) if (it.id === id) return it; return null; };
+    const tile = (icon, name, sub) => `<div class="gg"><div class="ggi">${icon}</div><b>${esc2(name)}</b>${sub ? `<small>${esc2(sub)}</small>` : ''}</div>`;
+    let h = '';
+    if (a) h += `<div class="ggtok"><i></i><b>+${fmt(a)}</b><span>tokens</span></div>`;
+    const tiles = [
+      ...bk.map(id => { const d = bikeDef(id), c = d.paints && d.paints[0] ? d.paints[0] : [0x888888, 0x444444]; return tile(`<span class="ggbk" style="background:${hex(c[0])};--c2:${hex(c[1])}">🏍️</span>`, d.name, 'Bike'); }),
+      ...gr.map(id => { const it = gi(id); if (!it) return ''; return tile(`<span class="ggc"><i style="background:${hex(it.c1)}"></i><i style="background:${hex(it.c2 != null ? it.c2 : it.c1)}"></i></span>`, it.name, 'Gear'); }),
+      ...dr.map(id => { const d = drinkDef(id); return tile(`<span class="ggbt"><i style="background:${hex(d.bottle)}"></i><i style="background:${hex(d.liquid)}"></i><i style="background:${hex(d.label)}"></i></span>`, d.name, 'Brewski'); }),
+      ...pw.map(id => { const d = powerDef(id); return tile(`<span class="ggpw">${d.icon}</span>`, d.name, 'Power'); }),
+    ].join('');
+    if (tiles) h += `<div class="gggrid">${tiles}</div>`;
+    $('gg-from').textContent = from; $('gg-msg').textContent = msg; $('gg-msg').classList.toggle('hidden', !msg);
+    $('gg-items').innerHTML = h; $('gotgift').classList.remove('hidden'); AUD.chime(true);
+  },
+});
 // ---- 97_duel.js ----
 // ================= ONLINE MULTIPLAYER (1v1 · 2v2 · 3v3 · free-for-all) =================
 // Host-authoritative session + traffic, rider-authoritative bikes: each player simulates their own bike and
@@ -8125,6 +8249,7 @@ const DUEL = {
     t.onChange = m => this.gotCards(m);
     t.onState = (s, info) => {
       if (s === 'dead') { if (this.role === 'guest') { const was = this.phase; this.cleanup(); goMenu(); if (was !== 'connecting') UI.toast(info === 'closed' ? 'The host closed the game' : 'Connection lost'); } else UI.toast('Connection lost'); }
+      else if (s === 'kicked') this.kickedOut();
       else if (s === 'full') { this.cleanup(); UI.only(['mp']); this.say('mp-msg', this.errText('full', true), true); }
       else if (s === 'online' || s === 'offline') { if (this.phase === 'lobby') this.renderLobby(); else if (s === 'offline' && this.role === 'host') UI.toast('Reconnecting… keep the game open'); }
       else if (s === 'nohost' && this.phase === 'connecting') { this.cleanup(); UI.only(['mp']); this.say('mp-msg', this.errText('nohost', true), true); }
@@ -8132,6 +8257,7 @@ const DUEL = {
   },
   reset() {
     if (this.t) this.t.close();
+    this.kickedFc = new Set(); this.kickedIds = new Set(); this.krDone = new Set(); this.kickReq = null; this.myAp = null; this.myApKey = '';
     for (const g of this.ghosts.values()) g.setVisible(false);
     Object.assign(this, { t: null, phase: 'idle', mid: 0, roster: [], pl: [], kickCD: 0, kickDone: true, kh: null, hitCars: [], fin: null, paused: false, code: '', tw: null, resShown: false, lobKey: '', half: 1, hz: null, sb: null, lastWh: 0 });
     this.lastSh = new Map(); this.lastSb = new Map(); this.lastCr = new Map(); this.cards = new Map(); this.memo = new Map(); this.lastKh = new Map(); this.lastTw = new Map(); this.lastCh = new Map(); this.ramT = new Map();
@@ -8317,10 +8443,12 @@ const DUEL = {
   // host: keep the roster in line with who is actually connected; enforce caps; balance teams
   updateRoster() {
     if (this.role !== 'host') return;
+    this.hostKickChecks();
     const R = this.rules(), me = this.myId(), here = new Set([me, ...this.cards.keys()]);
     const before = JSON.stringify(this.roster);
-    this.roster = this.roster.filter(r => here.has(r[0]));
+    this.roster = this.roster.filter(r => here.has(r[0]) && !this.isKicked(r[0], this.cards.get(r[0])));
     for (const id of here) {
+      if (id !== me && this.isKicked(id, this.cards.get(id))) { if (!this.kickedIds.has(id)) { this.kickedIds.add(id); if (this.t.kick) this.t.kick(id, 'kicked'); } continue; } // kicked: stays out
       if (this.roster.some(r => r[0] === id)) continue;
       if (this.roster.length >= R.M.cap) { if (this.t.kick) this.t.kick(id); continue; } // room is full
       this.roster.push([id, R.M.teams ? this.lighterTeam() : 0]);
@@ -8370,10 +8498,10 @@ const DUEL = {
     const card = id => id === me ? { n: this.name(), b: SAVE.bike } : (this.cards.get(id) || {});
     const hostId = host ? me : this.t.hostId;
     const row = (id, team) => {
-      const c = card(id), tags = [id === me ? 'you' : '', id === hostId ? 'host' : ''].filter(Boolean).join(' · ');
+      const c = card(id), tags = [id === me ? 'you' : '', id === hostId ? 'host' : '', this.isAdmin(id) ? '👑 admin' : ''].filter(Boolean).join(' · ');
       const full = this.teamCount(1 - team) >= M.cap / 2, can = host || !full; // the host can always swap people around
       const btn = M.teams && ((id === me) || host) ? `<button class="sw" data-sw="${esc2(id)}" title="${full ? 'Swap with the other team' : 'Switch team'}" ${can ? '' : 'disabled'}>⇄</button>` : '';
-      return `<div class="rrow"><b>${esc2(cleanName(c.n, 14) || 'Rider')}</b><span>${esc2(bikeDef(String(c.b)).name)}${tags ? ' · ' + tags : ''}</span>${btn}${id === me ? '' : SOCIAL.addBtn(c.fc, c.n)}</div>`;
+      return `<div class="rrow"><b>${esc2(cleanName(c.n, 14) || 'Rider')}</b><span>${esc2(bikeDef(String(c.b)).name)}${tags ? ' · ' + tags : ''}</span>${btn}${id === me ? '' : SOCIAL.addBtn(c.fc, c.n)}${this.kickBtn(id, c.n)}</div>`;
     };
     let html = '';
     if (M.teams) {
@@ -8407,6 +8535,8 @@ const DUEL = {
       : inMatch ? 'A match is in progress — you\'ll ride in the next round.' : 'Waiting for the host to start…');
   },
   lobbyClick(b) {
+    if (b.dataset.kick) { this.askKick(b.dataset.kick, b.dataset.n); return; }
+    if (b.dataset.gift) { SOCIAL.openGift(b.dataset.gift, b.dataset.n); return; }
     if (b.dataset.addf) { SOCIAL.addFriend(b.dataset.addf, b.dataset.n); this.renderLobby(); return; }
     if (b.dataset.sinv) { if (!b.disabled) SOCIAL.invite(b.dataset.sinv); return; }
     if (b.dataset.sw != null) { if (b.disabled) return; const id = b.dataset.sw; if (this.role === 'host') { this.hostSwap = true; this.switchTeam(id, 1 - this.teamOf(id)); this.hostSwap = false; } else if (id === this.myId()) this.requestSwitch(); return; }
@@ -8713,6 +8843,9 @@ const DUEL = {
       g: [e.helmet, e.top, e.pants, e.shoes, e.gloves, e.skin, e.chain || 'c_none'], st: [r2(st.top), r2(st.acc)], lk: this.lookCard(), ph: this.phase === 'connecting' ? 'lobby' : this.phase, mid: this.mid };
     if (this.role === 'host') { if (this.set.priv === 'friends' && !this.inMatch()) c.fr = SOCIAL.friends().map(f => f.fc).slice(0, 60); c.set = Object.assign({}, this.set); c.tn = this.tn.slice(); c.ro = this.roster.map(r => [r[0], r[1]]); c.pl = this.pl.map(r => r.slice()); }
     else if (this.tw) c.tw = this.tw;
+    if (this.role === 'host' && this.kickedIds.size) c.kk = [...this.kickedIds].slice(-30);
+    if (this.role === 'guest' && this.kickReq) c.kr = this.kickReq;
+    const ap = this.adminProof(); if (ap) c.ap = ap;
     if (this.inMatch()) {
       c.sc = this.score(); c.fin = this.fin; if (!this.isCb()) c.dm = Math.round(this.distM || 0); c.al = P.alive && game.state === 'play' ? 1 : 0; c.pr = P.alive && P.protect > 0 ? 1 : 0;
       if (c.al) {
@@ -8970,6 +9103,85 @@ Ghost.prototype.drinkUpd = function (c) {
   this.btl.visible = !!d && w > 0.05 && this.vis && this.alive && !!c.al;
   if (this.btl.visible) placeBottle(this.rider, this.btl, w);
 };
+
+// ---- 97k_kick.js ----
+// ================= KICKING PLAYERS =================
+// The host can kick anyone in their lobby, except the admin. The admin can kick anyone (except the host) in any lobby
+// they're in, theirs or not. Proof of admin is a signature from the admin key (see ADMIN GIFTS in 96b_social.js)
+// tied to this room code and this player's connection, so it can't be copied onto someone else.
+// A kicked player can't rejoin that lobby (blocked by friend code too).
+Object.assign(SOCIAL, {
+  _sk: null, _vk: null,
+  async signStr(str) {
+    if (!this.canGift()) return null;
+    try {
+      if (!this._sk) this._sk = await crypto.subtle.importKey('pkcs8', b64d(SAVE.secret.gk), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+      return b64e(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, this._sk, new TextEncoder().encode(str)));
+    } catch (e) { return null; }
+  },
+  async verifyStr(str, sig) {
+    try {
+      if (typeof sig !== 'string' || sig.length > 200) return false;
+      if (!this._vk) this._vk = await crypto.subtle.importKey('spki', b64d(GIFT_PUB), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+      return await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, this._vk, b64d(sig), new TextEncoder().encode(str));
+    } catch (e) { return false; }
+  },
+});
+Object.assign(DUEL, {
+  kickedFc: new Set(), kickedIds: new Set(), adminOk: new Map(), krDone: new Set(), myAp: null, myApKey: '', kickReq: null,
+  // ---- who's the admin ----
+  isAdmin(id) {
+    if (id === this.myId()) return SOCIAL.canGift();
+    const c = this.cards.get(id); if (!c || typeof c.ap !== 'string') return false;
+    const k = id + ':' + c.ap; if (!this.adminOk.has(k)) { this.adminOk.set(k, false); SOCIAL.verifyStr('wc-admin:' + this.code + ':' + id, c.ap).then(ok => { this.adminOk.set(k, ok); if (ok && this.phase === 'lobby') this.renderLobby(); }); }
+    return this.adminOk.get(k) === true;
+  },
+  adminProof() { // signed once per room + connection
+    const key = this.code + ':' + this.myId(); if (!SOCIAL.canGift() || !this.code || !this.myId()) return null;
+    if (this.myApKey !== key) { this.myApKey = key; this.myAp = null; SOCIAL.signStr('wc-admin:' + key).then(s => { if (this.myApKey === key) { this.myAp = s; this.publish(true); } }); }
+    return this.myAp;
+  },
+  canKick(id) {
+    if (!this.on || this.phase !== 'lobby' || !id || id === this.myId() || this.isAdmin(id)) return false;
+    if (this.role === 'host') return true;
+    return SOCIAL.canGift() && id !== (this.t && this.t.hostId); // admin in someone else's lobby: anyone but the host
+  },
+  kickBtn(id, n) { return this.canKick(id) ? `<button class="sw kk" data-kick="${esc2(id)}" data-n="${esc2(cleanName(n, 14))}" title="Kick ${esc2(cleanName(n, 14))}" aria-label="Kick ${esc2(cleanName(n, 14))}">⛔</button>` : ''; },
+  askKick(id, n) {
+    if (!this.canKick(id)) return;
+    UI.confirm('Kick ' + (n || 'this rider') + '?', 'They\'ll be removed from the lobby and can\'t rejoin it.', async () => {
+      if (this.role === 'host') this.kickPlayer(id, false);
+      else { // admin as a guest: ask the host, with proof
+        const me = this.myId(), s = await SOCIAL.signStr('wc-kick:' + this.code + ':' + me + ':' + id);
+        if (!s) { UI.toast('Couldn\'t sign that. Re-enter your admin code in Extras → Codes'); return; }
+        this.kickReq = { id, s }; this.publish(true); UI.toast('Kicking ' + (n || 'rider') + '…');
+        setTimeout(() => { if (this.kickReq && this.kickReq.id === id) { this.kickReq = null; this.publish(true); } }, 8000);
+      }
+    });
+  },
+  kickPlayer(id, byAdmin) { // host only
+    if (this.role !== 'host' || id === this.myId() || this.isAdmin(id)) return;
+    const c = this.cards.get(id), n = cleanName(c && c.n, 14) || 'Rider';
+    if (c && c.fc) this.kickedFc.add(c.fc); this.kickedIds.add(id);
+    if (this.t && this.t.kick) this.t.kick(id, 'kicked');
+    this.updateRoster(); this.publish(true); if (this.phase === 'lobby') this.renderLobby();
+    UI.toast(byAdmin ? '⛔ The admin kicked ' + n : '⛔ Kicked ' + n);
+  },
+  isKicked(id, c) { return this.kickedIds.has(id) || !!(c && c.fc && this.kickedFc.has(c.fc)); },
+  hostKickChecks() { // host: admin kick requests coming in on guests' cards
+    if (this.role !== 'host' || !this.on) return;
+    for (const [id, c] of this.cards) {
+      const kr = c && c.kr; if (!kr || typeof kr.id !== 'string' || typeof kr.s !== 'string') continue;
+      const k = id + ':' + kr.s; if (this.krDone.has(k)) continue; this.krDone.add(k);
+      SOCIAL.verifyStr('wc-kick:' + this.code + ':' + id + ':' + kr.id, kr.s).then(ok => { if (ok && this.on) this.kickPlayer(kr.id, true); });
+    }
+  },
+  guestKickCheck() { // guest: did the host list me as kicked?
+    if (this.role !== 'guest' || !this.on) return;
+    const h = this.hostCard(), me = this.myId(); if (h && Array.isArray(h.kk) && h.kk.includes(me)) this.kickedOut();
+  },
+  kickedOut() { this.cleanup(); goMenu(); this.openMenu(); this.say('mp-msg', 'You were kicked from that lobby.', true); UI.toast('⛔ You were kicked from the lobby'); },
+});
 
 // ---- 98_police.js ----
 // ================= POLICE CHASES: 5-star wanted level =================
@@ -9526,7 +9738,7 @@ function bindUI() {
   click('rs-again', () => DUEL.start()); click('rs-lobby', () => DUEL.backToLobby()); click('rs-leave', () => DUEL.leave()); click('b-custom', goCustom); click('b-settings', () => { UI.prevScreen = 'menu'; UI.renderSettings(); UI.only(['settings']); });
   click('b-help', () => { game.helpThenPlay = false; UI.only(['help']); });
   click('help-ok', () => { if (game.helpThenPlay) { game.helpThenPlay = false; startRun(); } else goMenu(); });
-  click('c-back', leaveCustom);
+  click('c-back', () => UI.giftTo ? SOCIAL.closeGift() : leaveCustom());
   click('cr-respawn', respawn); click('cr-menu', goMenu);
   click('cr-death', () => { SAVE.settings.deaths = SAVE.settings.deaths === false; storeSave(); syncDeathSw(); AUD.click && AUD.click(); });
   click('p-resume', resume); click('p-respawn', () => { game.state = 'crashed'; game.lost = 0; respawn(); }); click('p-menu', () => { if (DUEL.inMatch()) DUEL.leave(); else goMenu(); });
@@ -9539,6 +9751,11 @@ function bindUI() {
   $('c-body').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; AUD.init();
     const d = b.dataset, P = game.player;
+    if (UI.giftTo && (d.bike || d.item || d.drink || d.power)) { // gifting: tap to pick (and still preview)
+      AUD.click(); SOCIAL.giftPick(d.bike ? 'b:' + d.bike : d.item ? 'g:' + d.item : d.drink ? 'd:' + d.drink : 'p:' + d.power);
+      if (d.bike) { UI.cBike = d.bike; P.setBike(d.bike); } else if (d.drink) UI.cDrink = d.drink; else if (d.power) UI.cPower = d.power; else UI.cItem = d.item;
+      UI.renderCustom(); return;
+    }
     if (d.bike) { AUD.click(); UI.cBike = d.bike; P.setBike(d.bike); UI.renderCustom(); }
     else if (d.paint != null) { AUD.click(); const sv = SAVE.bikes[UI.cBike]; sv.paint = +d.paint; delete sv.cp; storeSave(); P.setBike(UI.cBike); UI.renderCustom(); }
     else if (d.cp) { // custom colour: start from the current colours, change one slot
