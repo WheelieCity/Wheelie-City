@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="wc-build" content="build 118">
+<meta name="wc-build" content="build 119">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -604,6 +604,8 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
 @media (max-width:760px){#lobby .lrow:has(.seg button:nth-child(3)){grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){#menu .mtr{flex-direction:column;align-items:flex-end;gap:6px}#menu .mtr .ibtn{width:42px;height:42px;font-size:19px}}
 @media (max-height:420px) and (max-width:720px){#menu .bot .hint{display:none}}
+.screen .card{max-width:100%;box-sizing:border-box}#lobby .card{width:min(880px,100%)!important}#mp .mpwrap{width:100%;max-width:100%;box-sizing:border-box}#mp .mpwrap>.card{min-width:0;flex:1 1 0;max-width:440px}
+@media (max-width:640px),(max-aspect-ratio:1/1){#mp .mpwrap>.card{flex:none;max-width:100%}}
 .frbtn{position:relative;font-size:20px}.frbtn i{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:#31d158;color:#111;font:900 12px/20px system-ui,sans-serif;font-style:normal;padding:0 4px;box-sizing:border-box;box-shadow:0 0 0 2px #111}
 #fp{position:fixed;inset:0;z-index:58;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:calc(10px + var(--sat)) 10px 10px}
 #fp .card{width:min(440px,94vw);max-height:calc(100vh - 30px);max-height:calc(100dvh - 30px);overflow:auto;-webkit-overflow-scrolling:touch}
@@ -645,7 +647,7 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
     <button class="sbtn" id="mp-joinb">Join a game <span class="arr">→</span></button>
     <div class="joinrow hidden" id="mp-joinbox"><input id="mp-code" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Room code"><button class="sbtn" id="mp-join">Join <span class="arr">→</span></button></div>
     <p class="mpnote" id="mp-msg"></p>
-    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 118 (both players should see the same build)</p>
+    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 119 (both players should see the same build)</p>
     <button class="sbtn b sm" id="mp-back">Back <span class="arr">←</span></button>
   </div>
 </div></div>
