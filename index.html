@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="wc-build" content="build 122">
+<meta name="wc-build" content="build 123">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -648,7 +648,7 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
     <button class="sbtn" id="mp-joinb">Join a game <span class="arr">→</span></button>
     <div class="joinrow hidden" id="mp-joinbox"><input id="mp-code" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Room code"><button class="sbtn" id="mp-join">Join <span class="arr">→</span></button></div>
     <p class="mpnote" id="mp-msg"></p>
-    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 122 (both players should see the same build)</p>
+    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 123 (both players should see the same build)</p>
     <button class="sbtn b sm" id="mp-back">Back <span class="arr">←</span></button>
   </div>
 </div></div>
@@ -7325,6 +7325,7 @@ const UI = {
       <label>Touch controls${seg('touch', [['auto', 'Auto'], ['on', 'On'], ['off', 'Off']])}</label>
       <label>Wheelie control${seg('wheelCtl', [['stick', 'Analog stick'], ['button', 'Wheelie button'], ['throttle', 'Realistic throttle']])}<small style="display:block;font-weight:700;font-size:12px;opacity:.85;margin-top:4px">${S.wheelCtl === 'throttle' ? 'Tap WHEELIE (or Space) to pop the front up, then hold GAS to keep it up: the longer you hold it the harder it pulls (too long and you loop out). Ease off to settle it, BRAKE to bring it down. Stick only steers.' : S.wheelCtl === 'button' ? 'Stick only steers. WHEELIE (or Space) lifts the front as long as you hold it: feather it (tap, let go, tap) to balance, or you loop out.' : 'Pull the stick back to wheelie, push forward to lean.'}</small></label>
       <label>Death scenes<div class="seg"><button data-set="deaths" data-val="true" class="${S.deaths !== false ? 'on' : ''}">On</button><button data-set="deaths" data-val="false" class="${S.deaths === false ? 'on' : ''}">Off</button></div><small style="display:block;font-weight:700;font-size:12px;opacity:.85;margin-top:4px">Off = no driver scenes when you crash, straight to the WIPED OUT screen. Kill previews in Extras still play.</small></label>
+      <label>Frame rate${seg('fpsCap', [['0', 'Uncapped'], ['60', '60 FPS'], ['30', '30 FPS']])}<small style="display:block;font-weight:700;font-size:12px;opacity:.85;margin-top:4px">30 is the steadiest and saves battery. Uncapped runs as fast as your screen allows.</small></label>
       <label>FPS counter${seg('showFps', [[false, 'Off'], [true, 'On']])}</label>
       <label>Button layout<button class="sbtn sm" id="set-layout" style="margin-top:6px">Move buttons <span class="arr">✥</span></button><small style="display:block;font-weight:700;font-size:12px;opacity:.85;margin-top:4px">Drag the touch buttons wherever you like. Portrait and landscape are saved separately.</small></label>
       <label>Backup progress<div class="seg"><button id="set-export">Copy save code</button><button id="set-import">Load save code</button></div><small style="display:block;font-weight:700;font-size:12px;opacity:.85;margin-top:4px">Updates never wipe your progress. Deleting the home screen icon does, so keep a save code somewhere safe.</small></label>
@@ -9907,6 +9908,8 @@ function sizeCheck(now) { // a few times a second: catches every way the screen 
 function loop(now) {
   sizeCheck(now); if (game.wantSize) applySize();
   requestAnimationFrame(loop);
+  const cap = +SAVE.settings.fpsCap || 0; // frame rate cap: skip screen refreshes to hold a steady 30 / 60
+  if (cap && now - (game.lastF || 0) < 1000 / cap - 3) return; game.lastF = now;
   const real = Math.min(0.05, (now - game.last) / 1000); game.last = now;
   const st = game.state, P = game.player, W = game.world, V = game.verlet, cam = game.cam;
   // slow motion after crash
