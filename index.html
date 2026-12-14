@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="wc-build" content="build 116">
+<meta name="wc-build" content="build 117">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -315,7 +315,7 @@ body.touchmode #speed{bottom:auto;top:calc(88px + var(--sat));left:calc(12px + v
   <div id="fuse" class="hidden"><b>WHEELIE IN</b><small id="fz-s">12.0s</small><i></i></div>
   <div id="wanted" class="hidden"><b>WANTED</b><small id="wd-s">3.0s</small><i></i></div>
   <div id="cbwarn" class="hidden"><b id="cbw-t">COP LASER ON YOU</b><small id="cbw-s"></small></div>
-  <button id="kickhud" class="hidden" aria-label="Kick"><b>KICK</b><small id="kick-s">Q</small></button>
+  <div id="cu-hud" class="hidden">⚡ CATCH-UP BOOST</div><button id="kickhud" class="hidden" aria-label="Kick"><b>KICK</b><small id="kick-s">Q</small></button>
 </div>
 <style>
 #duelbar{position:absolute;left:50%;top:calc(6px + var(--sat));transform:translateX(-50%);display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:0;min-width:min(420px,64vw);border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.4)}
@@ -596,6 +596,7 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
 #custom.gifting .tabs::before{content:'🎁 Tap to pick';font-weight:900;font-size:12px;color:#31d158;align-self:center;margin-right:6px}
 @media (max-width:760px),(max-aspect-ratio:1/1){#custom.gifting .tabs::before{display:none}.giftbox{width:min(220px,56vw);padding:10px}}
 #lb-roster .rrow{grid-template-columns:minmax(0,1fr)}#lb-roster .rrow>b{grid-row:1;grid-column:1}#lb-roster .rrow>span{grid-row:2;grid-column:1}#lb-roster .rrow>button{grid-row:1/3!important;grid-column:auto!important;margin-left:4px;width:auto}.rrow .sw.kk{background:#ff3b30;color:#fff;font-size:15px}
+#cu-hud{position:fixed;z-index:11;left:50%;top:calc(64px + var(--sat));transform:translateX(-50%);background:#31d158;color:#111;font-weight:900;font-size:13px;padding:3px 10px;border-radius:7px;pointer-events:none;animation:cupulse 1s ease-in-out infinite alternate}@keyframes cupulse{to{opacity:.6}}
 .frbtn{position:relative;font-size:20px}.frbtn i{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:#31d158;color:#111;font:900 12px/20px system-ui,sans-serif;font-style:normal;padding:0 4px;box-sizing:border-box;box-shadow:0 0 0 2px #111}
 #fp{position:fixed;inset:0;z-index:58;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:calc(10px + var(--sat)) 10px 10px}
 #fp .card{width:min(440px,94vw);max-height:calc(100vh - 30px);max-height:calc(100dvh - 30px);overflow:auto;-webkit-overflow-scrolling:touch}
@@ -637,7 +638,7 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
     <button class="sbtn" id="mp-joinb">Join a game <span class="arr">→</span></button>
     <div class="joinrow hidden" id="mp-joinbox"><input id="mp-code" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Room code"><button class="sbtn" id="mp-join">Join <span class="arr">→</span></button></div>
     <p class="mpnote" id="mp-msg"></p>
-    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 116 (both players should see the same build)</p>
+    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 117 (both players should see the same build)</p>
     <button class="sbtn b sm" id="mp-back">Back <span class="arr">←</span></button>
   </div>
 </div></div>
@@ -3502,7 +3503,7 @@ class Player {
     const I = this.inp, st = this.st, G = this.G, k = this.def.kind;
     this.lifeT += dt;
     let th = this.pitch, w = this.pitchV, v = this.speed;
-    const bo = this.boost || 0, top = st.top * (1 + 0.5 * bo); // Nitro
+    const bo = this.boost || 0, top = st.top * (1 + 0.5 * bo) * (DUEL.on && DUEL.inRace() ? this.rb || 1 : 1); // Nitro; online catch-up
     // stance
     this.standAmt = damp(this.standAmt, this.stand ? 1 : 0, 7, dt);
     let noThr = 0, diff = 0;
@@ -8264,6 +8265,7 @@ const DUEL = {
     this.tn = ['', ''];
   },
   cleanup() { // leave the session entirely (no screen change)
+    $('cu-hud').classList.add('hidden'); this.cuOn = false; game.player.rb = 1; this.lunge = null;
     if (this.t) this.t.close();
     this.reset(); this.on = false; this.role = null;
     const W = game.world, P = game.player; W.remote = false; W.clearRemote(); W.foci = []; W.noPolice = false;
@@ -8611,9 +8613,15 @@ const DUEL = {
   respawn() {
     const P = game.player, V = game.verlet, W = game.world;
     let z = P.z; if (game.bikeIdx && V.P.length) z = Math.max(z, V.P[game.bikeIdx[0]].p[2]); z += 6;
+    let sp = Math.min(P.st.top * 0.35, 11);
+    if (!this.rules().M.cb) { // back in with the pack: just behind the nearest rider who's ahead of you
+      let near = null;
+      for (const [id, g] of this.ghosts) { const c = this.cards.get(id); if (!g.init || !c || c.mid !== this.mid || !c.al) continue; if (g.s.z > z + 14 && (!near || g.s.z < near.z)) near = { z: g.s.z, v: g.s.speed || 0 }; }
+      if (near) { z = near.z - 12; sp = Math.max(sp, Math.min(near.v * 0.85, P.st.top * 0.8)); game.popup('BACK WITH THE PACK', 'nm'); }
+    }
     V.clear(); W.obstacles.length = 0; game.rider.setVisible(true);
     // traffic is shared, so a respawn never deletes cars; you ride through them for a few seconds, blinking
-    P.setBike(SAVE.bike); P.reset(z, ROAD.lanes[randi(0, 1)], Math.min(P.st.top * 0.35, 11)); P.protect = 2.5;
+    P.setBike(SAVE.bike); P.reset(z, ROAD.lanes[randi(0, 1)], sp); P.protect = 2.5; this.lunge = null;
     INPUT.clearTrick(); game.state = 'play'; game.timeScale = 1; game.slow = 0; UI.only([]); setHUD(true);
     this.publish(true);
   },
@@ -8629,7 +8637,7 @@ const DUEL = {
     this.phase = 'over'; this.overT = 0;
     if (P.alive && P.trick && P.trick.t > 0.5) P.bank(); else if (P.trick) P.trick = null;
     this.fin = Math.round(game.runPts);
-    this.showCd('TIME!'); AUD.chime(true); $('kickhud').classList.add('hidden');
+    this.showCd('TIME!'); AUD.chime(true); $('kickhud').classList.add('hidden'); $('cu-hud').classList.add('hidden'); this.cuOn = false; P.rb = 1; this.lunge = null;
     this.publish(true);
   },
   distStr(m) { return SAVE.settings.units === 'kmh' ? (m / 1000).toFixed(2) + ' km' : (m / 1609.34).toFixed(2) + ' mi'; },
@@ -8676,15 +8684,42 @@ const DUEL = {
     let best = null, bd = 1e9;
     for (const [id, g] of this.live()) { if (!this.foe(id)) continue; const d = Math.hypot(g.s.x - P.x, g.s.z - P.z); if (d < bd) { bd = d; best = [id, g]; } }
     let side = this.lastSide || 1, aim = 0, target = null;
-    if (best && bd < 8) {
+    if (best && bd < 10) { // in range: lunge at them (see lungeStep) so the kick actually connects
       const g = best[1].s, wb = best[1].G.wb, gx = g.x + Math.sin(g.yaw) * wb * 0.45, gz = g.z + Math.cos(g.yaw) * wb * 0.45;
       const lat = (gx - P.x) * Math.cos(P.yaw) - (gz - P.z) * Math.sin(P.yaw); side = lat >= 0 ? 1 : -1;
       const fw = (gx - P.x) * Math.sin(P.yaw) + (gz - P.z) * Math.cos(P.yaw); aim = clamp(fw - P.G.seat[2], -0.35, 0.6);
       target = best[0];
+      this.lunge = { t: 0, dur: 0.2, id: target, side }; game.cam.shake = Math.max(game.cam.shake, 0.25);
     }
     this.lastSide = side; this.kickTarget = target;
     P.kick.t = 0; P.kick.side = side; P.kick.aim = aim; this.kickCD = 5; this.kickDone = false;
     AUD.whoosh(); $('kickhud').classList.remove('go');
+  },
+  lungeStep(dt) { // the kick dash: home in on them, right beside them, matching their speed, until the kick's done
+    const L = this.lunge, P = game.player; if (!L) return;
+    const g = this.ghosts.get(L.id); L.t += dt;
+    if (!P.alive || !g || !g.alive || L.t > 0.4 || (L.t > L.dur && this.kickDone)) { this.lunge = null; return; }
+    const Lx = Math.cos(P.yaw), Lz = -Math.sin(P.yaw), Fx = Math.sin(P.yaw), Fz = Math.cos(P.yaw), wb = g.G ? g.G.wb * 0.45 : 0.5;
+    const gx = g.s.x + Math.sin(g.s.yaw) * wb, gz = g.s.z + Math.cos(g.s.yaw) * wb;
+    const tx = gx - Lx * L.side * 0.75 - Fx * (P.G.seat[2] + 0.1), tz = gz - Lz * L.side * 0.75 - Fz * (P.G.seat[2] + 0.1);
+    const k = L.t < L.dur ? Math.min(1, dt / Math.max(0.016, L.dur - L.t + dt)) : 1;
+    P.x = clamp(P.x + (tx - P.x) * k, ROAD.xMin, ROAD.xMax); P.z += (tz - P.z) * k;
+    P.speed = Math.max(P.speed, g.s.speed || 0);
+  },
+  // catch-up: far behind the leader = more top speed (up to +35%), way out in front = a touch less (down to -8%)
+  catchUp(dt) {
+    const P = game.player, R = this.rules(); let tgt = 1;
+    if (!R.M.cb && P.alive) {
+      let lead = -1e9, n = 0;
+      for (const [id, g] of this.ghosts) { const c = this.cards.get(id); if (!g.init || !c || c.mid !== this.mid || !c.al) continue; lead = Math.max(lead, g.s.z); n++; }
+      if (n) {
+        const gap = lead - P.z;
+        if (gap > 12) tgt = 1 + 0.35 * clamp((gap - 12) / 90, 0, 1);
+        else if (gap < -12) tgt = 1 - 0.08 * clamp((-gap - 12) / 90, 0, 1);
+      }
+    }
+    P.rb = damp(P.rb || 1, tgt, 1.5, dt);
+    const on = P.rb > 1.06; if (on !== this.cuOn) { this.cuOn = on; $('cu-hud').classList.toggle('hidden', !on); }
   },
   checkKick() {
     const P = game.player; if (this.kickDone || !P.alive) return;
@@ -8757,7 +8792,7 @@ const DUEL = {
       if (this.cdT <= 0) { this.phase = 'race'; this.goT = 0.8; AUD.chime(true); this.publish(true); }
     } else if (this.phase === 'race') {
       if (this.goT > 0) { this.goT -= real; if (this.goT <= 0) $('cd').classList.add('hidden'); }
-      this.raceT -= real; this.kickCD = Math.max(0, this.kickCD - real);
+      this.raceT -= real; this.kickCD = Math.max(0, this.kickCD - real); this.lungeStep(real); this.catchUp(real);
       if (this.kickCD === 0 && !this.kickReady) { this.kickReady = true; $('kickhud').classList.add('go'); } else if (this.kickCD > 0) this.kickReady = false;
       if (this.raceT <= 0) this.end();
     } else if (this.phase === 'over') { this.overT += real; if (this.overT > 1.6) $('cd').classList.add('hidden'); this.maybeResults(); }
