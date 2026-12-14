@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="wc-build" content="build 120">
+<meta name="wc-build" content="build 121">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -648,7 +648,7 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
     <button class="sbtn" id="mp-joinb">Join a game <span class="arr">→</span></button>
     <div class="joinrow hidden" id="mp-joinbox"><input id="mp-code" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Room code"><button class="sbtn" id="mp-join">Join <span class="arr">→</span></button></div>
     <p class="mpnote" id="mp-msg"></p>
-    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 120 (both players should see the same build)</p>
+    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 121 (both players should see the same build)</p>
     <button class="sbtn b sm" id="mp-back">Back <span class="arr">←</span></button>
   </div>
 </div></div>
@@ -9423,15 +9423,17 @@ const COP = {
       const K = this.KIND[u.kind], c = u.car;
       if (u.aimT < 0) {
         u.nextShot -= dt;
-        if (u.nextShot <= 0 && P.z - c.z < 32 && P.alive) {
+        if (u.nextShot <= 0 && P.z - c.z < 32 && P.z - c.z > -6 && P.alive) { // only from behind you (or right alongside)
           if (t - this.lastAim < 0.75) u.nextShot = 0.3; // let the other cop's shot go first
           else { u.aimT = 0; this.lastAim = t; AUD.beep(u.kind === 'swat' ? 1040 : 880, 0.08); }
         }
       }
       if (u.aimT >= 0) {
         u.aimT += dt;
-        const m = this.muzzle(u), J = game.rider.J, body = vLerp(J.pelvis, J.neck, 0.4);
-        if (u.aimT < K.track || !u.dir) u.dir = vNorm(vSub(body, m));
+        const m = this.muzzle(u), J = game.rider.J, dz = this.lagDz(P), bj = vLerp(J.pelvis, J.neck, 0.4), body = [bj[0], bj[1], bj[2] + dz]; // where you are this frame (the body pose is a frame old: at 300+ mph that's metres behind)
+        const to = vSub(body, m), toL = vLen(to);
+        if (u.dir && toL > 1 && vDot(u.dir, to) / toL < 0.35) { u.aimT = -1; u.locked = false; u.dir = null; u.laser.visible = false; u.nextShot = 1.2; continue; } // you got away from the line (e.g. blew past it): no shot
+        if (u.aimT < K.track || !u.dir) u.dir = vNorm(to);
         else if (!u.locked) { u.locked = true; AUD.beep(1320, 0.12); }
         this.drawLine(u.laser, m, u.dir, 60, u.locked ? 0.045 : 0.025);
         u.laser.visible = !u.locked || Math.floor(u.aimT * 14) % 2 === 0;
@@ -9443,6 +9445,7 @@ const COP = {
     const up = Math.abs(dir[1]) < 0.95 ? [0, 1, 0] : [1, 0, 0], x = vScl(vNorm(vCross(up, dir)), w), y = vScl(vNorm(vCross(dir, x)), w);
     m4basis(node.local, x, y, vScl(dir, len), vAddS(from, dir, len / 2));
   },
+  lagDz(P) { if (P.isDecoy || !P.G || !game.rider.J.pelvis) return 0; return clamp(P.z + Math.cos(P.yaw || 0) * (P.G.seat ? P.G.seat[2] : 0) - game.rider.J.pelvis[2], -2, 20); }, // the rider pose (and bike matrix) are from the last frame drawn: how far you've gone since, from your live position // how far you've moved since the rider pose was taken
   fire(P, u, m) {
     const d = u.dir, K = this.KIND[u.kind], c = u.car;
     u.aimT = -1; u.locked = false; u.dir = null; u.laser.visible = false; u.nextShot = rand(K.cool[0], K.cool[1]);
@@ -9452,7 +9455,7 @@ const COP = {
     sparks(m, [0, 0, c.v], 5, 1.2);
     if (P.isDecoy) { game.popup('THEY\'RE SHOOTING YOUR DECOY', 'nm'); return; }
     // did the locked line pass through the rider (or the bike)?
-    const J = game.rider.J, pts = [J.pelvis, J.neck, J.head, vLerp(J.pelvis, J.neck, 0.5), P.wpt([0, P.G.r, P.G.wb * 0.5])];
+    const J = game.rider.J, dz = this.lagDz(P), sh = q => [q[0], q[1], q[2] + dz], pts = [sh(J.pelvis), sh(J.neck), sh(J.head), sh(vLerp(J.pelvis, J.neck, 0.5)), P.wpt([0, P.G.r, P.G.wb * 0.5])];
     let hit = false;
     for (const p of pts) { const r = vSub(p, m), along = vDot(r, d); if (along < 0) continue; const off = vLen(vAddS(r, d, -along)); if (off < 0.42) { hit = true; break; } }
     if (!hit || !P.alive) { game.popup('MISSED YOU!', 'nm'); return; }
