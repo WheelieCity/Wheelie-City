@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="wc-build" content="build 95">
+<meta name="wc-build" content="build 112">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -185,7 +185,7 @@ body.touchmode #buzz{left:calc(96px + var(--sal));width:136px}
 <div id="menu" class="screen hidden">
   <div class="top">
     <div class="title"><span class="exit">EXIT 1</span><div class="sign"><h1>WHEELIE<br>CITY</h1><p>Oncoming traffic · Wheelies · Big crashes</p></div></div>
-    <div class="mtr"><button class="ibtn fsbtn" id="m-fs" aria-label="Full screen">⛶</button><div class="tok" id="m-tok"><i></i><span>0</span></div></div>
+    <div class="mtr"><button class="ibtn frbtn" id="m-fr" aria-label="Friends" title="Friends">👥<i id="m-frn" class="hidden">0</i></button><button class="ibtn fsbtn" id="m-fs" aria-label="Full screen">⛶</button><div class="tok" id="m-tok"><i></i><span>0</span></div></div>
   </div>
   <div class="mid btns">
     <button class="sbtn" id="b-play">Play <span class="arr">↑</span></button>
@@ -576,23 +576,75 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
 @media (max-height:520px) and (min-aspect-ratio:1/1){#lobby .card{width:min(880px,96vw)}#lobby .sign{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-areas:"h s" "c s" "t s" "p s" "p b" "p m";gap:0 18px;align-items:start}
 #lobby .lobhead{grid-area:h}#lobby .tnrow{grid-area:t}#lobby .codebox{grid-area:c}#lobby .players{grid-area:p}#lobby #lb-set{grid-area:s}#lobby #lb-msg{grid-area:m;margin-top:6px}#lobby .btnrow{grid-area:b;margin-top:8px!important}#lobby .rrow{padding:2px 4px}#lobby .rrow b{font-size:13px}#lobby .rrow .sw{min-height:30px;min-width:34px}#lobby .tnrow input{min-height:34px;padding:5px 8px}#lobby .btnrow .sbtn{min-height:44px;font-size:17px}}
 @media (max-height:520px){.codebox{margin:6px 0}.codebox b{font-size:26px}.players{margin-bottom:6px}.pl{padding:5px 8px}.pl b{font-size:15px}.lrow .seg button{min-height:36px;padding:5px 9px}.res h2{font-size:32px!important}#lobby .set{gap:5px}}
+
+/* ---- friends & public lobbies ---- */
+.frbtn{position:relative;font-size:20px}.frbtn i{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:#31d158;color:#111;font:900 12px/20px system-ui,sans-serif;font-style:normal;padding:0 4px;box-sizing:border-box;box-shadow:0 0 0 2px #111}
+#fp{position:fixed;inset:0;z-index:58;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:calc(10px + var(--sat)) 10px 10px}
+#fp .card{width:min(440px,94vw);max-height:calc(100vh - 30px);max-height:calc(100dvh - 30px);overflow:auto;-webkit-overflow-scrolling:touch}
+.fphead{display:flex;align-items:center;gap:10px;margin-bottom:8px}.fphead h2{margin:0}.fphead span{font-weight:800;font-size:13px;opacity:.8}.fphead .sxx{margin-left:auto;font-size:20px;opacity:.85}
+#mp .mpwrap{display:flex;gap:14px;align-items:stretch;justify-content:center;max-height:100%;max-width:100%;min-height:0}
+#mp .mpwrap>.card{width:min(440px,46vw);max-height:100%}
+.mpside .sign{display:flex;flex-direction:column;min-height:100%;box-sizing:border-box}
+.stabs{display:flex;gap:6px;align-items:center;margin-bottom:10px}
+.stabs button{font:inherit;font-weight:900;font-size:15px;border:0;border-radius:8px;padding:8px 12px;background:rgba(0,0,0,.25);color:inherit;opacity:.8;white-space:nowrap}
+.stabs button.on{background:#fff;color:#111;opacity:1}.stabs #sx-frn{font-size:12px;opacity:.75}
+.stabs .sxref{margin-left:auto;font-size:20px;min-width:42px;padding:5px 8px;opacity:1}.sxref.spin{animation:sxspin .7s ease}@keyframes sxspin{to{transform:rotate(360deg)}}
+.sxlist{display:grid;gap:6px;margin-top:8px}
+.sxrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:8px;background:rgba(0,0,0,.22);border-radius:10px;padding:7px 10px}
+.sxrow b{display:block;font-weight:900;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sxrow small{display:block;font-weight:700;font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sxrow .sbtn{min-height:36px!important;font-size:15px!important;padding:4px 14px!important;width:auto}
+.sxfull{font-weight:900;font-size:13px;opacity:.7}
+.dot{width:11px;height:11px;border-radius:50%;background:#7a7d85;box-shadow:0 0 0 2px rgba(0,0,0,.25)}.dot.on{background:#31d158}.dot.lobby{background:#ffcc00}.dot.game{background:#ff5a3a}
+.sxx{border:0;background:none;color:inherit;font-weight:900;font-size:16px;opacity:.6;padding:4px 6px;min-width:30px}
+.sxempty{font-weight:700;font-size:14px;opacity:.85;line-height:1.4;margin:6px 2px}
+.sxme{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center;gap:2px 10px;background:#fff;color:#111;border-radius:10px;padding:8px 12px;margin-bottom:8px}
+.sxme span{font-weight:900;font-size:12px;opacity:.7}.sxme b{font-size:26px;font-weight:900;letter-spacing:.16em;grid-row:2}.sxme .sbtn{grid-row:1/3;grid-column:2;width:auto}
+#sx-add,.fcin{font:inherit;font-weight:900;font-size:20px;border:0;border-radius:8px;padding:8px 12px;min-height:44px;background:#fff;color:#111;text-transform:uppercase;letter-spacing:.14em;text-align:center;-webkit-user-select:text;user-select:text;width:100%;box-sizing:border-box}
+.sxnet{margin-top:auto!important;padding-top:10px;font-size:12px!important;opacity:.75!important}.sxnet.off{opacity:.55!important}
+.fcline b{letter-spacing:.14em;background:rgba(0,0,0,.25);border-radius:6px;padding:1px 6px;margin-left:4px}
+.rrow .sw.add,.rrow .sw.inv{grid-column:3;grid-row:1/3;margin-left:4px}.rrow .sw.inv{font-size:13px;padding:0 10px}.rrow{grid-template-columns:minmax(0,1fr) auto auto}
+.lbinv{--tc:#31d158}
+.rsadd{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 6px}.rsadd small{width:100%;font-weight:900;font-size:12px;opacity:.8}.rsadd .sbtn{width:auto;min-height:36px;font-size:14px;padding:4px 12px}
+#sx-inv{position:fixed;z-index:60;top:calc(10px + var(--sat));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:var(--sign);color:#fff;border-radius:12px;padding:8px 10px 8px 14px;box-shadow:inset 0 0 0 3px var(--sign),inset 0 0 0 5px #fff,0 8px 24px rgba(0,0,0,.5);font-weight:800;max-width:94vw}
+#sx-inv .sbtn{width:auto;min-height:38px;font-size:16px;padding:4px 16px}
+@media (max-aspect-ratio:1/1),(max-width:640px){#mp .mpwrap{flex-direction:column;overflow:auto;justify-content:flex-start;width:min(500px,94vw);touch-action:pan-y}#mp .mpwrap>.card{width:100%;max-height:none;flex:none}}
+@media (max-height:520px){.stabs button{padding:5px 9px;font-size:13px}.sxrow{padding:5px 8px}.sxme b{font-size:20px}.sxme{padding:5px 10px}}
 </style>
-<div id="mp" class="screen hidden"><div class="card"><div class="sign">
+<div id="mp" class="screen hidden"><div class="mpwrap"><div class="card"><div class="sign">
   <h2>MULTIPLAYER</h2>
-  <label class="fld">Your rider name<input id="mp-name" maxlength="14" placeholder="Rider" autocomplete="off" spellcheck="false" enterkeyhint="done"></label>
+  <label class="fld">Your username<input id="mp-name" maxlength="14" placeholder="Rider" autocomplete="off" spellcheck="false" enterkeyhint="done"></label>
+  <p class="mpnote fcline">Your friend code <b id="mp-fc">······</b></p>
   <div class="set">
     <button class="sbtn y" id="mp-host">Host a game <span class="arr">⚑</span></button>
     <button class="sbtn" id="mp-joinb">Join a game <span class="arr">→</span></button>
     <div class="joinrow hidden" id="mp-joinbox"><input id="mp-code" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Room code"><button class="sbtn" id="mp-join">Join <span class="arr">→</span></button></div>
     <p class="mpnote" id="mp-msg"></p>
-    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 95 (both players should see the same build)</p>
+    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 112 (both players should see the same build)</p>
     <button class="sbtn b sm" id="mp-back">Back <span class="arr">←</span></button>
   </div>
-</div></div></div>
+</div></div>
+<div class="card mpside"><div class="sign">
+  <div class="stabs"><button id="sx-t-lob" class="on">Public lobbies</button><button id="sx-t-fr">Friends <span id="sx-frn"></span></button><button class="sxref" id="sx-ref" aria-label="Refresh lobbies" title="Refresh">⟳</button></div>
+  <div id="sx-lob"><div class="sxlist" id="sx-lobl"></div></div>
+  <div id="sx-fr" class="hidden">
+    <div class="sxme"><span>Your friend code</span><b id="sx-code">······</b><button class="sbtn sm" id="sx-copy">Copy</button></div>
+    <div class="joinrow"><input id="sx-add" maxlength="6" placeholder="FRIEND CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-label="Friend code to add"><button class="sbtn" id="sx-addb">Add</button></div>
+    <div class="sxlist" id="sx-frl"></div>
+  </div>
+  <p class="mpnote sxnet" id="sx-net"></p>
+</div></div></div></div>
 
+<div id="fp" class="hidden" role="dialog" aria-label="Friends"><div class="card"><div class="sign">
+  <div class="fphead"><h2>FRIENDS</h2><span id="fp-n"></span><button class="sxx" id="fp-x" aria-label="Close friends">✕</button></div>
+  <div class="sxme"><span>Your friend code</span><b id="fp-code">······</b><button class="sbtn sm" id="fp-copy">Copy</button></div>
+  <div class="joinrow"><input id="fp-add" class="fcin" maxlength="6" placeholder="FRIEND CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-label="Friend code to add"><button class="sbtn" id="fp-addb">Add</button></div>
+  <div class="sxlist" id="fp-list"></div>
+  <p class="mpnote sxnet" id="fp-net"></p>
+</div></div></div>
+<div id="sx-inv" class="hidden" role="alert"><span id="sx-inv-t"></span><button class="sbtn sm y" id="sx-inv-y">Join</button><button class="sxx" id="sx-inv-n" aria-label="Dismiss invite">✕</button></div>
 <div id="lobby" class="screen hidden"><div class="card"><div class="sign">
   <div class="lobhead"><h2 id="lb-title">LOBBY</h2><span class="via" id="lb-via"></span></div>
-  <div class="codebox"><small>Room code: send it to your friend</small><b id="lb-code">·····</b><button class="sbtn y sm" id="lb-copy">Copy</button></div>
+  <div class="codebox"><small id="lb-codet">Room code: send it to your friend</small><b id="lb-code">·····</b><button class="sbtn y sm" id="lb-copy">Copy</button></div>
   <div class="tnrow hidden" id="lb-tnrow"><input id="lb-tn1" maxlength="16" placeholder="Team 1" aria-label="Team 1 name" autocomplete="off" spellcheck="false"><input id="lb-tn2" maxlength="16" placeholder="Team 2" aria-label="Team 2 name" autocomplete="off" spellcheck="false"></div>
   <div class="players" id="lb-roster"></div>
   <div class="set" id="lb-set"></div>
@@ -603,6 +655,7 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
 <div id="results" class="screen hidden"><div class="card"><div class="sign res" id="rs-sign">
   <h2 id="rs-title">YOU WIN</h2>
   <div class="stats" id="rs-stats"></div>
+  <div class="rsadd hidden" id="rs-add"></div>
   <p class="mpnote" id="rs-msg"></p>
   <div class="btnrow" id="rs-hostbtns" style="margin-top:10px"><button class="sbtn y" id="rs-again">Rematch <span class="arr">↻</span></button><button class="sbtn b" id="rs-lobby">Lobby <span class="arr">≡</span></button></div>
   <button class="sbtn r sm" id="rs-leave" style="margin-top:10px">Leave <span class="arr">✕</span></button>
@@ -2171,6 +2224,7 @@ function buildCarGeo(R, t) {
   const driver = (dx, hipY, hipZ, headY, wheel) => {
     const sh = [dx, headY - 0.25, hipZ - 0.05];
     dg.box(0.36, 0.16, 0.3, 0, 1, m4trs(dx, hipY + 0.05, hipZ + 0.08)); // lap
+    for (const sd of [1, -1]) { const kn = [dx + sd * 0.1, hipY + 0.07, hipZ + 0.42], ft = [dx + sd * 0.11, S.clear + 0.24, hipZ + 0.62]; dg.tube([dx + sd * 0.1, hipY + 0.05, hipZ + 0.1], kn, 0.075, 0x2a2c33, 0, 6); dg.tube(kn, ft, 0.06, 0x2a2c33, 0, 6); dg.box(0.1, 0.08, 0.22, 0x141416, 0, m4trs(ft[0], ft[1], ft[2] + 0.06)); } // legs
     dg.tube([dx, hipY, hipZ - 0.04], sh, 0.15, 0, 1, 8, 0.17); // torso
     dg.tube([dx, headY - 0.25, hipZ - 0.05], [dx, headY - 0.08, hipZ - 0.04], 0.05, 0, 2, 6); // neck
     dg.sphere(0.105, 10, 8, 0, 2, m4trs(dx, headY, hipZ - 0.03, 0, 0, 0, 1, 1.12, 1.02));
@@ -2258,6 +2312,16 @@ function buildCarGeo(R, t) {
       g.box(0.5, 0.1, 0.22, 0x2a5cff, 7, m4trs(-0.28, S.roof + 0.15, (S.wtop + S.rend) / 2));
       for (const s of [1, -1]) g.box(0.02, 0.42, 2.2, 0, 2, m4trs(s * (W / 2 + 0.003), S.clear + 0.35, -0.2));
     }
+    { // open the solid body's top over the cabin so the sunken interior shows (a thick door-top ledge stays at each side)
+      const nxg = Math.max(2, Math.ceil(W / 0.2)), xw = (W - 0.06) / 2 * (1 - 2 * Math.floor(nxg * 0.1 + 0.5) / nxg) + 0.002, P = g.P, I = g.I, keep = [];
+      for (let k = 0; k < I.length; k += 3) {
+        const a = I[k] * 3, b = I[k + 1] * 3, c = I[k + 2] * 3;
+        const inside = [a, b, c].every(q => Math.abs(P[q]) <= xw && P[q + 2] >= S.bbase - 0.001 && P[q + 2] <= S.hood + 0.001 && P[q + 1] > S.belt - 0.04 && P[q + 1] < S.belt + 0.06);
+        if (inside) { const uy = (P[b + 2] - P[a + 2]) * (P[c] - P[a]) - (P[b] - P[a]) * (P[c + 2] - P[a + 2]); if (Math.abs(uy) > 1e-6) continue; }
+        keep.push(I[k], I[k + 1], I[k + 2]);
+      }
+      g.I = keep;
+    }
     const nDent = g.P.length / 3, iDent = g.I.length;
     const wz = Math.min(hl - 0.85, 1.55), wzr = t === 'truck' ? -hl + 1.4 : -Math.min(hl - 0.8, 1.45);
     wheels(t === 'truck' ? [hl - 1.2, wzr, wzr + 1.1] : [wz, wzr]);
@@ -2274,13 +2338,28 @@ function buildCarGeo(R, t) {
     // cabin: dark floor over the belt line, headliner, dash, seats, steering wheel
     const cs = S.hood - S.bbase, wheelZ = S.hood - 0.45, hipZ = wheelZ - 0.58, dx = cw0 / 2 * 0.47;
     const headY = Math.min(S.roof - 0.17, S.belt + 0.62), wheelY = S.belt + 0.1;
-    cab.box(cw0 - 0.04, 0.01, cs - 0.04, 0x232428, 0, m4trs(0, S.belt + 0.006, (S.hood + S.bbase) / 2));
+    // a real sunken interior: carpeted floor down low, side walls, footwell and back wall (the body's top is cut away over it)
+    const floorY = S.clear + 0.16, nxg = Math.max(2, Math.ceil(W / 0.2)), xw = (W - 0.06) / 2 * (1 - 2 * Math.floor(nxg * 0.1 + 0.5) / nxg), cm = (S.hood + S.bbase) / 2;
+    cab.box(2 * xw, 0.02, cs, 0x2e3036, 0, m4trs(0, floorY, cm));
+    cab.box(0.02, S.belt - floorY, cs, 0x50535b, 0, m4trs(-(xw + 0.01), (S.belt + floorY) / 2, cm));
+    { // the door side's inner wall in pieces, so an open door only takes its own piece away
+      const bz_ = (S.hood + S.bbase) / 2 - 0.1, zs = [S.bbase];
+      if (!S.box && !S.bed && cs > 2.3) zs.push(S.bbase + 0.05, bz_ - 0.02); zs.push(bz_ + 0.02, S.hood - 0.02, S.hood);
+      for (let i = 0; i + 1 < zs.length; i++) if (zs[i + 1] - zs[i] > 0.005) cab.box(0.02, S.belt - floorY, zs[i + 1] - zs[i], 0x50535b, 0, m4trs(xw + 0.01, (S.belt + floorY) / 2, (zs[i] + zs[i + 1]) / 2));
+    }
+    cab.box(2 * xw, S.belt - floorY, 0.02, 0x2a2b30, 0, m4trs(0, (S.belt + floorY) / 2, S.hood - 0.01));
+    cab.box(2 * xw, S.belt - floorY, 0.02, 0x50535b, 0, m4trs(0, (S.belt + floorY) / 2, S.bbase + 0.01));
+    cab.box(2 * xw, 0.24, 0.3, 0x24252a, 0, m4trs(0, S.belt - 0.12, S.hood - 0.15)); // under the dash
     cab.box(cw1 - 0.02, 0.01, Math.max(0.3, S.wtop - S.rend - 0.05), 0x8c8e92, 0, m4trs(0, S.roof - 0.03, (S.wtop + S.rend) / 2));
     cab.box(cw0 - 0.06, 0.13, 0.4, 0x1c1d21, 0, m4trs(0, S.belt + 0.06, S.hood - 0.25));
     steering(dx, wheelY, wheelZ);
-    const seat = (x, z, w) => { cab.box(w, headY - S.belt - 0.08, 0.1, 0x2b2d33, 0, m4trs(x, (S.belt + headY - 0.08) / 2, z, -0.12, 0, 0)); cab.box(w * 0.55, 0.12, 0.09, 0x2b2d33, 0, m4trs(x, headY - 0.02, z - 0.04)); };
-    seat(dx, hipZ - 0.2, 0.46); seat(-dx, hipZ - 0.2, 0.46);
-    if (cs > 2.3) seat(0, S.bbase + 0.38, cw0 - 0.2);
+    const seat = (x, z, w, top) => { // cushion top at seat height, base down to the floor, backrest up to the headrest
+      const cb = top - 0.12, bt = headY - 0.08;
+      cab.box(w, 0.12, 0.46, 0x555862, 0, m4trs(x, top - 0.06, z + 0.25));
+      cab.box(w * 0.8, cb - floorY, 0.36, 0x2a2c31, 0, m4trs(x, (cb + floorY) / 2, z + 0.22));
+      cab.box(w, bt - cb, 0.1, 0x4a4d56, 0, m4trs(x, (bt + cb) / 2, z, -0.12, 0, 0)); cab.box(w * 0.55, 0.12, 0.09, 0x4a4d56, 0, m4trs(x, headY - 0.02, z - 0.04)); };
+    seat(dx, hipZ - 0.2, 0.46, S.belt - 0.14); seat(-dx, hipZ - 0.2, 0.46, S.belt - 0.14);
+    if (cs > 2.3) seat(0, S.bbase + 0.38, cw0 - 0.2, S.belt - 0.26);
     driver(dx, S.belt - 0.12, hipZ, headY - 0.03, [dx, wheelY, wheelZ]);
     // driver's door (car's left): panel + its window, hinged at the front edge, and the dark opening behind it
     const dz0 = bz + 0.02, dz1 = S.hood - 0.02, hinge = [W / 2, 0, dz1];
@@ -2290,8 +2369,35 @@ function buildCarGeo(R, t) {
     door.tube([px(1, S.belt) - W / 2, S.belt, dz0 - dz1], [px(1, S.roof) - W / 2, S.roof, bzt - dz1], 0.03, 0, 1, 4);
     const q = (y, z) => [px(1, y) - W / 2, y, z - dz1];
     paneQuad(doorGlass, 2, q(S.belt, bz), q(S.belt, S.hood), q(S.roof, S.wtop), q(S.roof, bzt), [1, 0, 0]);
-    hole.box(0.012, S.belt - S.clear - 0.14, dz1 - dz0 - 0.04, 0x0d0d10, 0, m4trs(W / 2 + 0.004, (S.belt + S.clear + 0.12) / 2, (dz0 + dz1) / 2));
-    info = { L, W, H: S.box || S.roof + 0.1, nDent, iDent, seat: { x: dx, z: hipZ, belt: S.belt }, hinge, doorGeo: door.build(R), doorGlassGeo: doorGlass.build(R), holeGeo: hole.build(R) };
+    // the police / taxi side stripe goes on the door where it crosses it (and the opening is thick enough to hide the body's copy)
+    const stripe = (gb, zA, zB, z0) => {
+      if (S.police) { const a = Math.max(zA, -1.3), b = Math.min(zB, 0.9); if (b > a) gb.box(0.012, 0.42, b - a, 0, 2, m4trs(0.043, S.clear + 0.35, (a + b) / 2 - z0)); }
+      if (S.taxi) { const a = Math.max(zA, -0.9), b = Math.min(zB, 0.9); if (b > a) gb.box(0.012, 0.12, b - a, 0x111111, 0, m4trs(0.043, S.belt - 0.15, (a + b) / 2 - z0)); }
+    };
+    stripe(door, dz0, dz1, dz1);
+    hole.box(0.01, 0.01, 0.01, 0x0d0d10, 0, m4trs(0, S.clear + 0.1, 0)); // (stand-in: the real opening is cut out of the body when the door opens, 93j)
+    // back door on the same side (sedans with a back seat): cut round the rear wheel
+    let rear = null, back = null;
+    if (!S.box && !S.bed && cs > 2.3) {
+      const rz1 = bz - 0.02, rzl = wzr + S.wr + 0.08, rzb = S.bbase + 0.05, yA = S.clear + 0.12, yW = 2 * S.wr + 0.06;
+      const rd = new GB(), rg = new GB(), rh = new GB(), q2 = (y, z) => [px(1, y) - W / 2, y, z - rz1];
+      rd.box(0.05, S.belt - yA, rz1 - rzl, 0, 1, m4trs(0.012, (S.belt + yA) / 2, (rzl - rz1) / 2));
+      if (rzl > rzb + 0.05) rd.box(0.05, S.belt - yW, rzl - rzb, 0, 1, m4trs(0.012, (S.belt + yW) / 2, (rzb + rzl) / 2 - rz1));
+      rd.box(0.07, 0.04, 0.12, COL.dgrey, 0, m4trs(0.045, S.belt - 0.15, rzl - rz1 + 0.14));
+      rd.tube(q2(S.belt, S.bbase), q2(S.roof, S.rend), 0.03, 0, 1, 4);
+      paneQuad(rg, 3, q2(S.belt, S.bbase), q2(S.belt, bz), q2(S.roof, bzt), q2(S.roof, S.rend), [1, 0, 0]);
+      stripe(rd, rzl, rz1, rz1);
+      const sZ = Math.max(S.bbase + 0.58, rzl + 0.08);
+      rh.box(0.01, 0.01, 0.01, 0x0d0d10, 0, m4trs(0, S.clear + 0.1, 0));
+      rear = { geo: rd.build(R), glassGeo: rg.build(R), holeGeo: rh.build(R), hinge: [W / 2, 0, rz1], mid: (rzl + rz1) / 2, seatX: dx, seatZ: sZ, cut: [{ z0: rzl, z1: rz1, y0: yA, y1: S.belt + 0.04 }, { z0: rzb, z1: rzl + 0.01, y0: yW, y1: S.belt + 0.04 }], frame: { rzl, rzb, yA, yW } };
+    }
+    if (t === 'van') { // twin rear doors, hinged at the outer edges
+      const y0 = S.clear + 0.24, y1 = S.box - 0.08, hw = W / 2 - 0.01;
+      const mk = sg => { const b = new GB(); b.box(hw, y1 - y0, 0.05, 0, 1, m4trs(-sg * hw / 2, (y0 + y1) / 2, -0.03)); b.box(hw * 0.6, 0.4, 0.012, 0x1a1d22, 0, m4trs(-sg * hw * 0.5, y1 - 0.45, -0.058)); b.box(0.04, 0.16, 0.05, COL.dgrey, 0, m4trs(-sg * (hw - 0.08), (y0 + y1) / 2, -0.07)); return b.build(R); };
+      const bh = new GB(); bh.box(W - 0.12, y1 - y0, 0.034, 0x0d0d10, 0, m4trs(0, (y0 + y1) / 2, -hl - 0.015));
+      back = { L: mk(1), R: mk(-1), hole: bh.build(R), hinge: [W / 2, 0, -hl] };
+    }
+    info = { L, W, H: S.box || S.roof + 0.1, nDent, iDent, seat: { x: dx, z: hipZ, belt: S.belt }, hinge, cut: { xw, police: !!S.police, taxi: !!S.taxi, belt: S.belt, clear: S.clear, top: Math.max(S.nose, S.belt + 0.02), bz, front: [{ z0: dz0, z1: dz1, y0: S.clear + 0.12, y1: S.belt + 0.04 }] }, doorGeo: door.build(R), doorGlassGeo: doorGlass.build(R), holeGeo: hole.build(R), rear, back };
   }
   // interior goes in the body mesh after the wheels (it never dents)
   for (let k = 0; k < cab.I.length; k++) g.I.push(cab.I[k] + g.P.length / 3);
@@ -2412,15 +2518,31 @@ const RIM_STYLES = [['stock', 'Stock'], ['five', '5-Spoke'], ['twin', 'Twin-Spok
 // Brewskies: stronger drinks fill the buzz meter faster and allow a stronger maximum effect
 const DRINKS = [
   { id: 'd_light', name: 'Light Beer', tier: 'Light Beer', str: 0.25, sip: 14, price: 0, bottle: 0x7a5418, liquid: 0xf2d27a, label: 0x1f5fd6, h: 0.23, r: 0.032 },
+  { id: 'd_shandy', name: 'Lemon Shandy', tier: 'Shandy', str: 0.29, sip: 15, price: 75, bottle: 0xd8c040, liquid: 0xf6e88a, label: 0x2a9d3a, h: 0.22, r: 0.032 },
   { id: 'd_lager', name: 'Lager', tier: 'Beer', str: 0.33, sip: 16, price: 150, bottle: 0x2f6b3a, liquid: 0xe8c050, label: 0xf2f2f2, h: 0.23, r: 0.032 },
+  { id: 'd_seltzer', name: 'Hard Seltzer', tier: 'Seltzer', str: 0.37, sip: 17, price: 220, bottle: 0xbfe6f2, liquid: 0xeaf8ff, label: 0xff4fa0, h: 0.22, r: 0.03 },
   { id: 'd_ipa', name: 'Hazy IPA', tier: 'IPA', str: 0.42, sip: 19, price: 300, bottle: 0x6b4214, liquid: 0xe0a030, label: 0xff6a00, h: 0.23, r: 0.033 },
+  { id: 'd_cider', name: 'Hard Cider', tier: 'Cider', str: 0.46, sip: 20, price: 400, bottle: 0x3a6b1a, liquid: 0xf0c060, label: 0xd62828, h: 0.24, r: 0.033 },
   { id: 'd_malt', name: 'Malt Liquor 40', tier: 'Malt Liquor', str: 0.5, sip: 22, price: 500, bottle: 0x5a3810, liquid: 0xd09028, label: 0xd62828, h: 0.31, r: 0.04 },
+  { id: 'd_dipa', name: 'Double IPA', tier: 'Double IPA', str: 0.56, sip: 23, price: 700, bottle: 0x4a2c0e, liquid: 0xd88a20, label: 0x7a3fb0, h: 0.24, r: 0.034 },
   { id: 'd_wine', name: 'Red Wine', tier: 'Wine', str: 0.62, sip: 25, price: 900, bottle: 0x1d3b22, liquid: 0x6a0f1e, label: 0xe8dcc0, h: 0.3, r: 0.037 },
+  { id: 'd_sake', name: 'Sake', tier: 'Sake', str: 0.68, sip: 27, price: 1200, bottle: 0xf2f2ee, liquid: 0xf6f2e0, label: 0x16161a, h: 0.28, r: 0.04 },
   { id: 'd_tequila', name: 'Tequila', tier: 'Tequila', str: 0.74, sip: 30, price: 1500, bottle: 0xd8ece4, liquid: 0xf0e2a8, label: 0x31d158, h: 0.26, r: 0.04 },
+  { id: 'd_rum', name: 'Spiced Rum', tier: 'Rum', str: 0.79, sip: 31, price: 2000, bottle: 0x3a2412, liquid: 0x8a4a14, label: 0xc9a227, h: 0.27, r: 0.042 },
   { id: 'd_whiskey', name: 'Whiskey', tier: 'Whiskey', str: 0.84, sip: 33, price: 2500, bottle: 0xe0d8c8, liquid: 0xa8551a, label: 0x16161a, h: 0.25, r: 0.045 },
+  { id: 'd_moon', name: 'Moonshine', tier: 'Moonshine', str: 0.9, sip: 35, price: 3200, bottle: 0xdfeef0, liquid: 0xf4f8f8, label: 0x8a6a3a, h: 0.24, r: 0.05 },
   { id: 'd_absinthe', name: 'Absinthe', tier: 'Absinthe', str: 0.95, sip: 38, price: 4000, bottle: 0x2a5a1a, liquid: 0x6adf3a, label: 0xc9a227, h: 0.3, r: 0.036 },
   { id: 'd_everclear', name: 'Everclear', tier: 'Everclear', str: 1.0, sip: 45, price: 6000, bottle: 0xe6eef2, liquid: 0xf6f8fa, label: 0xd62828, h: 0.27, r: 0.04 },
+  // past Everclear: more points than anything above, and the ride gets properly wobbly
+  { id: 'd_overproof', name: 'Overproof Rum', tier: 'Overproof', str: 1.12, sip: 48, price: 9000, bottle: 0x2a1408, liquid: 0x6a3008, label: 0xff2d55, h: 0.28, r: 0.043 },
+  { id: 'd_gin', name: 'Bathtub Gin', tier: 'Bathtub Gin', str: 1.25, sip: 52, price: 14000, bottle: 0x9ac8d8, liquid: 0xe6f6fa, label: 0x1f5fd6, h: 0.29, r: 0.042 },
+  { id: 'd_spirit', name: 'Rectified Spirit', tier: 'Pure Spirit', str: 1.4, sip: 56, price: 22000, bottle: 0xf0f0f0, liquid: 0xffffff, label: 0xd62828, h: 0.3, r: 0.038 },
+  { id: 'd_rocket', name: 'Rocket Fuel', tier: 'Rocket Fuel', str: 1.6, sip: 62, price: 35000, bottle: 0x16161a, liquid: 0xff6a00, label: 0xffcc00, h: 0.3, r: 0.045 },
+  { id: 'd_jet', name: 'Jet Fuel', tier: 'Jet Fuel', str: 1.8, sip: 68, price: 60000, bottle: 0x3a3d42, liquid: 0x3ad0ff, label: 0xf2f2f2, h: 0.31, r: 0.046 },
+  { id: 'd_lightning', name: 'Liquid Lightning', tier: 'Lightning', str: 2.0, sip: 75, price: 100000, bottle: 0x1a1030, liquid: 0xd8ff3a, label: 0x7a3fb0, h: 0.3, r: 0.042 },
+  { id: 'd_blackout', name: 'The Blackout', tier: 'Blackout', str: 2.5, sip: 85, price: 250000, bottle: 0x0a0a0c, liquid: 0x2a0a3a, label: 0xff2d55, h: 0.33, r: 0.048 },
 ];
+const DRINK_MAX = DRINKS[DRINKS.length - 1].str;
 function drinkDef(id) { return DRINKS.find(d => d.id === id) || null; }
 const UPG = [
   { id: 'eng', name: 'Engine', desc: '+top speed, +acceleration' },
@@ -3473,7 +3595,7 @@ class Player {
     this.tricks(dt);
   }
   collide() {
-    if (this.def.owner) { // owner's bike: plough straight through and blow the car to pieces
+    if (this.def.owner && !this.g.preview) { // owner's bike: plough straight through (not in kill previews: there it crashes like any bike) and blow the car to pieces
       const r = this.rect();
       for (const c of [...this.g.world.cars]) {
         if (c.fly) continue;
@@ -3770,7 +3892,7 @@ class Player {
   crash(type, car, push) {
     if (!this.alive) return;
     if (this.shield && !DUEL.on) { POWERS.shieldSave(this, type, car); return; } // Shield power eats the crash
-    if (this.def.owner && !(DUEL.inMatch() && DUEL.isCb())) { // immortal: nothing knocks the owner off (except in Cops & Bikers, to keep it fair)
+    if (this.def.owner && !this.g.preview && !(DUEL.inMatch() && DUEL.isCb())) { // immortal: nothing knocks the owner off (except in Cops & Bikers, to keep it fair)
       const t = performance.now(); if (!this.immT || t - this.immT > 1200) { this.immT = t; this.g.popup(type === 'shot' ? 'BULLETPROOF' : 'UNTOUCHABLE', 'chip'); }
       return;
     }
@@ -4292,7 +4414,7 @@ function smashCar(c, P) {
 const BREW = {
   buzz: 0, str: 0, sips: 0, bottle: 1, lastSip: -1e9, drinkT: -1, sipped: false, amt: 0,
   SIPS: 4, ANIM: 1.25,
-  // points multiplier: 1 + 2 x meter x drink strength (Light Beer maxes at x1.5, Everclear at x3)
+  // points multiplier: 1 + 2 x meter x drink strength (Light Beer maxes at x1.5, Everclear x3, The Blackout x6)
   mult() { if (DUEL.inMatch() && DUEL.isCb()) return CPLAY.on ? 1 : DUEL.catchM || 1; return 1 + 2 * (this.buzz / 100) * (this.str || 0); }, // Cops & Bikers: no drink bonus (cops can't drink), only the catch-up bonus
   drink() { const id = SAVE.brew.eq; return id ? drinkDef(id) : null; },
   reset() { this.buzz = 0; this.sips = 0; this.bottle = 1; this.drinkT = -1; this.amt = 0; this.lastSip = -1e9; if (game.player) game.player.drinkW = 0; this.hud(); },
@@ -4324,7 +4446,7 @@ const BREW = {
     if (now - this.lastSip > 6000) this.buzz = Math.max(0, this.buzz - 0.9 * dt);
     // how strong the effects are: grows with the meter, capped by how strong the drink is
     const live = game.state === 'play' || game.state === 'crashed' || game.state === 'paused';
-    this.amt = live ? Math.pow(this.buzz / 100, 1.15) * (this.str || 0) : 0;
+    this.amt = live ? Math.pow(this.buzz / 100, 1.15) * Math.min(this.str || 0, 1.6) : 0; // points keep climbing past this, the wobble stops at rideable
     this.hud();
   },
   // a little wandering on the steering
@@ -4630,8 +4752,9 @@ const STOMP = {
     this.npcs = [1, 2].map(() => { const r = new Rider(R, scene); r.setGear(this.gear({ shirt: 0xffffff, skin: SKINS[2], hair: HAIR[1] })); r.setVisible(false); return r; });
     this.R = R; this.scene = scene; this.npc = new Rider(R, scene); this.npc.setGear(this.gear({ shirt: 0xffffff, skin: SKINS[1], hair: HAIR[0] })); this.npc.setVisible(false); this.init2(R, scene); },
   gear(look, cop) {
-    const g = { helmet: cop ? Object.assign({}, gearItem('helmet', 'h_cap'), { c1: 0x15223f, c2: 0x15223f }) : Object.assign({}, gearItem('helmet', 'h_none'), { c1: look.hair, c2: look.hair }), top: Object.assign({}, gearItem('top', 't_white'), { c1: look.shirt, c2: look.shirt }),
-      pants: cop ? Object.assign({}, gearItem('pants', GEAR.pants[0].id), { c1: 0x15223f, c2: 0x15223f }) : gearItem('pants', pick(GEAR.pants.slice(0, 4)).id), shoes: gearItem('shoes', pick(GEAR.shoes.slice(0, 3)).id), gloves: Object.assign({}, GEAR.gloves[0], { c1: look.skin, c2: look.skin }), skin: look.skin };
+    const cc = cop === 'swat' ? 0x121316 : 0x15223f;
+    const g = { helmet: cop ? Object.assign({}, gearItem('helmet', 'h_cap'), { c1: cc, c2: cc }) : Object.assign({}, gearItem('helmet', 'h_none'), { c1: look.hair, c2: look.hair }), top: Object.assign({}, gearItem('top', 't_white'), { c1: look.shirt, c2: look.shirt }),
+      pants: cop ? Object.assign({}, gearItem('pants', GEAR.pants[0].id), { c1: cc, c2: cc }) : gearItem('pants', pick(GEAR.pants.slice(0, 4)).id), shoes: gearItem('shoes', pick(GEAR.shoes.slice(0, 3)).id), gloves: Object.assign({}, GEAR.gloves[0], { c1: look.skin, c2: look.skin }), skin: look.skin };
     return g;
   },
   deathsOff() { return SAVE.settings.deaths === false && !game.preview; }, // the WIPED OUT screen's switch (previews in Extras always play)
@@ -4645,7 +4768,7 @@ const STOMP = {
     this.end(); if (this.deathsOff()) return;
     const car = u.car; if (!car || !car.node || !car.node.info || !car.node.info.doorGeo) return;
     COP.handOver(u); car.yawS = car.yaw || 0; car.dir = 1;
-    this.on = { car, cop: true, ph: 'stop', t: 0, doorT: -1, pos: null, yaw: 0, ph2: 0, n: 0, done: false, total: 0, end: 'arrest' };
+    this.on = { car, cop: true, swat: u.kind === 'swat' && !!car.node.info.back, ph: 'stop', t: 0, doorT: -1, pos: null, yaw: 0, ph2: 0, n: 0, done: false, total: 0, end: 'arrest' };
     car.stomp = true;
   },
   holding() { return !!(this.on && !this.on.done); },
@@ -4757,7 +4880,7 @@ const STOMP = {
     if (S.ph === 'driveoff') { this.driveOff(S, car, dt); return; }
     if (car.door) { S.doorT += dt; car.door.node.quat = qAxis([0, 1, 0], -1.15 * sstep(0, 1, S.doorT / 0.3)); car.door.hole.visible = S.doorT > 0.03; }
     if (S.ph === 'door' && S.t > 0.22) { // swing the legs out and climb out
-      S.ph = 'exit'; S.t = 0; car.node.driver.visible = false; this.npc.setGear(this.gear(car.node.look, S.cop)); this.npc.setVisible(true);
+      S.ph = 'exit'; S.t = 0; car.node.driver.visible = false; this.npc.setGear(this.gear(S.swat ? Object.assign({}, car.node.look, { shirt: 0x1b1d22 }) : car.node.look, S.swat ? 'swat' : S.cop)); this.npc.setVisible(true);
     }
     const out = this.dirLocalW(m, [1, 0, 0]), yawOut = Math.atan2(out[0], out[2]);
     if (S.ph === 'exit') {
@@ -4888,7 +5011,7 @@ const STOMP = {
   // where to pull up next to you. If the road edge won't let the car sit beside you, it stops short of you in your lane instead (never on top of you).
   puTarget(S, car, ch, y0) {
     const info = car.node.info, lt = [Math.cos(y0), 0, -Math.sin(y0)], f = [Math.sin(y0), 0, Math.cos(y0)];
-    const off = S.end === 'trunk' ? [0, 0, info.L / 2 + 1.1] : S.end === 'arrest' ? [-(info.W / 2 + 1.4), 0, -(info.seat.z - 0.9)] : [-(info.W / 2 + 1.3), 0, -info.seat.z];
+    const off = S.end === 'trunk' ? [0, 0, info.L / 2 + 1.1] : S.end === 'arrest' ? (S.swat ? [-(info.W / 2 + 1.4), 0, info.L / 2 - 0.6] : [-(info.W / 2 + 1.4), 0, -(info.rear ? info.rear.mid : info.seat.z - 0.9)]) : [-(info.W / 2 + 1.3), 0, -info.seat.z];
     const lo = -3.4 + info.W / 2, hi = 3.4 - info.W / 2; let tx = ch[0] + lt[0] * off[0] + f[0] * off[2], tz = ch[2] + lt[2] * off[0] + f[2] * off[2];
     const cx = clamp(tx, lo, hi);
     if (Math.abs(cx - tx) > 0.4) { // squeezed: stop short of you instead, in line with you
@@ -4909,7 +5032,7 @@ const STOMP = {
     return false;
   },
   driveOff(S, car, dt) {
-    car.v = Math.min(16, car.v + 9 * dt); const f = [Math.sin(car.yawS), 0, Math.cos(car.yawS)]; car.x += f[0] * car.v * dt; car.z += f[2] * car.v * dt;
+    car.v = Math.min(16, car.v + 9 * dt); const f = [Math.sin(car.yawS), 0, Math.cos(car.yawS)]; car.x += f[0] * car.v * dt; car.z += f[2] * car.v * dt; if (S.seated) this.seatPerp(car); // you ride along in the back
     if (!S.done && S.t > 1.2) { S.done = true; $('skiphint').classList.add('hidden'); }
   },
   endings(S, car, ch, dt, face) {
@@ -5012,35 +5135,7 @@ const STOMP = {
       if (t > 1.2) { S.ph = 'taunt'; S.t = 0; S.cam = null; }
       return true;
     }
-    if (S.ph === 'arrest') { // cuff you, drag you to the back seat, drive off with the lights going
-      const N = this.npc, V = game.verlet, I = game.ragIdx, doorP = WRECK.toWorld(car, [info.W / 2 + 0.75, 0, info.seat.z - 0.9]); doorP[1] = 0;
-      if (S.st === 0) { S.cam = 'side'; const tg = S.wps.length ? S.wps[0] : this.standBy(ch, S.pos, 0.55); if (this.walkTo(S, tg, dt, 6.5)) { if (S.wps.length) S.wps.shift(); else { S.st = 1; S.t = 0; } } return true; }
-      if (S.st === 1) { // knee on your back, cuffs on
-        S.yaw = turnTo(S.yaw, face, 8 * dt); this.pose({ x: S.pos[0], z: S.pos[2], yaw: S.yaw, drag: true, lean: 0.7, hip: 0.62 });
-        const pel = V.P[I.pelvis].p, hb = [pel[0], pel[1] + 0.12, pel[2]]; for (const j of ['haL', 'haR']) { const q = V.P[I[j]]; const tg = vAddS(hb, [Math.cos(S.yaw), 0, -Math.sin(S.yaw)], j === 'haL' ? 0.05 : -0.05); q.p[0] = lerp(q.p[0], tg[0], 0.3); q.p[1] = lerp(q.p[1], tg[1], 0.3); q.p[2] = lerp(q.p[2], tg[2], 0.3); q.o = vCopy(q.p); }
-        if (t > 0.35 && !S.c1) { S.c1 = true; AUD.cuff(); } if (t > 0.75 && !S.c2) { S.c2 = true; AUD.cuff(); game.popup('ARRESTED!', 'bad'); }
-        if (t > 1.3) { S.st = 2; S.t = 0; }
-        return true;
-      }
-      if (S.st === 2) { // haul you to the back door
-        const back = vSub(doorP, S.pos); back[1] = 0; const bl = vLen(back); S.yaw = turnTo(S.yaw, Math.atan2(-back[0], -back[2]), 8 * dt);
-        if (bl > 0.15 && t > 0.3) { const st = Math.min(bl, 2 * dt); S.pos[0] += back[0] / bl * st; S.pos[2] += back[2] / bl * st; S.ph2 += dt * 5; }
-        this.pose({ x: S.pos[0], z: S.pos[2], yaw: S.yaw, drag: true, lean: 0.35, walk: t > 0.3 ? 0.6 : 0, ph: -S.ph2 });
-        const hp = vLerp(N.J.haL, N.J.haR, 0.5); for (const j of ['shL', 'shR', 'neck']) { const q = V.P[I[j]]; const tg = vAddS(hp, [0, 1, 0], 0.05); vCopy(tg, q.p); vCopy(tg, q.o); }
-        if ((bl <= 0.15 && t > 0.5) || t > 5) { S.st = 3; S.t = 0; }
-        return true;
-      }
-      if (S.st === 3) { // in you go
-        const k = sstep(0, 0.5, t); this.pose({ x: S.pos[0], z: S.pos[2], yaw: S.yaw, drag: k < 0.6, flex: k >= 0.6, lean: 0.3 * (1 - k) });
-        if (t > 0.5 && !S.tossed) { S.tossed = true; game.rider.setVisible(false); for (const q of V.P) if (q.body === 'rider') { const p = WRECK.toWorld(car, [rand(-0.3, 0.3), 0.9, info.seat.z - 0.9]); vCopy(p, q.p); vCopy(p, q.o); } AUD.thud(0.8); setTimeout(() => AUD.thud(0.6), 200); }
-        if (t > 0.9) { S.st = 4; S.t = 0; S.wps = this.doorPath(car, S.pos); }
-        return true;
-      }
-      if (S.st === 4) { if (this.goTo(S, S.pos, dt, 4)) { this.npc.setVisible(false); car.node.driver.visible = true; S.st = 5; S.t = 0; } return true; }
-      if (car.door) car.door.node.quat = qAxis([0, 1, 0], -1.15 * (1 - sstep(0, 0.3, t)));
-      if (t > 0.35) { if (car.door) { car.node.remove(car.door.node); car.node.remove(car.door.hole); car.door = null; car.node.glass.hide = 0; AUD.thud(0.6); } S.ph = 'driveoff'; S.t = 0; S.cam = 'bike'; car.scripted = true; car.v = 0; }
-      return true;
-    }
+    if (S.ph === 'arrest') return this.arrestRun(S, car, ch, dt, face); // 93j_arrest.js
     if (S.ph === 'trunk') { // drag you to the trunk, throw you in, drive off
       const N = this.npc, V = game.verlet, I = game.ragIdx, trunkP = WRECK.toWorld(car, [0, 0, -info.L / 2 - 0.55]); trunkP[1] = 0;
       if (S.st === 0) { const tg = S.wps.length ? S.wps[0] : this.standBy(ch, S.pos, 0.55); if (this.walkTo(S, tg, dt, 9.5)) { if (S.wps.length) S.wps.shift(); else { S.st = 1; S.t = 0; S.dragW = this.dragRoute(car, S.pos); car.noBox = true; S.cam = 'side'; } } return true; }
@@ -5263,6 +5358,8 @@ const STOMP = {
     else if (S.cam === 'trunk') { const info = S.car.node.info, sd = Math.sign(WRECK.toLocal(S.car, S.pos)[0]) || 1, c = WRECK.toWorld(S.car, [0, 0.9, -info.L / 2 + 0.2]), e = WRECK.toWorld(S.car, [sd * 0.9, 0.9, -info.L / 2 - 1]), o = vNorm([e[0] - c[0], 0, e[2] - c[2]]);
       fc = c; yw = Math.atan2(o[0], -o[2]); dist = 4.6; pt = 0.32; }
     else if (S.cam === 'sky') { fc = [pel[0], 0.5, pel[2]]; dist = 13; pt = 0.75; yw = cam.yaw; }
+    else if (S.cam === 'ride') { // ride along beside the cruiser: you in the back seat, through the window
+      const c = S.car, y = c.yawS || 0, F = [Math.sin(y), 0, Math.cos(y)], Lf = [Math.cos(y), 0, -Math.sin(y)], o = vNorm(vAddS(Lf, F, -0.55)); fc = [c.x + F[0] * -0.6 + Lf[0] * 0.5, 1.05, c.z + F[2] * -0.6 + Lf[2] * 0.5]; yw = Math.atan2(o[0], -o[2]); dist = 4.2; pt = 0.12; }
     else if (S.cam === 'bike') { const b = game.verlet.P[game.bikeIdx[0]].p; fc = [b[0], 0.6, b[2]]; dist = 6; pt = 0.3; yw = cam.yaw; }
     if (!fc) return false;
     subj.focus = fc; if (yw != null) cam.yaw = turnTo(cam.yaw, yw, Math.min(1, real * 4)); cam.pitch = damp(cam.pitch, pt, 4, real); subj.dist = dist; cam.lastInput = now / 1000;
@@ -5427,8 +5524,9 @@ const KILL_LIST = [
 ];
 const KILL_KEY = 'wheelie-city-kills', KSNAP_KEY = 'wheelie-city-kill-snaps';
 const KILLS = {
-  got: {}, snaps: {}, want: null, ver: { gun: 'close', laser: 'close' }, // which version to preview for kills that have a close and a far one
+  got: {}, snaps: {}, want: null, ver: {}, // which version to preview for kills that have a close and a far one
   // seconds into each kill when the snapshot looks best (explosions snap just after the blast instead)
+  VNAME: { close: 'Close', far: 'Far', police: 'Police', swat: 'SWAT' },
   SNAP: { stomp: 0.8, gun: 1.3, laser: 1.5, runover: 1.7, bat: 2.2, blower: 2.6, elbow: 2.1, trunk: 2.8, friends: 5.5, arrest: 2.4, grenade: 99, orbital: 99, lasso: 99, carfu: 99, piano: 99, cart: 99, slam: 99, tow: 99, dumpster: 99, boombox: 99, revenge: 99, tristian: 99, rolando: 99, busmob: 99 },
   load() {
     try { this.got = JSON.parse(localStorage.getItem(KILL_KEY) || '{}') || {}; } catch (e) { this.got = {}; }
@@ -5468,12 +5566,31 @@ const KILLS = {
     if (t === 'kills') this.render(); else this.codeList();
   },
   // ---------- secret codes (exact, lowercase) ----------
-  REWARD: { owner: 'Owner\'s Bike', tokens100k: '100,000 tokens', allkills: 'All kills unlocked' },
+  REWARD: { owner: 'Owner\'s Bike', tokens100k: '100,000 tokens', allkills: 'All kills unlocked', admin: '♾️ Admin: everything unlocked, infinite tokens' },
+  ADMIN: 'bd613a1a7958157865ca6ee09a5abc0148978b8a930627236d6f0944f3d1912a',
+  // admin: every bike (maxed), every piece of gear, drink, power and kill; tokens show as infinity and never run out
+  admin() {
+    SAVE.secret.admin = true; SAVE.secret.owner = true; SAVE.secret.allkills = true;
+    for (const b of BIKES) SAVE.bikes[b.id] = Object.assign(SAVE.bikes[b.id] || { paint: 0 }, { owned: true, up: { eng: 3, grip: 3, bal: 3 } });
+    for (const cat in GEAR) for (const it of GEAR[cat]) if (!SAVE.gear.owned.includes(it.id)) SAVE.gear.owned.push(it.id);
+    for (const d of DRINKS) if (!SAVE.brew.owned.includes(d.id)) SAVE.brew.owned.push(d.id);
+    for (const d of POWER_LIST) if (!SAVE.powers.owned.includes(d.id)) SAVE.powers.owned.push(d.id);
+    for (const k of KILL_LIST) if (!this.got[k.id]) this.got[k.id] = Date.now();
+    try { localStorage.setItem(KILL_KEY, JSON.stringify(this.got)); } catch (e) { }
+    SAVE.tokens = 1e15; storeSave(); UI.tokens(); game.player.refreshStats && game.player.refreshStats(); this.render(); this.codeList();
+    AUD.chime(true); AUD.boom(); UI.info('♾️ Admin mode', 'Everything is unlocked and upgraded, and your tokens are infinite. Works on this device.');
+  },
   codeList() { const got = Object.keys(this.REWARD).filter(k => SAVE.secret[k]); $('xc-got').innerHTML = got.length ? got.map(k => `<span>✓ ${this.REWARD[k]}</span>`).join('') : '<em>No codes used yet</em>'; },
   redeem() {
     const inp = $('x-code'), code = (inp.value || '').trim().toLowerCase(), id = Object.prototype.hasOwnProperty.call(SECRET_CODES, code) ? SECRET_CODES[code] : null;
     try { inp.blur(); } catch (e) { } // drop the keyboard
-    if (!id) { AUD.deny(); UI.toast('That code doesn\'t do anything'); return; }
+    if (!id) { // the admin code is only kept as a hash, so it can't be read out of the page source
+      const h = this.ADMIN;
+      if (code && window.crypto && crypto.subtle) crypto.subtle.digest('SHA-256', new TextEncoder().encode('wheelie city:' + code)).then(b => {
+        if ([...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('') === h) { inp.value = ''; this.admin(); } else { AUD.deny(); UI.toast('That code doesn\'t do anything'); }
+      }); else { AUD.deny(); UI.toast('That code doesn\'t do anything'); }
+      return;
+    }
     inp.value = '';
     if (id === 'tokens100k') {
       if (SAVE.secret.tokens100k) { AUD.deny(); UI.info('Already used', 'That code has already been used on this device.'); return; }
@@ -5502,9 +5619,10 @@ const KILLS = {
       else { const cv = document.createElement('canvas'); cv.width = 320; cv.height = 180; KART.draw(cv.getContext('2d'), k.id, !on); box.appendChild(cv); }
       if (!on) { const q = document.createElement('i'); q.textContent = '?'; box.appendChild(q); }
       else { const pl = document.createElement('i'); pl.className = 'play'; pl.textContent = '▶'; box.appendChild(pl); }
+      if (on && !this.ver[k.id]) this.ver[k.id] = k.id === 'arrest' ? 'police' : 'close';
       if (on && this.ver[k.id]) { // Close / Far switch in the top corner
         const sw = document.createElement('div'); sw.className = 'kver';
-        for (const v of ['close', 'far']) { const o = document.createElement('span'); o.textContent = v === 'close' ? 'Close' : 'Far'; o.className = this.ver[k.id] === v ? 'on' : ''; o.setAttribute('role', 'button');
+        for (const v of k.id === 'arrest' ? ['police', 'swat'] : ['close', 'far']) { const o = document.createElement('span'); o.textContent = this.VNAME[v]; o.className = this.ver[k.id] === v ? 'on' : ''; o.setAttribute('role', 'button');
           o.addEventListener('click', e => { e.stopPropagation(); this.ver[k.id] = v; for (const x of sw.children) x.className = x === o ? 'on' : ''; AUD.click && AUD.click(); }); sw.appendChild(o); }
         box.appendChild(sw);
       }
@@ -5520,13 +5638,13 @@ const KILLS = {
     const P = game.player, W = game.world;
     STOMP.end(); COP.reset(); CPLAY.exit(); this.saveHold = this.saveHold || STOMP.maxHold;
     game.preview = { id, t: 0, shown: false, ver: this.ver[id] || null };
-    STOMP.forceDist = this.ver[id] || null;
+    STOMP.forceDist = id === 'arrest' ? null : this.ver[id] || null;
     W.menuMode = false; W.noSpawn = true; W.noPolice = true;
     game.verlet.clear(); W.obstacles.length = 0; game.rider.setVisible(true);
     for (const L of [W.cars, W.farCars]) { for (const c of L) W.scene.remove(c.node); L.length = 0; }
-    // the owner's bike ploughs through everything, so the preview borrows a normal one
-    const bk = bikeDef(SAVE.bike).owner ? (BIKES.find(b => !b.owner && !b.secret) || BIKES[0]).id : SAVE.bike;
-    P.setBike(bk); game.rider.setGear(equippedGear()); P.refreshStats();
+    // previews use whatever bike you have equipped
+    const bk = SAVE.bike; // your own bike, even the Owner's Bike (it can be knocked off in previews)
+    P.setBike(bk); game.rider.setGear(equippedGear()); P.refreshStats(); if (P.bike) P.bike.root.visible = true; this.bikeGone = false;
     P.reset(P.z, ROAD.lanes[0], 9);
     game.runPts = 0; game.runTokens = 0; game.runLongest = 0; game.runTop = 0; game.runT = 0; game.lost = 0;
     BREW.reset(); DEBRIS.clear(); UI.buildGauge(P);
@@ -5534,38 +5652,70 @@ const KILLS = {
     game.inputHook = I => { I.gas = 1; I.brake = 0; I.steer = 0; I.wheelie = 0; I.fwd = 0; I.trick = null; };
     if (id === 'arrest') { // one cruiser already on your tail, about to fire
       COP.phase = 'chase'; COP.stars = 1; COP.timer = COP.TIMES[1]; COP.whT = 0;
-      const u = COP.addUnit('cop', COP.spawnCar('cop', P.z - 24, P.x), 'chase'); u.nextShot = 1.4;
+      const sw = this.ver.arrest === 'swat'; if (sw) COP.stars = 4;
+      const u = COP.addUnit(sw ? 'swat' : 'cop', COP.spawnCar(sw ? 'swat' : 'cop', P.z - 24, P.x), 'chase'); u.nextShot = 1.4;
     } else {
+      // the same crash every time: one mid-size sedan (or the bus) comes up behind you dead straight at a set speed and
+      // rear-ends you. Close = slower hit, you land a few metres ahead of it; Far = faster hit, you fly a lot further.
+      this.seed(id + (this.ver[id] || ''));
       let car = null;
-      W.forceType = id === 'busmob' ? 'bus' : null;
+      W.forceType = id === 'busmob' ? 'bus' : 'sedan';
       for (let i = 0; i < 60 && !car; i++) {
         const c = W._spawnCar(true, P.z, P.speed, P.z + 38 + i * 0.4); if (!c) continue;
-        if (id === 'busmob' ? !(c.node.info && c.node.info.bus) : (c.police || !c.node.info || c.node.info.bus || !c.node.info.doorGeo || ['truck', 'van'].includes(c.type))) { W.scene.remove(c.node); continue; }
+        if (id === 'busmob' ? !(c.node.info && c.node.info.bus) : (c.police || !c.node.info || c.node.info.bus || !c.node.info.doorGeo || c.type !== 'sedan')) { W.scene.remove(c.node); continue; }
         car = c;
       }
       W.forceType = null;
-      if (car) { car.x = car.bx = P.x; car.amp = 0; W.cars.push(car); }
+      if (car) { car.x = car.bx = P.x; car.amp = 0; car.z = P.z + 34; car.yawS = PI; car.scripted = true; car.v = car.v0 = 13; car.dirS = -1; W.cars.push(car); this.pcar = car; } else this.pcar = null; // head on, straight at you
     }
     const c = game.cam; c.yaw = 0; c.pitch = c.defPitch; c.distT = 7; c.lastInput = -99;
     INPUT.clearTrick(); game.state = 'play'; game.timeScale = 1; game.slow = 0;
     UI.only([]); setHUD(false); $('touch').classList.add('hidden'); this.show('kbar'); this.hide('kdone');
-    $('kbar-n').textContent = this.def(id).name + (this.ver[id] ? ' · ' + (this.ver[id] === 'far' ? 'Far' : 'Close') : ''); focusGame();
+    $('kbar-n').textContent = this.def(id).name + (this.ver[id] ? ' · ' + this.VNAME[this.ver[id]] : ''); focusGame();
   },
+  // previews only: a motorbike blows up on impact; a BMX snaps into pieces. Either way it's gone for the rest of the preview.
+  wreckBike() {
+    const P = game.player, V = game.verlet, bi = game.bikeIdx; if (!P.bike || !bi) return;
+    const p = vCopy(V.P[bi[0]].p); p[1] = Math.max(0.5, p[1]); P.bike.root.visible = false; this.bikeGone = true;
+    if (bikeDef(P.def ? P.def.id : SAVE.bike).kind === 'bmx' || (P.def && P.def.kind === 'bmx')) {
+      const f = { node: { p0: [0.2, 0.3, 0.8], p1: [0.2, 0.3, 0.8], p2: [0.2, 0.3, 0.8] } };
+      for (let i = 0; i < 2; i++) DEBRIS.piece('wheel', f, [p[0] + rand(-0.3, 0.3), 0.5, p[2] + (i ? 0.5 : -0.5)], [0.33, 0.33, 0.33], [rand(-2.5, 2.5), rand(2.5, 4.5), rand(-3, 3)], rand(6, 14));
+      for (let i = 0; i < 5; i++) DEBRIS.piece(i < 3 ? 'chrome' : 'dark', f, [p[0] + rand(-0.3, 0.3), rand(0.4, 0.9), p[2] + rand(-0.5, 0.5)], i < 3 ? [0.04, 0.04, rand(0.35, 0.6)] : [rand(0.08, 0.16), 0.05, rand(0.1, 0.25)], [rand(-3, 3), rand(2, 5), rand(-3, 3)], rand(5, 12));
+      sparks(p, [0, 0, 0], 10, 3); AUD.crunch(); AUD.metal(0.6);
+    } else { DEBRIS.blast(p, -6); AUD.boom(); game.flash = Math.max(game.flash || 0, 0.8); game.cam.shake = Math.max(game.cam.shake, 0.9); }
+    for (const i of bi) { const q = V.P[i]; q.p[1] = -40; q.o[1] = -40; } // and it's out of the way of the kill
+  },
+  HIT: { close: 3.2, far: 12 }, // how hard the preview throws you back (m/s): tuned for ~6 m and ~21 m from the car
+  // previews use a fixed random sequence, so the crash and the kill play out the same way every time
+  seed(str) { if (!this._rnd) this._rnd = Math.random; let h = 2166136261; for (const ch of str) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); let a = h >>> 0; Math.random = () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; },
+  unseed() { if (this._rnd) { Math.random = this._rnd; this._rnd = null; } },
   show(id) { $(id).classList.remove('hidden'); }, hide(id) { $(id).classList.add('hidden'); },
   // main loop, every frame while previewing
   update(now, real) {
     const pv = game.preview; if (!pv || pv.shown) return;
-    if (game.state === 'play') { pv.t += real; if (pv.t > 14) this.done(true); }
+    if (game.state === 'play') { pv.t += real; if (pv.t > 14) this.done(true); const c = this.pcar; if (c && c.scripted) { c.z -= c.v * real * (game.timeScale || 1); c.x = c.bx; } }
+    else if (game.state === 'crashed' && this.pcar && !pv.braked) { pv.braked = true; this.pcar.v = 0; if (pv.id !== 'revenge') this.wreckBike(); // previews only: the bike's gone (Revenge Ride needs it)
+      // the car stops dead, and you get thrown back down the road the same way every time:
+      const far = pv.ver === 'far', vz = far ? this.HIT.far : this.HIT.close, vy = far ? 6 : 3.4; // a flat throw for Close, a big high one for Far
+      // the body as a whole always goes the same way (so you land in the same spot), but each limb keeps its own motion
+      // from the hit plus a flail, so it flops like a ragdoll instead of flying as one stiff piece (the flail comes from
+      // the preview's fixed random sequence, so it's the same flop every replay)
+      const R = game.verlet.P.filter(q => q.body === 'rider'), cv = [0, 0, 0]; for (const q of R) for (let i = 0; i < 3; i++) cv[i] += (q.p[i] - q.o[i]) * 120 / R.length;
+      const I = game.ragIdx, limb = new Set(['haL', 'haR', 'elL', 'elR', 'ftL', 'ftR', 'knL', 'knR', 'head'].map(j => I[j]));
+      R.forEach(q => { const k = game.verlet.P.indexOf(q), fl = limb.has(k) ? 3.2 : 0.6, own = (q.p[1] - q.o[1]) * 120 - cv[1];
+        const vv = [(q.p[0] - q.o[0]) * 120 - cv[0] + rand(-fl, fl), vy + own + rand(-fl, fl) * 0.6 + (q.p[1] - 0.9) * 0.8, -vz + (q.p[2] - q.o[2]) * 120 - cv[2] - (q.p[1] - 0.9) * 2.6 + rand(-fl, fl)];
+        for (let i = 0; i < 3; i++) q.o[i] = q.p[i] - vv[i] / 120; }); } // the driver slams the brakes the instant he hits you, so you fly clear ahead of him
     else if (game.state === 'crashed' && now - game.crashAt > 1500 && (!STOMP.holding() || now - game.crashAt > STOMP.maxHold)) this.done(false);
   },
   done(fail) {
     const pv = game.preview; if (!pv) return; pv.shown = true; STOMP.skip(); $('skiphint').classList.add('hidden');
     game.inputHook = I => { I.gas = 0; I.brake = 1; I.steer = 0; I.wheelie = 0; I.trick = null; };
-    const k = this.def(pv.id); $('kdone-n').textContent = k.name + (pv.ver ? ' · ' + (pv.ver === 'far' ? 'Far' : 'Close') : ''); $('kdone-d').textContent = fail ? 'That one didn\'t go to plan. Try Replay.' : k.d;
+    const k = this.def(pv.id); $('kdone-n').textContent = k.name + (pv.ver ? ' · ' + this.VNAME[pv.ver] : ''); $('kdone-d').textContent = fail ? 'That one didn\'t go to plan. Try Replay.' : k.d;
     this.hide('kbar'); this.show('kdone'); setTimeout(() => { try { $('kd-replay').focus({ preventScroll: true }); } catch (e) { } }, 50);
   },
   // drop every preview-only setting (also called when leaving through the pause menu)
   clear() {
+    this.unseed(); this.pcar = null; if (this.bikeGone && game.player.bike) { game.player.bike.root.visible = true; this.bikeGone = false; }
     if (!game.preview) return; game.preview = null; game.inputHook = null;
     STOMP.forceEnd = null; STOMP.forceDist = null; if (this.saveHold) STOMP.maxHold = this.saveHold;
     const W = game.world; W.noSpawn = false; W.noPolice = false; this.hide('kbar'); this.hide('kdone');
@@ -5975,6 +6125,7 @@ const POWERS = {
     // the cops' new target
     const d = this.dc;
     d.fake = { isDecoy: true, get x() { return d.x; }, get z() { return d.z; }, alive: true, get speed() { return d.v; }, pitch: 0.4, drinkW: 0, pw: {}, yaw: 0, def: { owner: false }, G: P.G, wpt: v => [d.x + v[0], v[1], d.z + v[2]], crash() { } };
+    COP.decoy();
     AUD.whoosh(); game.flash = 0.4;
     for (let i = 0; i < 30; i++) PARTS.spawn(2, [P.x + rand(-0.5, 0.5), rand(0.3, 1.6), P.z + rand(-0.5, 0.5)], [rand(-2, 2), rand(0, 2), rand(-2, 2)], rand(0.3, 0.6), 0.07, [0.3, 0.85, 1, 1]);
   },
@@ -5991,9 +6142,15 @@ const POWERS = {
     const d = this.dc; if (!d) return; this.dc = null;
     game.scene.remove(d.bk.root); for (const n of Object.values(d.rd.nodes)) game.scene.remove(n);
     for (let i = 0; i < 30; i++) PARTS.spawn(2, [d.x + rand(-0.6, 0.6), rand(0.3, 1.6), d.z + rand(-0.6, 0.6)], [rand(-2, 2), rand(0, 2), rand(-2, 2)], rand(0.3, 0.6), 0.07, [0.3, 0.85, 1, 1]);
-    if (COP.phase === 'chase' && game.player.alive) { COP.drop(true); game.popup('👥 DECOY WORKED · COPS LOST YOU', 'chip'); }
+    if (COP.phase === 'decoy') { // the hologram's gone: they keep tearing off down the road after where it was, never back at you
+      const L = this.lure = { isDecoy: true, x: d.x, z: d.z, alive: true, speed: 40, pitch: 0, drinkW: 0, pw: {}, yaw: 0, def: { owner: false }, G: game.player.G, crash() { } }; L.wpt = v => [L.x + v[0], v[1], L.z + v[2]]; }
   },
-  copTarget(P) { return this.dc && this.dc.fake ? this.dc.fake : P; },
+  copTarget(P) {
+    if (COP.phase !== 'decoy') { this.lure = null; return P; }
+    if (this.dc && this.dc.fake) return this.dc.fake;
+    if (this.lure) { this.lure.z += 40 * game.dtLast; return this.lure; }
+    return P;
+  },
 };
 
 // ---- 93i_deaths2.js ----
@@ -6797,6 +6954,194 @@ Object.assign(STOMP, {
   },
 });
 
+// ---- 93j_arrest.js ----
+// ================= UNDER ARREST =================
+// Cuffed on the ground, stood up and walked (never dragged) to the car.
+// Police: round to the cruiser's back door and sat in the back seat; you ride off in it.
+// SWAT: round to the back of the van and thrown in through the rear doors.
+Object.assign(STOMP, {
+  perpRider() { if (!this.perpR) { this.perpR = new Rider(this.R, this.scene); this.perpR.setVisible(false); } return this.perpR; },
+  // your body standing / walking / sitting with your hands cuffed behind your back (joint -> world point)
+  perpPose(o) {
+    const N = this.perpRider(), F = [Math.sin(o.yaw), 0, Math.cos(o.yaw)], Lf = [Math.cos(o.yaw), 0, -Math.sin(o.yaw)], up = [0, 1, 0];
+    const gh = o.y != null ? o.y : groundH(o.x), pel = [o.x, gh + (o.hip != null ? o.hip : 0.93), o.z], hands = {}, poles = {};
+    for (const [s, sg] of [['L', 1], ['R', -1]]) { hands[s] = vAddS(vAddS(vAddS(pel, F, -0.2), up, 0.04), Lf, sg * 0.05); poles[s] = vAddS(vAddS(vScl(F, -1), Lf, sg * 0.8), up, -0.2); }
+    this.pose(Object.assign({}, o, { npc: N, hands, poles }));
+    const T = {}; for (const j in N.J) T[j] = vCopy(N.J[j]); return T;
+  },
+  snapBody() { const V = game.verlet, I = game.ragIdx, o = {}; for (const j in I) if (V.P[I[j]]) o[j] = vCopy(V.P[I[j]].p); return o; },
+  carYaw(car) { return car.yawS != null ? car.yawS : car.yaw || 0; },
+  carPt(car, l) { const y = this.carYaw(car), c = Math.cos(y), s = Math.sin(y); return [car.x + l[0] * c + l[2] * s, 0, car.z - l[0] * s + l[2] * c]; }, // from car.x/z directly: no lag while it drives
+  // sitting in the back seat behind the driver
+  seatPerp(car) { const r = car.node.info.rear, w = this.carPt(car, [r.seatX, 0, r.seatZ]); this.setBody(this.perpPose(this.seatO(car, w)), 1); },
+  seatO(car, w) { const c = car.node.info.cut, fy = c.clear + 0.16; return { x: w[0], z: w[2], y: groundH(w[0]) + fy, yaw: this.carYaw(car), sit: 1, hip: c.belt - 0.2 - fy, lean: -0.22 }; }, // on the back seat cushion, feet on the floor
+  // walking route from anywhere to a spot next to the car: round its corners, never through it
+  aroundCar(car, from, dl) {
+    const info = car.node.info, a = WRECK.toLocal(car, from), hw = info.W / 2 + 0.7, hl = info.L / 2 + 0.65, bw = info.W / 2 + 0.3, bl = info.L / 2 + 0.3;
+    const clear = (p, q) => { for (let i = 2; i < 24; i++) { const k = i / 24, x = lerp(p[0], q[0], k), z = lerp(p[2], q[2], k); if (Math.abs(x) < bw && Math.abs(z) < bl) return false; } return true; };
+    const A = [a[0], 0, a[2]], B = dl, C = [[hw, 0, hl], [hw, 0, -hl], [-hw, 0, -hl], [-hw, 0, hl]];
+    let best = clear(A, B) ? { pts: [B], len: 0 } : null;
+    if (!best) for (let s0 = 0; s0 < 4; s0++) { if (!clear(A, C[s0])) continue;
+      for (const dir of [1, -1]) { const pts = [C[s0]]; let i = s0, len = vDist(A, C[s0]);
+        for (let n = 0; n < 4; n++) { if (clear(C[i], B)) { len += vDist(C[i], B); pts.push(B); if (!best || len < best.len) best = { pts, len }; break; } const j = (i + dir + 4) % 4; len += vDist(C[i], C[j]); pts.push(C[j]); i = j; } } }
+    return (best ? best.pts : [B]).map(q => this.carPt(car, q));
+  },
+  openRear(car) { // the cruiser's back door
+    const r = car.node.info.rear, n = new Node(r.geo); n.mat = car.node.mat.slice(); n.p0 = car.node.p0.slice(); n.p1 = car.node.p1.slice(); n.p2 = car.node.p2.slice(); n.pos = r.hinge.slice();
+    const g = new Node(r.glassGeo); g.prog = 'glass'; g.castShadow = false; const cg = car.node.glass; g.broke = cg.broke & 8; g.crack = cg.crack & 8; g.hide = 0; n.add(g);
+    const hole = new Node(r.holeGeo); hole.visible = false; car.node.add(hole); car.node.add(n); cg.hide |= 8; car.rdoor = { node: n, hole }; AUD.doorOpen();
+  },
+  openBack(car) { // the van's twin rear doors
+    const b = car.node.info.back, mk = (geo, sg) => { const n = new Node(geo); n.mat = car.node.mat.slice(); n.p0 = car.node.p0.slice(); n.p1 = car.node.p1.slice(); n.p2 = car.node.p2.slice(); n.pos = [sg * b.hinge[0], 0, b.hinge[2]]; car.node.add(n); return n; };
+    const hole = new Node(b.hole); hole.visible = false; car.node.add(hole); car.bdoor = { L: mk(b.L, 1), R: mk(b.R, -1), hole }; AUD.doorOpen(); setTimeout(() => AUD.doorOpen(), 90);
+  },
+  shutRear(car) { if (!car.rdoor) return; car.node.remove(car.rdoor.node); car.node.remove(car.rdoor.hole); car.rdoor = null; car.node.glass.hide &= ~8; },
+  shutBack(car) { if (!car.bdoor) return; car.node.remove(car.bdoor.L); car.node.remove(car.bdoor.R); car.node.remove(car.bdoor.hole); car.bdoor = null; },
+  // the cop walks just behind you on your right: one hand on your arm, one on the cuffs
+  escort(S, car, dt, walking, hands, at) {
+    const V = game.verlet, I = game.ragIdx, F = [Math.sin(S.py), 0, Math.cos(S.py)], Lf = [Math.cos(S.py), 0, -Math.sin(S.py)];
+    const tg = at || vAddS(vAddS(S.pp, F, -0.42), Lf, -0.34), d = vSub(tg, S.pos); d[1] = 0; const dl = vLen(d);
+    if (dl > 0.01) { const st = Math.min(dl, Math.max(2.4, dl * 6) * dt); S.pos[0] += d[0] / dl * st; S.pos[2] += d[2] / dl * st; }
+    this.keepOut(car, S.pos); S.yaw = turnTo(S.yaw, at ? Math.atan2(S.pp[0] - S.pos[0], S.pp[2] - S.pos[2]) : S.py, 8 * dt);
+    const hd = hands || { L: V.P[I.elR].p, R: vLerp(V.P[I.haL].p, V.P[I.haR].p, 0.5) };
+    this.pose({ x: S.pos[0], z: S.pos[2], yaw: S.yaw, walk: walking ? 1 : 0, ph: S.pph || 0, hands: hd });
+    game.world.obstacles.push({ x: S.pos[0], z: S.pos[2], w: 0.5, v: 0 });
+  },
+  arrestRun(S, car, ch, dt, face) {
+    const N = this.npc, V = game.verlet, I = game.ragIdx, info = car.node.info, t = S.t, swat = S.swat, up = [0, 1, 0];
+    if (S.st === 0) { S.cam = 'side'; const tg = S.wps.length ? S.wps[0] : this.standBy(ch, S.pos, 0.55); if (this.walkTo(S, tg, dt, 6.5)) { if (S.wps.length) S.wps.shift(); else { S.st = 1; S.t = 0; } } return true; }
+    if (S.st === 1) { // knee on your back, cuffs on
+      S.yaw = turnTo(S.yaw, face, 8 * dt); this.pose({ x: S.pos[0], z: S.pos[2], yaw: S.yaw, drag: true, lean: 0.7, hip: 0.62 });
+      const pel = V.P[I.pelvis].p, hb = [pel[0], pel[1] + 0.12, pel[2]]; for (const j of ['haL', 'haR']) { const q = V.P[I[j]]; const tg = vAddS(hb, [Math.cos(S.yaw), 0, -Math.sin(S.yaw)], j === 'haL' ? 0.05 : -0.05); q.p[0] = lerp(q.p[0], tg[0], 0.3); q.p[1] = lerp(q.p[1], tg[1], 0.3); q.p[2] = lerp(q.p[2], tg[2], 0.3); q.o = vCopy(q.p); }
+      if (t > 0.35 && !S.c1) { S.c1 = true; AUD.cuff(); } if (t > 0.75 && !S.c2) { S.c2 = true; AUD.cuff(); game.popup('ARRESTED!', 'bad'); }
+      if (t > 1.3) { S.st = 2; S.t = 0; }
+      return true;
+    }
+    const cy = this.carYaw(car);
+    if (S.st === 2) { // hauled up onto your feet
+      if (!S.from) {
+        S.from = this.snapBody(); const pel = V.P[I.pelvis].p; S.pp = [pel[0], 0, pel[2]]; car.noBox = true;
+        S.lw = this.aroundCar(car, S.pp, swat ? [0, 0, -info.L / 2 - 0.95] : [info.W / 2 + 0.62, 0, info.rear.mid]);
+        S.py = Math.atan2(S.lw[0][0] - S.pp[0], S.lw[0][2] - S.pp[2]); S.pph = 0;
+      }
+      const k = sstep(0.1, 0.9, t), T = this.perpPose({ x: S.pp[0], z: S.pp[2], yaw: S.py });
+      for (const j in T) if (S.from[j]) T[j] = vLerp(S.from[j], T[j], k); this.setBody(T, 1);
+      this.escort(S, car, dt, false, k < 0.7 ? { L: V.P[I.shR].p, R: V.P[I.shL].p } : null);
+      if (t > 1.05) { S.st = 3; S.t = 0; S.from = null; }
+      return true;
+    }
+    if (S.st === 3) { // walked round to the door, at a walk
+      const tg = S.lw[0], d = vSub(tg, S.pp); d[1] = 0; const dl = vLen(d), sp = 1.6;
+      if (dl < 0.08) { S.lw.shift(); if (!S.lw.length) { S.st = 4; S.t = 0; } }
+      else { const st = Math.min(dl, sp * dt); S.pp[0] += d[0] / dl * st; S.pp[2] += d[2] / dl * st; S.py = turnTo(S.py, Math.atan2(d[0], d[2]), 7 * dt); S.pph += dt * sp * 2.9; }
+      this.setBody(this.perpPose({ x: S.pp[0], z: S.pp[2], yaw: S.py, walk: 1, ph: S.pph }), 1);
+      this.escort(S, car, dt, true);
+      if (t > 14) { S.lw.length = 0; S.st = 4; S.t = 0; }
+      return true;
+    }
+    if (S.st === 4) { // the back door(s) open; you're turned to face in
+      const inYaw = swat ? cy : cy - PI / 2; S.py = turnTo(S.py, inYaw, 6 * dt);
+      if (swat && !car.bdoor) { // a shot from behind the van, on the side away from the cop, so you can see yourself go in
+        const sd = WRECK.toLocal(car, S.pos)[0] > 0 ? -1 : 1, F = [Math.sin(cy), 0, Math.cos(cy)], Lf = [Math.cos(cy), 0, -Math.sin(cy)], o = vNorm(vAddS(vScl(F, -1), Lf, sd * 0.8)), c = this.carPt(car, [0, 0, -info.L / 2 - 0.5]);
+        S.fixF = [c[0], 1.05, c[2]]; S.fixY = Math.atan2(o[0], -o[2]); S.fixD = 5.6; S.fixP = 0.16; S.cam = 'fix'; }
+      if (swat) { if (!car.bdoor) this.openBack(car); const a = sstep(0, 0.45, t); car.bdoor.L.quat = qAxis(up, -1.75 * a); car.bdoor.R.quat = qAxis(up, 1.75 * a); car.bdoor.hole.visible = a > 0.02; }
+      else { if (!car.rdoor) this.openRear(car); const a = sstep(0, 0.4, t); car.rdoor.node.quat = qAxis(up, -1.15 * a); car.rdoor.hole.visible = a > 0.02; }
+      this.setBody(this.perpPose({ x: S.pp[0], z: S.pp[2], yaw: S.py }), 1); this.escort(S, car, dt, true, null, swat ? null : this.carPt(car, [info.W / 2 + 0.75, 0, info.rear.mid - 0.75])); // beside you at the door, not between you and the camera
+      if (t > 0.6) { S.st = 5; S.t = 0; S.from = this.snapBody(); if (swat) AUD.whoosh(); }
+      return true;
+    }
+    if (S.st === 5 && !swat) { // hand on your head, sat down in the back seat
+      const r = info.rear, w = this.carPt(car, [r.seatX, 0, r.seatZ]), k = sstep(0, 1.1, t);
+      const T = this.perpPose(this.seatO(car, w));
+      for (const j in T) { if (!S.from[j]) continue; const leg = /^(kn|ft)/.test(j), kk = leg ? sstep(0.35, 1, k) : k; T[j] = vLerp(S.from[j], T[j], kk); if (/^(head|neck|sh)/.test(j)) T[j][1] -= Math.sin(k * PI) * 0.3; }
+      this.setBody(T, 1);
+      const hd = V.P[I.head].p; this.escort(S, car, dt, false, { R: vAddS(hd, up, 0.1), L: V.P[I.shR].p }, this.carPt(car, [info.W / 2 + 0.6, 0, info.rear.mid - 0.8]));
+      if (t > 1.25) { S.st = 6; S.t = 0; S.seated = true; }
+      return true;
+    }
+    if (S.st === 5) { // SWAT: picked up and thrown in the back
+      const k = sstep(0.12, 0.85, t), c = this.carPt(car, [0.1, 0, -info.L / 2 + 1.1]), L = this.lay(c, [Math.sin(cy), 0, Math.cos(cy)], 0.72);
+      const T = {}; for (const j in S.from) { const b = L[j] || S.from[j]; T[j] = vLerp(S.from[j], b, k); T[j][1] += Math.sin(k * PI) * 0.6; }
+      this.setBody(T, 1);
+      const F = [Math.sin(S.yaw), 0, Math.cos(S.yaw)], sh = k > 0.6 ? 0.75 : 0.35; this.escort(S, car, dt, false, k < 0.6 ? { L: V.P[I.pelvis].p, R: V.P[I.shR].p } : { L: vAddS(vAddS(S.pos, up, 1.3), F, sh), R: vAddS(vAddS(S.pos, up, 1.35), F, sh) });
+      if (t > 0.85 && !S.thrown) { S.thrown = true; AUD.thud(1); setTimeout(() => AUD.thud(0.7), 160); game.cam.shake = Math.max(game.cam.shake, 0.3); }
+      if (t > 1.1) { S.st = 6; S.t = 0; S.inVan = T; }
+      return true;
+    }
+    if (S.st === 6) { // door(s) slammed shut
+      if (swat) { this.setBody(S.inVan, 1); const a = 1 - sstep(0, 0.28, t); if (car.bdoor) { car.bdoor.L.quat = qAxis(up, -1.75 * a); car.bdoor.R.quat = qAxis(up, 1.75 * a); }
+        if (t > 0.28 && car.bdoor) { this.shutBack(car); game.rider.setVisible(false); AUD.thud(0.9); setTimeout(() => AUD.thud(0.8), 110); game.cam.shake = Math.max(game.cam.shake, 0.25); } }
+      else { this.seatPerp(car); const a = 1 - sstep(0, 0.3, t); if (car.rdoor) car.rdoor.node.quat = qAxis(up, -1.15 * a); if (t > 0.3 && car.rdoor) { this.shutRear(car); AUD.thud(0.8); } }
+      this.pose({ x: S.pos[0], z: S.pos[2], yaw: S.yaw });
+      if (t > 0.6) { S.st = 7; S.t = 0; S.wps = this.doorPath(car, S.pos); }
+      return true;
+    }
+    if (S.seated) this.seatPerp(car); else if (S.inVan) this.setBody(S.inVan, 1);
+    if (S.st === 7) { if (this.goTo(S, S.pos, dt, 4)) { this.npc.setVisible(false); car.node.driver.visible = true; S.st = 8; S.t = 0; } return true; } // back round to the driver's door
+    if (car.door) car.door.node.quat = qAxis(up, -1.15 * (1 - sstep(0, 0.3, t)));
+    if (t > 0.35) { if (car.door) { car.node.remove(car.door.node); car.node.remove(car.door.hole); car.door = null; car.node.glass.hide &= ~4; AUD.thud(0.6); } S.ph = 'driveoff'; S.t = 0; S.cam = swat ? 'bike' : 'ride'; car.scripted = true; car.v = 0; }
+    return true;
+  },
+});
+{ const e2 = STOMP.end2; STOMP.end2 = function (S) { e2.call(this, S); if (S && S.car) { this.shutRear(S.car); this.shutBack(S.car); } }; }
+
+// ================= OPEN DOORS SHOW THE CABIN =================
+// When a door is open its piece of the solid body is cut out (and the inner wall there), so you see the seats and floor
+// through the opening; a body-coloured door frame tidies the edge of the cut.
+Object.assign(STOMP, {
+  cutKey(car) { return (car.door && car.door.hole.visible ? 1 : 0) | (car.rdoor && car.rdoor.hole.visible ? 2 : 0); },
+  cutCars: new Set(),
+  syncCuts() {
+    if (this.on && this.on.car) this.cutCars.add(this.on.car);
+    for (const car of this.cutCars) {
+      if (!car.node || !car.node.info || !car.node.info.cut) { this.cutCars.delete(car); continue; }
+      const k = this.cutKey(car); if (k !== (car.cutK || 0)) this.applyCut(car, k); if (!k) this.cutCars.delete(car);
+    }
+  },
+  applyCut(car, k) {
+    const info = car.node.info, cut = info.cut, gb = info.gb, D = car.dent, P = gb.P; car.cutK = k;
+    if (car.cutFrame) { car.node.remove(car.cutFrame); car.cutFrame = null; }
+    const rects = []; if (k & 1) rects.push(...cut.front); if ((k & 2) && info.rear) rects.push(...info.rear.cut);
+    let I = gb.I;
+    if (rects.length) {
+      const xm = cut.xw - 0.03, keep = [];
+      for (let q = 0; q < I.length; q += 3) {
+        const a = I[q] * 3, b = I[q + 1] * 3, c = I[q + 2] * 3;
+        if (P[a] > xm && P[b] > xm && P[c] > xm) {
+          const y0 = Math.min(P[a + 1], P[b + 1], P[c + 1]), y1 = Math.max(P[a + 1], P[b + 1], P[c + 1]), z0 = Math.min(P[a + 2], P[b + 2], P[c + 2]), z1 = Math.max(P[a + 2], P[b + 2], P[c + 2]);
+          if (rects.some(r => y1 > r.y0 && y0 < r.y1 && z1 > r.z0 && z0 < r.z1)) continue;
+        }
+        keep.push(I[q], I[q + 1], I[q + 2]);
+      }
+      I = keep;
+    }
+    if (D) { D.geo = game.R.makeGeo({ P: D.P, N: D.N, C: gb.C, S: gb.S, I, keep: true }); car.node.geo = D.geo; }
+    else car.node.geo = rects.length ? game.R.makeGeo({ P: gb.P, N: gb.N, C: gb.C, S: gb.S, I }) : info.geo;
+    if (!rects.length) return;
+    // the frame round the opening(s), in the car's paint (and its stripe)
+    const W2 = info.W / 2, cl = cut.clear, bt = cut.belt, xb = y => lerp(info.W, info.W - 0.06, clamp((y - cl) / (cut.top - cl), 0, 1)) / 2, g = new GB(), F = 0.3;
+    const piece = (z0, z1, y0, y1) => {
+      if (z1 - z0 < 0.005 || y1 - y0 < 0.005) return; const x = xb((y0 + y1) / 2) + 0.006;
+      g.box(0.012, y1 - y0, z1 - z0, 0, 1, m4trs(x, (y0 + y1) / 2, (z0 + z1) / 2));
+      const over = (za, zb, ya, yb, col, sl) => { const a = Math.max(z0, za), b = Math.min(z1, zb), c = Math.max(y0, ya), d = Math.min(y1, yb); if (b > a && d > c) g.box(0.01, d - c, b - a, col, sl, m4trs(x + 0.009, (c + d) / 2, (a + b) / 2)); };
+      if (cut.police) over(-1.3, 0.9, cl + 0.14, cl + 0.56, 0, 2);
+      if (cut.taxi) over(-0.9, 0.9, bt - 0.21, bt - 0.09, 0x111111, 0);
+    };
+    const ledge = (z0, z1) => { const x0 = cut.xw - 0.03, x1 = xb(bt) + 0.012; g.box(x1 - x0, 0.03, z1 - z0, 0, 1, m4trs((x0 + x1) / 2, bt + 0.012, (z0 + z1) / 2)); };
+    const fd = cut.front[0], R = info.rear && info.rear.frame, rc = info.rear && info.rear.cut;
+    const zF = (k & 1) ? fd.z1 : rc[0].z1, zB = (k & 2) ? rc[1].z0 : fd.z0; // front-most and back-most edges of the opening
+    piece(zF, zF + F, cl, bt); ledge(zF, zF + F); piece(zB - F, zB, cl, bt); ledge(zB - F, zB);
+    if (k & 1) piece(fd.z0, fd.z1, cl, fd.y0);
+    if (k & 2) { piece(R.rzl, rc[0].z1, cl, R.yA); piece(R.rzb, R.rzl, cl, R.yW); }
+    if (k === 3) { piece(rc[0].z1 - 0.03, fd.z0 + 0.03, cl, bt); ledge(rc[0].z1 - 0.03, fd.z0 + 0.03); } // B-pillar
+    const n = new Node(g.build(game.R)); n.mat = car.node.mat.slice(); n.p0 = car.node.p0.slice(); n.p1 = car.node.p1.slice(); n.p2 = car.node.p2.slice();
+    car.node.add(n); car.cutFrame = n;
+  },
+});
+{ const od = STOMP.openDoor; STOMP.openDoor = function (car) { od.call(this, car); this.cutCars.add(car); }; const orr = STOMP.openRear; STOMP.openRear = function (car) { orr.call(this, car); this.cutCars.add(car); }; }
+{ const up = STOMP.update; STOMP.update = function (...a) { const r = up.apply(this, a); this.syncCuts(); return r; }; }
+{ const e3 = STOMP.end2; STOMP.end2 = function (S) { e3.call(this, S); this.syncCuts(); }; }
+
 // ---- 95_ui.js ----
 // ================= UI =================
 const $ = id => document.getElementById(id);
@@ -6807,7 +7152,7 @@ const UI = {
   cTab: 'bikes', cBike: null, cCat: 'helmet', cItem: null, prevScreen: 'menu',
   show(id) { $(id).classList.remove('hidden'); }, hide(id) { $(id).classList.add('hidden'); },
   only(ids) { for (const s of ['menu', 'custom', 'crash', 'pause', 'settings', 'help', 'mp', 'lobby', 'results', 'chal', 'extras', 'kbar', 'kdone']) (ids.includes(s) ? this.show : this.hide).call(this, s); },
-  tokens() { for (const id of ['m-tok', 'c-tok', 'h-tok']) $(id).querySelector('span').textContent = fmt(SAVE.tokens); },
+  tokens() { if (SAVE.secret && SAVE.secret.admin && SAVE.tokens < 1e14) SAVE.tokens = 1e15; for (const id of ['m-tok', 'c-tok', 'h-tok']) $(id).querySelector('span').textContent = SAVE.secret && SAVE.secret.admin ? '∞' : fmt(SAVE.tokens); }, // admin: never runs out
   toast(msg) { const t = $('toast'); t.textContent = msg; t.style.opacity = 1; clearTimeout(this._tt); this._tt = setTimeout(() => t.style.opacity = 0, 1800); },
   confirm(title, text, yes) {
     $('mo-t').textContent = title; $('mo-p').textContent = text; this.show('modal');
@@ -6877,7 +7222,7 @@ const UI = {
     let h = `<p class="brewnote">Equip a drink, then hit <b>DRINK</b> (or <b>B</b>) while riding. Every sip fills the buzz meter; stronger stuff fills it faster and hits harder. It wears off slowly when you stop.</p>`;
     h += '<div class="items">' + DRINKS.map(d => {
       const own = SAVE.brew.owned.includes(d.id), on = eq === d.id;
-      return `<button class="it dr ${d.id === sel ? 'sel' : ''}" data-drink="${d.id}"><div class="bt"><i style="background:${hex(d.bottle)}"></i><i style="background:${hex(d.liquid)}"></i><i style="background:${hex(d.label)}"></i></div><b>${esc(d.name)}</b><span class="str"><em style="width:${Math.round(d.str * 100)}%"></em></span><span class="${own ? '' : 'p'}">${on ? 'Equipped' : own ? d.tier : d.price ? fmt(d.price) + ' tokens' : 'Free'}</span></button>`;
+      return `<button class="it dr ${d.id === sel ? 'sel' : ''}" data-drink="${d.id}"><div class="bt"><i style="background:${hex(d.bottle)}"></i><i style="background:${hex(d.liquid)}"></i><i style="background:${hex(d.label)}"></i></div><b>${esc(d.name)}</b><span class="str"><em style="width:${Math.round(d.str / DRINK_MAX * 100)}%"></em></span><span class="${own ? '' : 'p'}">${on ? 'Equipped' : own ? d.tier : d.price ? fmt(d.price) + ' tokens' : 'Free'}</span></button>`;
     }).join('') + '</div>';
     const d = drinkDef(sel), own = SAVE.brew.owned.includes(d.id), on = eq === d.id;
     h += `<div class="det"><h2>${esc(d.name)}</h2><p>${esc(d.tier)} · strength ${Math.round(d.str * 100)}% · +${d.sip}% per sip</p></div><div class="act">`;
@@ -7070,6 +7415,7 @@ function loadScript(src) {
 // networks/VPNs block direct connections). Everything goes through the broker instead: no accounts, works almost anywhere.
 // (first one is on port 443, the normal secure-web port, which almost no Wi-Fi or VPN blocks)
 let NET_RELAYS = ['wss://mqtt.eclipseprojects.io/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
+if (Array.isArray(window.WC_RELAYS)) NET_RELAYS = window.WC_RELAYS; // tests: point at a local server
 const mqEnc = new TextEncoder(), mqDec = new TextDecoder();
 function mqStr(s) { const b = mqEnc.encode(s); return [b.length >> 8, b.length & 255, ...b]; }
 function mqPkt(h, body) {
@@ -7082,7 +7428,11 @@ class Mqtt { // tiny MQTT 3.1.1 client: connect, subscribe, publish (QoS 0), pin
     return withTimeout(new Promise((res, rej) => {
       let ws; try { ws = this.ws = new WebSocket(this.url, ['mqtt']); } catch (e) { rej(new Error('relay')); return; }
       ws.binaryType = 'arraybuffer';
-      ws.onopen = () => { const id = 'wc' + Math.random().toString(36).slice(2, 12); ws.send(mqPkt(0x10, new Uint8Array([...mqStr('MQTT'), 4, 2, 0, 30, ...mqStr(id)]))); };
+      ws.onopen = () => {
+        const id = 'wc' + Math.random().toString(36).slice(2, 12), W = this.will; // will: a retained message the server posts for us if we drop off
+        const wp = W ? mqEnc.encode(JSON.stringify(W.payload)) : null;
+        ws.send(mqPkt(0x10, new Uint8Array([...mqStr('MQTT'), 4, W ? 0x26 : 2, 0, 30, ...mqStr(id), ...(W ? [...mqStr(W.topic), wp.length >> 8, wp.length & 255, ...wp] : [])])));
+      };
       ws.onmessage = e => { if (typeof e.data !== 'string') this._data(new Uint8Array(e.data), res); };
       ws.onerror = () => rej(new Error('relay'));
       ws.onclose = () => { const was = this.ok; this.ok = false; clearInterval(this.ping); rej(new Error('relay')); if (was && this.onclose) this.onclose(); };
@@ -7101,13 +7451,13 @@ class Mqtt { // tiny MQTT 3.1.1 client: connect, subscribe, publish (QoS 0), pin
       else if (type === 3) {
         const tl = (body[0] << 8) | body[1], topic = mqDec.decode(body.subarray(2, 2 + tl)); let p = 2 + tl; if ((h >> 1) & 3) p += 2;
         let msg = null; try { msg = JSON.parse(mqDec.decode(body.subarray(p))); } catch (e) { }
-        if (msg && this.onmsg) this.onmsg(topic, msg);
+        if (msg && this.onmsg) this.onmsg(topic, msg); else if (this.raw && this.onmsg && p >= body.length) this.onmsg(topic, null); // empty = a cleared retained message
       }
     }
   }
   _send(u8) { try { if (this.ws && this.ws.readyState === 1) this.ws.send(u8); } catch (e) { } }
   sub(topic) { const id = (this.pid++ % 65535) + 1; this._send(mqPkt(0x82, new Uint8Array([id >> 8, id & 255, ...mqStr(topic), 0]))); }
-  pub(topic, obj) { const t = mqStr(topic), p = mqEnc.encode(JSON.stringify(obj)), body = new Uint8Array(t.length + p.length); body.set(t); body.set(p, t.length); this._send(mqPkt(0x30, body)); }
+  pub(topic, obj, retain) { const t = mqStr(topic), p = obj == null ? new Uint8Array(0) : mqEnc.encode(JSON.stringify(obj)), body = new Uint8Array(t.length + p.length); body.set(t); body.set(p, t.length); this._send(mqPkt(retain ? 0x31 : 0x30, body)); } // retain: the server keeps the latest one and hands it to anyone who subscribes later (null clears it)
   close() { this.onclose = null; this.ok = false; clearInterval(this.ping); try { this._send(new Uint8Array([0xe0, 0])); } catch (e) { } try { this.ws && this.ws.close(); } catch (e) { } }
 }
 
@@ -7286,6 +7636,278 @@ class LocalTransport extends BaseTransport {
 }
 function makeTransport(role) { const k = netKind(); return k === 'room' ? new RoomTransport(role) : k === 'local' ? new LocalTransport(role) : new PeerTransport(role); }
 
+// ---- 96b_social.js ----
+// ================= FRIENDS, ONLINE STATUS & PUBLIC LOBBIES =================
+// Every player has a username (the rider name) and a 6-character friend code. While the game is open it posts a small
+// status ("online", "riding solo", "hosting a public lobby", "in a game") to a shared directory so friends and the
+// public lobby list see it live on any device.
+//  - websites: the same free public relay servers the game already uses as a connection backup (MQTT over secure
+//    WebSocket). Statuses are "retained" (the server keeps the latest one for anyone who looks later), and each
+//    connection leaves a "will" so the server marks you offline by itself if your phone drops off. No accounts, no setup.
+//  - inside claude.ai: one shared platform room, with each player's status in its presence.
+// Friend requests and invites are small messages addressed to a friend code. Adding someone adds you on their side too.
+const DIR_PFX = 'wheeliecity/d1/';
+const DIR_FRESH = 90000; // a status older than this (no heartbeat) counts as offline
+const SOCIAL = {
+  users: new Map(), links: [], room: null, roomOk: false, started: false, sentKey: '', hbT: 0, seenQ: new Set(), outQ: [],
+  tab: 'lob', invT: new Map(), inv: null, viewKey: '', lobKey: '', spin: 0,
+  myFc() { if (!/^[A-Z0-9]{6}$/.test(SAVE.fc || '')) { let s = ''; for (let i = 0; i < 6; i++) s += NET_ABC[Math.floor(Math.random() * NET_ABC.length)]; SAVE.fc = s; storeSave(); } return SAVE.fc; },
+  friends() { if (!Array.isArray(SAVE.friends)) SAVE.friends = []; return SAVE.friends; },
+  isFriend(fc) { return this.friends().some(f => f.fc === fc); },
+  clean6(s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); },
+  online() { return this.room ? this.roomOk : this.links.some(L => L.ok); },
+  // ---------- connecting ----------
+  start() {
+    if (this.started) return; this.started = true; this.myFc();
+    if (netKind() === 'room') this.connectRoom(); else if (netKind() !== 'local') for (const url of NET_RELAYS) this.link(url);
+    setInterval(() => this.tick(), 1000);
+    addEventListener('pagehide', () => this.goodbye());
+    document.addEventListener('visibilitychange', () => { if (document.hidden) this.goodbye(); else { this.sentKey = ''; this.publish(true); } });
+  },
+  link(url) {
+    const L = { url, m: null, ok: false }; this.links.push(L);
+    const go = async () => {
+      const me = this.myFc(), m = new Mqtt(url); m.raw = true;
+      m.will = { topic: DIR_PFX + 'u/' + me, payload: { v: 1, fc: me, n: DUEL.name(), st: 'off', t: 0 } };
+      m.onmsg = (tp, msg) => this.msg(tp, msg);
+      try { await m.connect(9000); } catch (e) { setTimeout(go, 25000 + Math.random() * 15000); return; }
+      m.onclose = () => { L.ok = false; L.m = null; this.dirty = true; setTimeout(go, 4000 + Math.random() * 4000); };
+      L.m = m; L.ok = true; this.dirty = true;
+      m.sub(DIR_PFX + 'u/+'); m.sub(DIR_PFX + 'q/' + me + '/+');
+      this.sentKey = ''; this.publish(true); this.flushQ(L);
+    };
+    go();
+  },
+  async connectRoom() {
+    try {
+      const room = await withTimeout(window.claude.use('room'), 25000, 'unavailable'); if (!room) throw new Error('unavailable');
+      this.room = await withTimeout(room.join('wc-directory-1'), 15000, 'upstream_error');
+      this.room.onPeers(ch => this.roomPeers(ch.peers), () => { this.roomOk = false; this.dirty = true; });
+      this.roomOk = true; this.sentKey = ''; this.publish(true);
+    } catch (e) { this.room = null; setTimeout(() => this.connectRoom(), 30000); }
+  },
+  roomPeers(list) {
+    const me = this.myFc(), here = new Set();
+    for (const p of list) {
+      if (p.sameTab || !p.presence || p.presence.wcd !== 1) continue;
+      const u = p.presence.u; if (!u || typeof u.fc !== 'string' || u.fc === me) continue;
+      here.add(u.fc); this.take(u.fc, Object.assign({}, u, { t: Date.now() }), true);
+      for (const q of Array.isArray(p.presence.q) ? p.presence.q : []) if (q && q.to === me) this.gotQ(q);
+    }
+    for (const [fc, u] of this.users) if (!here.has(fc) && u.st !== 'off') { u.st = 'off'; u.live = false; }
+    this.dirty = true;
+  },
+  // ---------- incoming ----------
+  msg(tp, msg) {
+    const rest = tp.slice(DIR_PFX.length), me = this.myFc();
+    if (rest.startsWith('u/')) {
+      const fc = rest.slice(2); if (fc === me || !/^[A-Z0-9]{6}$/.test(fc)) return;
+      if (!msg || msg.st === 'off') { // dropped off (the server's will has t = 0) or said goodbye
+        const u = this.users.get(fc); if (!u) return;
+        const stamp = msg ? +msg.t || 0 : 0;
+        if (stamp ? stamp >= u.t : Date.now() - u.rx > 30000) { u.st = 'off'; this.dirty = true; } // a will only counts if no other server heard from them lately
+        return;
+      }
+      if (msg.fc !== fc || typeof msg.t !== 'number') return;
+      this.take(fc, msg);
+    } else if (rest.startsWith('q/' + me + '/')) { if (msg) { this.gotQ(msg); for (const L of this.links) if (L.ok) L.m.pub(tp, null, true); } } // read it, then clear it
+  },
+  take(fc, u, live) {
+    const old = this.users.get(fc); if (old && !live && old.st !== 'off' && u.t < old.t) return; // a staler copy from another server
+    this.users.set(fc, { fc, n: cleanName(u.n, 14) || 'Rider', st: String(u.st || 'menu'), lob: u.lob && typeof u.lob === 'object' ? u.lob : null, t: u.t, rx: Date.now(), live: !!live });
+    const f = this.friends().find(f => f.fc === fc), nm = cleanName(u.n, 14); if (f && nm && f.n !== nm) { f.n = nm; storeSave(); }
+    this.dirty = true;
+  },
+  gotQ(q) {
+    if (!q || typeof q.fc !== 'string' || !/^[A-Z0-9]{6}$/.test(q.fc) || q.fc === this.myFc()) return;
+    const key = q.fc + ':' + q.k + ':' + q.t; if (this.seenQ.has(key)) return; this.seenQ.add(key);
+    const nm = cleanName(q.n, 14) || 'A rider', age = Date.now() - (+q.t || 0);
+    if (q.k === 'req' && age < 14 * 864e5) { // they added you: you're friends both ways
+      if (!this.isFriend(q.fc)) { this.friends().push({ fc: q.fc, n: nm }); storeSave(); UI.toast('👋 ' + nm + ' added you as a friend'); }
+      this.dirty = true;
+    } else if (q.k === 'inv' && age < 180000 && typeof q.c === 'string') this.showInvite({ fc: q.fc, n: nm, c: netCleanCode(q.c), m: cleanName(q.m, 20) });
+  },
+  // ---------- outgoing ----------
+  me() { // what my status says right now
+    const D = DUEL, fc = this.myFc(); let st = 'menu', lob = null;
+    if (D.on && D.phase !== 'idle' && D.phase !== 'connecting') {
+      st = D.phase === 'lobby' ? 'lobby' : 'game';
+      const host = D.role === 'host', R = D.rules(), M = R.M, hc = D.hostCard(), pv = host ? D.set.priv || 'public' : (hc && hc.set && hc.set.priv) || 'invite';
+      lob = { p: pv, h: host ? 1 : 0, m: M.label, np: Math.max(1, D.roster.length), cap: M.cap < 99 ? M.cap : 0, hn: host ? D.name() : cleanName(hc && hc.n, 14) };
+      if (pv !== 'invite') lob.c = D.code; // invite-only lobbies never show their code
+      if (pv === 'friends') lob.fr = host ? this.friends().map(f => f.fc).slice(0, 60) : (hc && Array.isArray(hc.fr) ? hc.fr.slice(0, 60) : []);
+    } else if (['play', 'crashed', 'paused'].includes(game.state) && !game.preview) st = 'solo';
+    return { v: 1, fc, n: DUEL.name(), st, lob };
+  },
+  publish(force) {
+    if (!this.started) return;
+    const p = this.me(), key = JSON.stringify(p), now = Date.now();
+    if (!force && key === this.sentKey && now - this.hbT < 25000) return;
+    this.sentKey = key; this.hbT = now; p.t = now;
+    if (this.room) { if (this.roomOk) this.room.presence({ wcd: 1, u: p, q: this.outQ.filter(q => now - q.t < q.ttl).slice(-12) }).catch(() => { }); return; }
+    for (const L of this.links) if (L.ok) L.m.pub(DIR_PFX + 'u/' + p.fc, p, true);
+  },
+  goodbye() {
+    const p = { v: 1, fc: this.myFc(), n: DUEL.name(), st: 'off', t: Date.now() };
+    for (const L of this.links) if (L.ok) L.m.pub(DIR_PFX + 'u/' + p.fc, p, true);
+    if (this.room && this.roomOk) this.room.presence({ wcd: 1, u: p, q: [] }).catch(() => { });
+  },
+  send(to, k, extra, ttl) {
+    const q = Object.assign({ to, k, fc: this.myFc(), n: DUEL.name(), t: Date.now(), ttl }, extra || {});
+    this.outQ = this.outQ.filter(o => Date.now() - o.t < o.ttl && !(o.to === to && o.k === k)); this.outQ.push(q);
+    if (this.room) { this.sentKey = ''; this.publish(true); return; }
+    for (const L of this.links) if (L.ok) this.sendOn(L, q);
+  },
+  sendOn(L, q) { const { ttl, to, ...body } = q; L.m.pub(DIR_PFX + 'q/' + to + '/' + q.fc + '-' + q.k, body, true); },
+  flushQ(L) { const now = Date.now(); for (const q of this.outQ) if (now - q.t < q.ttl) this.sendOn(L, q); },
+  // ---------- friends ----------
+  addFriend(raw, name) {
+    const fc = this.clean6(raw);
+    if (fc.length !== 6) { UI.toast('Friend codes are 6 letters/numbers'); return false; }
+    if (fc === this.myFc()) { UI.toast('That\'s your own friend code'); return false; }
+    if (this.isFriend(fc)) { UI.toast('Already on your friends list'); return false; }
+    const u = this.users.get(fc), n = cleanName(name, 14) || (u && u.n) || '';
+    this.friends().push({ fc, n }); storeSave(); this.send(fc, 'req', null, 14 * 864e5);
+    UI.toast('✓ Added ' + (n || fc) + (this.online() ? '. You\'re on their list now too' : '')); AUD.chime(false); this.dirty = true; return true;
+  },
+  removeFriend(fc) { SAVE.friends = this.friends().filter(f => f.fc !== fc); storeSave(); this.dirty = true; this.render(true); this.popKey = ''; this.renderPop(); },
+  invite(fc) {
+    const D = DUEL; if (!D.on || D.phase !== 'lobby' || !D.code) return;
+    this.send(fc, 'inv', { c: D.code, m: D.rules().M.label }, 180000); this.invT.set(fc, Date.now());
+    const f = this.friends().find(f => f.fc === fc); UI.toast('Invite sent to ' + ((f && f.n) || fc)); this.lobKey = ''; this.renderLobby();
+  },
+  // what a friend is up to, and whether you can join them
+  status(fc) {
+    const u = this.users.get(fc), me = this.myFc();
+    if (!u || u.st === 'off' || (!u.live && Date.now() - u.t > DIR_FRESH)) return { k: 'off', txt: u && u.t ? 'Offline · seen ' + this.ago(u.t) : 'Offline' };
+    const L = u.lob || {}, kind = L.p === 'public' ? 'public' : L.p === 'friends' ? 'friends-only' : 'invite-only', who = L.h ? 'Hosting' : 'In';
+    const sz = L.np ? ' · ' + L.np + (L.cap ? '/' + L.cap : '') + ' riders' : '';
+    if (u.st === 'lobby') {
+      const full = L.cap && L.np >= L.cap, ok = L.c && (L.p === 'public' || (L.p === 'friends' && Array.isArray(L.fr) && L.fr.includes(me)));
+      return { k: 'lobby', txt: who + (kind === 'invite-only' ? ' an ' : ' a ') + kind + ' lobby' + (L.m ? ' · ' + L.m : '') + sz, join: ok && !full && L.c !== DUEL.code ? L.c : null, full };
+    }
+    if (u.st === 'game') return { k: 'game', txt: 'In a game' + (L.m ? ' · ' + L.m : '') };
+    if (u.st === 'solo') return { k: 'on', txt: 'Online · riding solo' };
+    return { k: 'on', txt: 'Online' };
+  },
+  ago(t) { const s = Math.max(0, (Date.now() - t) / 1000); return s < 90 ? 'just now' : s < 3600 ? Math.round(s / 60) + ' min ago' : s < 86400 ? Math.round(s / 3600) + ' h ago' : Math.round(s / 86400) + ' d ago'; },
+  lobbies() { // public lobbies still waiting for riders (never ones mid-game)
+    const out = [], now = Date.now();
+    for (const u of this.users.values()) {
+      if (u.st !== 'lobby' || (!u.live && now - u.t > DIR_FRESH)) continue;
+      const L = u.lob; if (!L || !L.h || L.p !== 'public' || !L.c || L.c === DUEL.code) continue;
+      out.push(u);
+    }
+    return out.sort((a, b) => (b.lob.np || 0) - (a.lob.np || 0) || b.t - a.t);
+  },
+  join(code) {
+    code = netCleanCode(code); if (code.length !== 5) return;
+    this.hideInvite(); this.closePop();
+    if (DUEL.on) DUEL.cleanup();
+    if (game.state !== 'menu') goMenu();
+    DUEL.openMenu(); DUEL.join(code);
+  },
+  // ---------- the Multiplayer screen's side panel ----------
+  render(force) {
+    if ($('mp').classList.contains('hidden')) return;
+    $('sx-code').textContent = this.myFc(); $('mp-fc').textContent = this.myFc();
+    for (const t of ['lob', 'fr']) { $('sx-t-' + t).classList.toggle('on', this.tab === t); $('sx-' + t).classList.toggle('hidden', this.tab !== t); }
+    const fr = this.friends(), st = fr.map(f => [f, this.status(f.fc)]), on = st.filter(x => x[1].k !== 'off').length;
+    $('sx-frn').textContent = fr.length ? on + '/' + fr.length : '';
+    const ok = this.online(), nL = this.links.filter(L => L.ok).length;
+    const net = !this.started ? '' : ok ? (this.room ? '● Live · claude.ai players' : '● Live · ' + nL + ' server' + (nL > 1 ? 's' : '')) : '○ Connecting to the lobby servers…';
+    let html;
+    if (this.tab === 'lob') {
+      const L = this.lobbies();
+      html = L.map(u => { const l = u.lob, full = l.cap && l.np >= l.cap;
+        return `<div class="sxrow"><i class="dot lobby"></i><div><b>${esc2(l.hn || u.n)}'s lobby</b><small>${esc2(l.m || '')} · ${l.np || 1}${l.cap ? '/' + l.cap : ''} riders</small></div>${full ? '<span class="sxfull">Full</span>' : `<button class="sbtn sm y" data-sjoin="${esc2(l.c)}">Join</button>`}</div>`; }).join('')
+        || `<p class="sxempty">${ok ? 'No public lobbies right now. Host a game and set it to <b>Public</b> to put yours here.' : 'Looking for lobbies…'}</p>`;
+    } else {
+      html = this.friendsHTML();
+    }
+    const key = this.tab + html + net;
+    if (!force && key === this.viewKey) return; this.viewKey = key;
+    $(this.tab === 'lob' ? 'sx-lobl' : 'sx-frl').innerHTML = html; $('sx-net').textContent = net; $('sx-net').classList.toggle('off', !ok);
+  },
+  friendsHTML() {
+    const order = { lobby: 0, game: 1, on: 2, off: 3 }, st = this.friends().map(f => [f, this.status(f.fc)]);
+    st.sort((a, b) => order[a[1].k] - order[b[1].k] || (a[0].n || '').localeCompare(b[0].n || ''));
+    return st.map(([f, s]) => `<div class="sxrow"><i class="dot ${s.k}"></i><div><b>${esc2(f.n || f.fc)}</b><small>${esc2(s.txt)}</small></div>${s.join ? `<button class="sbtn sm y" data-sjoin="${esc2(s.join)}">Join</button>` : s.full ? '<span class="sxfull">Full</span>' : ''}<button class="sxx" data-sdel="${esc2(f.fc)}" aria-label="Remove ${esc2(f.n || f.fc)}">✕</button></div>`).join('')
+      || '<p class="sxempty">No friends yet. Send them your friend code, or type theirs above. You can also tap <b>＋</b> next to anyone in a lobby with you.</p>';
+  },
+  onlineCount() { return this.friends().filter(f => this.status(f.fc).k !== 'off').length; },
+  // the friends pop-up from the home screen's top-right button
+  openPop() { $('fp').classList.remove('hidden'); this.popKey = ''; this.renderPop(); },
+  closePop() { $('fp').classList.add('hidden'); },
+  renderPop() {
+    const n = this.onlineCount(), bd = $('m-frn'); bd.textContent = n; bd.classList.toggle('hidden', !n);
+    if ($('fp').classList.contains('hidden')) return;
+    const ok = this.online(), fr = this.friends(), html = this.friendsHTML(), net = ok ? '● Live' : '○ Connecting to the friends servers…';
+    const key = html + net + fr.length; if (key === this.popKey) return; this.popKey = key;
+    $('fp-code').textContent = this.myFc(); $('fp-list').innerHTML = html; $('fp-n').textContent = fr.length ? n + '/' + fr.length + ' online' : '';
+    $('fp-net').textContent = net; $('fp-net').classList.toggle('off', !ok);
+  },
+  refresh() { // ask every server for the full list again
+    for (const L of this.links) if (L.ok) L.m.sub(DIR_PFX + 'u/+');
+    const b = $('sx-ref'); b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin');
+    this.viewKey = ''; setTimeout(() => this.render(true), 700); this.render(true);
+  },
+  click(b) {
+    if (b.dataset.sjoin) { AUD.click(); this.join(b.dataset.sjoin); }
+    else if (b.dataset.sdel) { const fc = b.dataset.sdel, f = this.friends().find(x => x.fc === fc); UI.confirm('Remove friend?', 'Take ' + ((f && f.n) || fc) + ' off your friends list?', () => this.removeFriend(fc)); }
+  },
+  // ---------- lobby: invite friends, quick add ----------
+  lobbyHTML() {
+    const D = DUEL, inRoom = new Set(); for (const c of D.cards.values()) if (c && c.fc) inRoom.add(c.fc);
+    const fr = this.friends().map(f => [f, this.status(f.fc)]).filter(([f, s]) => s.k !== 'off' && !inRoom.has(f.fc));
+    const pv = D.role === 'host' ? D.set.priv || 'public' : ((D.hostCard() || {}).set || {}).priv;
+    const rows = fr.map(([f, s]) => { const t = this.invT.get(f.fc), sent = t && Date.now() - t < 15000;
+      return `<div class="rrow"><b>${esc2(f.n || f.fc)}</b><span>${esc2(s.txt)}</span><button class="sw inv" data-sinv="${esc2(f.fc)}" ${sent ? 'disabled' : ''}>${sent ? 'Sent ✓' : 'Invite'}</button></div>`; }).join('');
+    return `<div class="tcol solo lbinv"><div class="th"><b>Invite friends</b><span>${pv === 'invite' ? 'invite only' : pv === 'friends' ? 'friends only' : pv === 'public' ? 'public lobby' : ''}</span></div>${rows || `<div class="rrow empty">${this.friends().length ? 'None of your friends are online right now' : 'Add friends from the Multiplayer screen (Friends tab)'}</div>`}</div>`;
+  },
+  lobbyKey() { return this.friends().map(f => f.fc + this.status(f.fc).k + (this.invT.has(f.fc) && Date.now() - this.invT.get(f.fc) < 15000 ? 's' : '')).join() + '|' + [...DUEL.cards.values()].map(c => c && c.fc).join(); },
+  renderLobby() { if ($('lobby').classList.contains('hidden') || !DUEL.on) return; const k = this.lobbyKey(); if (k === this.lobKey) return; this.lobKey = k; DUEL.renderLobby(); },
+  addBtn(fc, n) { return fc && fc !== this.myFc() && /^[A-Z0-9]{6}$/.test(fc) && !this.isFriend(fc) ? `<button class="sw add" data-addf="${esc2(fc)}" data-n="${esc2(cleanName(n, 14))}" title="Add ${esc2(cleanName(n, 14))} as a friend" aria-label="Add ${esc2(cleanName(n, 14))} as a friend">＋</button>` : ''; },
+  resultsAdds() { // on the results screen: quick-add whoever you just played with
+    const D = DUEL, el = $('rs-add'); if (!el) return;
+    const btns = []; for (const c of D.cards.values()) if (c && c.fc && c.fc !== this.myFc() && !this.isFriend(c.fc)) btns.push(`<button class="sbtn sm" data-addf="${esc2(c.fc)}" data-n="${esc2(cleanName(c.n, 14))}">＋ ${esc2(cleanName(c.n, 14) || 'Rider')}</button>`);
+    el.innerHTML = btns.length ? '<small>Add as friend</small>' + btns.join('') : ''; el.classList.toggle('hidden', !btns.length);
+  },
+  // ---------- invite banner ----------
+  showInvite(v) {
+    if (DUEL.on && DUEL.code === v.c) return;
+    this.inv = v; $('sx-inv-t').innerHTML = `<b>${esc2(v.n)}</b> invited you to their lobby${v.m ? ' · ' + esc2(v.m) : ''}`;
+    $('sx-inv').classList.remove('hidden'); AUD.chime(true); clearTimeout(this.invTo); this.invTo = setTimeout(() => this.hideInvite(), 60000);
+  },
+  hideInvite() { this.inv = null; $('sx-inv').classList.add('hidden'); },
+  // ---------- every second ----------
+  tick() {
+    this.publish(false);
+    if (this.inv && DUEL.inMatch()) $('sx-inv').classList.add('hidden'); else if (this.inv) $('sx-inv').classList.remove('hidden');
+    if (this.room) for (const u of this.users.values()) if (u.live && u.st !== 'off') u.t = Date.now();
+    this.render(false); this.renderLobby(); this.renderPop();
+  },
+  bindUI() {
+    $('sx-t-lob').onclick = () => { AUD.click(); this.tab = 'lob'; this.render(true); };
+    $('sx-t-fr').onclick = () => { AUD.click(); this.tab = 'fr'; this.render(true); };
+    $('sx-ref').onclick = () => { AUD.click(); this.refresh(); };
+    $('sx-copy').onclick = () => { const c = this.myFc(); try { navigator.clipboard.writeText(c); UI.toast('Friend code copied: ' + c); } catch (e) { UI.toast('Your friend code: ' + c); } };
+    const add = () => { if (this.addFriend($('sx-add').value)) { $('sx-add').value = ''; this.render(true); } try { $('sx-add').blur(); } catch (e) { } };
+    $('sx-addb').onclick = add; $('sx-add').addEventListener('keydown', e => { if (e.key === 'Enter') add(); });
+    for (const id of ['sx-lobl', 'sx-frl']) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b) this.click(b); });
+    $('rs-add').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.addf) { this.addFriend(b.dataset.addf, b.dataset.n); this.resultsAdds(); } });
+    $('m-fr').onclick = () => { AUD.click(); this.openPop(); };
+    $('fp-x').onclick = () => { AUD.click(); this.closePop(); };
+    $('fp').addEventListener('click', e => { if (e.target.id === 'fp') this.closePop(); });
+    $('fp-copy').onclick = () => $('sx-copy').onclick();
+    const add2 = () => { if (this.addFriend($('fp-add').value)) { $('fp-add').value = ''; this.popKey = ''; this.renderPop(); } try { $('fp-add').blur(); } catch (e) { } };
+    $('fp-addb').onclick = add2; $('fp-add').addEventListener('keydown', e => { if (e.key === 'Enter') add2(); });
+    $('fp-list').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { this.click(b); this.popKey = ''; } });
+    $('sx-inv-y').onclick = () => { AUD.click(); if (this.inv) this.join(this.inv.c); };
+    $('sx-inv-n').onclick = () => { AUD.click(); this.hideInvite(); };
+  },
+};
+
 // ---- 97_duel.js ----
 // ================= ONLINE MULTIPLAYER (1v1 · 2v2 · 3v3 · free-for-all) =================
 // Host-authoritative session + traffic, rider-authoritative bikes: each player simulates their own bike and
@@ -7411,7 +8033,7 @@ const DUEL = {
     const mode = MP_MODES[s.mode] ? s.mode : '1v1', M = MP_MODES[mode], col = s.col !== false && !M.cb; // Cops & Bikers: no ramming or kicking
     const tn = M.cb ? CB.TEAMS : this.role === 'host' ? this.tn : ((this.hostCard() || {}).tn || []);
     return { mode, M, col, kick: col && s.kick !== false, ff: col && !!s.ff, eq: M.cb ? true : !!s.eq, // Cops & Bikers always plays with equal stats
-      time: clamp(Math.round((+s.time || 120) / 60), 1, DUEL_MAX_MIN) * 60, night: !!s.night, rain: !!s.rain, // the host picks the sky for everyone
+      time: clamp(Math.round((+s.time || 120) / 60), 1, DUEL_MAX_MIN) * 60, night: !!s.night, rain: !!s.rain, priv: ['public', 'friends', 'invite'].includes(s.priv) ? s.priv : 'public', // the host picks the sky for everyone
       tn: [cleanName(tn[0], 16) || 'Team 1', cleanName(tn[1], 16) || 'Team 2'] };
   },
   teamOf(id) { for (const r of this.pl.length && this.inMatch() ? this.pl : this.roster) if (r[0] === id) return r[1] | 0; return 0; },
@@ -7428,7 +8050,7 @@ const DUEL = {
   foe(id) { const R = this.rules(); if (!R.M.teams) return true; return R.ff || this.teamOf(id) !== this.teamOf(this.myId()); },
   // ---------- screens ----------
   openMenu() {
-    UI.only(['mp']); $('mp-name').value = SAVE.mpName || ''; $('mp-joinbox').classList.add('hidden'); this.say('mp-msg', '');
+    UI.only(['mp']); $('mp-name').value = SAVE.mpName || ''; $('mp-joinbox').classList.add('hidden'); this.say('mp-msg', ''); SOCIAL.viewKey = ''; SOCIAL.render(true);
     $('mp-note').textContent = netKind() === 'room'
       ? 'This copy runs inside claude.ai: only people who open it in Claude can join. To play with friends on the website, host from wheeliecity.github.io/Wheelie-City.'
       : 'Online play connects everyone to the host over the internet (PeerJS). No accounts needed. Keep the game open on screen while you host.';
@@ -7461,7 +8083,7 @@ const DUEL = {
         this.t = t; this.code = code; break;
       }
       if (!this.on) { this.t && this.t.close(); return; }
-      this.set.night = SAVE.map === 'night'; this.set.rain = SAVE.weather === 'rain'; this.bind(); this.wake(true); this.roster = [[this.myId(), 0]]; this.phase = 'lobby'; this.lobbyScene(); this.renderLobby();
+      this.set.night = SAVE.map === 'night'; this.set.rain = SAVE.weather === 'rain'; this.set.priv = ['public', 'friends', 'invite'].includes(SAVE.lobPriv) ? SAVE.lobPriv : 'public'; this.bind(); this.wake(true); this.roster = [[this.myId(), 0]]; this.phase = 'lobby'; this.lobbyScene(); this.renderLobby();
     } catch (e) { this.fail(e.message, false); }
     finally { $('mp-host').disabled = false; }
   },
@@ -7751,7 +8373,7 @@ const DUEL = {
       const c = card(id), tags = [id === me ? 'you' : '', id === hostId ? 'host' : ''].filter(Boolean).join(' · ');
       const full = this.teamCount(1 - team) >= M.cap / 2, can = host || !full; // the host can always swap people around
       const btn = M.teams && ((id === me) || host) ? `<button class="sw" data-sw="${esc2(id)}" title="${full ? 'Swap with the other team' : 'Switch team'}" ${can ? '' : 'disabled'}>⇄</button>` : '';
-      return `<div class="rrow"><b>${esc2(cleanName(c.n, 14) || 'Rider')}</b><span>${esc2(bikeDef(String(c.b)).name)}${tags ? ' · ' + tags : ''}</span>${btn}</div>`;
+      return `<div class="rrow"><b>${esc2(cleanName(c.n, 14) || 'Rider')}</b><span>${esc2(bikeDef(String(c.b)).name)}${tags ? ' · ' + tags : ''}</span>${btn}${id === me ? '' : SOCIAL.addBtn(c.fc, c.n)}</div>`;
     };
     let html = '';
     if (M.teams) {
@@ -7760,11 +8382,13 @@ const DUEL = {
     } else {
       html = `<div class="tcol solo"><div class="th"><b>Riders</b><span>${this.roster.length}${M.cap < 99 ? '/' + M.cap : ''}</span></div>${this.roster.map(r => row(r[0], 0)).join('')}${this.roster.length < 2 ? '<div class="rrow empty">Send your friends the code</div>' : ''}</div>`;
     }
-    $('lb-roster').innerHTML = html; $('lb-roster').classList.toggle('two', M.teams);
+    $('lb-roster').innerHTML = html + SOCIAL.lobbyHTML(); $('lb-roster').classList.toggle('two', M.teams); SOCIAL.lobKey = SOCIAL.lobbyKey();
+    $('lb-codet').textContent = R.priv === 'invite' ? 'Room code: invite-only lobby. Anyone with the code can still join' : R.priv === 'friends' ? 'Room code: friends-only lobby. Anyone with the code can still join' : 'Room code: public lobby. Send it to friends, or they\'ll find it in the list';
     // settings
     const seg = (lab, sub, key, opts, locked, cur) => `<div class="lrow ${locked ? 'locked' : ''}"><span>${lab}${sub ? `<small>${sub}</small>` : ''}</span><div class="seg">${opts.map(([v, t, dis]) => `<button data-lset="${key}" data-val="${v}" class="${String(cur) === String(v) ? 'on' : ''}" ${!host || locked || dis ? 'disabled' : ''}>${t}</button>`).join('')}</div></div>`;
     const n = this.roster.length;
     $('lb-set').innerHTML = [
+      seg('Who can join', R.priv === 'public' ? 'Listed in Public lobbies for anyone' : R.priv === 'friends' ? 'Your friends can join from their friends list' : 'Only people you invite (or who have the code)', 'priv', [['public', 'PUBLIC'], ['friends', 'FRIENDS'], ['invite', 'INVITE']], false, R.priv),
       seg('Mode', M.cb ? 'Cops & Bikers' : n > 2 ? `${n} riders here` : '', 'mode', Object.entries(MP_MODES).map(([k, m]) => [k, k === 'ffa' ? 'FFA' : k === 'cb' ? 'C&B' : m.label, n > m.cap]), false, R.mode),
       M.cb ? `<div class="lrow cbinfo"><span>How it works<small>Pick your side with ⇄. Cops ride along behind the bikers (no driving, no traffic) and shoot the laser at anyone wheelieing, or who dropped a wheelie less than ${CB.GRACE} s ago. Bikers score with wheelies (hold one for ${CB.FUSE_HOLD} s at least every ${CB.FUSE} s or the bike blows up) and lose ${fmt(CB.PEN)} when shot; cops score ${fmt(CB.BOUNTY)} per takedown plus the wheelie points they shoot down, and ${fmt(CB.CRASH)} (split between them) when a biker crashes or blows up. Teams are compared by average points per player, and the team that's behind earns up to 2x until it catches up.</small></span></div>` : '',
       M.cb ? '' : seg('Player collision', 'Ram each other off balance', 'col', [[true, 'ON'], [false, 'OFF']], false, R.col),
@@ -7783,12 +8407,14 @@ const DUEL = {
       : inMatch ? 'A match is in progress — you\'ll ride in the next round.' : 'Waiting for the host to start…');
   },
   lobbyClick(b) {
+    if (b.dataset.addf) { SOCIAL.addFriend(b.dataset.addf, b.dataset.n); this.renderLobby(); return; }
+    if (b.dataset.sinv) { if (!b.disabled) SOCIAL.invite(b.dataset.sinv); return; }
     if (b.dataset.sw != null) { if (b.disabled) return; const id = b.dataset.sw; if (this.role === 'host') { this.hostSwap = true; this.switchTeam(id, 1 - this.teamOf(id)); this.hostSwap = false; } else if (id === this.myId()) this.requestSwitch(); return; }
     if (this.role !== 'host' || b.disabled) return;
     const k = b.dataset.lset; let v = b.dataset.val; if (v === 'true') v = true; else if (v === 'false') v = false;
     if (k === 'mode') this.setMode(v);
     else if (k === 'time') this.set.time = clamp(Math.round((this.set.time || 120) / 60) + (+v), 1, DUEL_MAX_MIN) * 60;
-    else { this.set[k] = v; if (k === 'col' && !v) { this.set.kick = false; this.set.ff = false; } } // kick + friendly fire need collision
+    else { this.set[k] = v; if (k === 'col' && !v) { this.set.kick = false; this.set.ff = false; } if (k === 'priv') { SAVE.lobPriv = v; storeSave(); SOCIAL.publish(true); } } // kick + friendly fire need collision
     this.renderLobby(); this.publish(true);
   },
   teamName(i, v) { if (this.role !== 'host') return; this.tn[i] = cleanName(v, 16); this.renderLobby(); this.publish(true); },
@@ -7904,7 +8530,7 @@ const DUEL = {
     const host = this.role === 'host';
     $('rs-hostbtns').classList.toggle('hidden', !host);
     this.say('rs-msg', host ? '' : 'Waiting for the host to start the next round…');
-    UI.only(['results']); setHUD(false); $('touch').classList.add('hidden');
+    SOCIAL.resultsAdds(); UI.only(['results']); setHUD(false); $('touch').classList.add('hidden');
   },
   // ---------- other riders on track ----------
   live() { // ghosts I can currently interact with: in this match, alive, on screen
@@ -8083,9 +8709,9 @@ const DUEL = {
     if (!force && now - this.txT < rate) return;
     this.txT = now;
     const P = game.player, e = SAVE.gear.eq, st = bikeStats(SAVE.bike);
-    const c = { r: this.role, n: this.name(), t: ++this.seq, b: SAVE.bike, pt: (SAVE.bikes[SAVE.bike] && SAVE.bikes[SAVE.bike].paint) || 0,
+    const c = { r: this.role, n: this.name(), fc: SOCIAL.myFc(), t: ++this.seq, b: SAVE.bike, pt: (SAVE.bikes[SAVE.bike] && SAVE.bikes[SAVE.bike].paint) || 0,
       g: [e.helmet, e.top, e.pants, e.shoes, e.gloves, e.skin, e.chain || 'c_none'], st: [r2(st.top), r2(st.acc)], lk: this.lookCard(), ph: this.phase === 'connecting' ? 'lobby' : this.phase, mid: this.mid };
-    if (this.role === 'host') { c.set = Object.assign({}, this.set); c.tn = this.tn.slice(); c.ro = this.roster.map(r => [r[0], r[1]]); c.pl = this.pl.map(r => r.slice()); }
+    if (this.role === 'host') { if (this.set.priv === 'friends' && !this.inMatch()) c.fr = SOCIAL.friends().map(f => f.fc).slice(0, 60); c.set = Object.assign({}, this.set); c.tn = this.tn.slice(); c.ro = this.roster.map(r => [r[0], r[1]]); c.pl = this.pl.map(r => r.slice()); }
     else if (this.tw) c.tw = this.tw;
     if (this.inMatch()) {
       c.sc = this.score(); c.fin = this.fin; if (!this.isCb()) c.dm = Math.round(this.distM || 0); c.al = P.alive && game.state === 'play' ? 1 : 0; c.pr = P.alive && P.protect > 0 ? 1 : 0;
@@ -8405,7 +9031,7 @@ const COP = {
   },
   // a passing cop who sees you wheelie starts a chase
   detect(P, W) {
-    if (this.phase !== 'idle' || DUEL.on || !P.alive || !this.illegal(P)) return;
+    if (this.phase !== 'idle' || DUEL.on || !P.alive || !this.illegal(P) || performance.now() / 1000 < (this.graceUntil || 0)) return;
     for (const c of W.cars) {
       if (!c.police || c.hit || c.dir > 0 || c.remote) continue;
       const dz = c.z - P.z; if (dz > 60 || dz < -18 || Math.abs(c.x - P.x) > 9) continue;
@@ -8492,7 +9118,12 @@ const COP = {
       n.lights[0] = c.v < 3 ? 1 : 0; const lit = this.phase !== 'leave'; n.lights[1] = lit ? bl : 0; n.lights[2] = lit ? 1 - bl : 0;
       if (lit) sir = Math.max(sir, clamp(1 - Math.abs(P.z - c.z) / 170, 0.05, 1));
     });
-    AUD.siren(sir, this.stars);
+    AUD.siren(sir, this.stars || 1);
+    if (this.phase === 'decoy') { // chasing the hologram: no clock, no stars, nobody aims at you
+      const rz = game.player.z; for (const u of [...this.units]) if (Math.abs(u.car.z - rz) > 170) this.removeUnit(u);
+      if (!this.units.length) this.reset();
+      return;
+    }
     if (this.phase === 'leave') {
       for (const u of [...this.units]) if (P.z - u.car.z > 170 || (!P.alive && u.car.v < 0.3 && t - this.leftAt > 8)) this.removeUnit(u);
       if (!this.units.length) this.reset();
@@ -8547,6 +9178,18 @@ const COP = {
   },
   // hand a unit over to the arrest scene: it stops being part of the chase but its car stays on the road
   handOver(u) { u.laser.visible = false; const i = this.units.indexOf(u); if (i >= 0) this.units.splice(i, 1); if (this.shooter === u) this.shooter = null; },
+  // Decoy: the chase is over for you right away (stars, timer, HUD gone, payout now); the units peel off after the hologram
+  decoy() {
+    if (this.phase !== 'chase') return false;
+    const had = this.stars, now = performance.now() / 1000;
+    CHAL.note('escape', had); this.escapedAt = now; this.graceUntil = now + 12; // no new cops for 20 s, and traffic cops ignore you for 12 s
+    this.phase = 'decoy'; this.stars = 0; this.whT = 0;
+    for (const u of this.units) { u.aimT = -1; u.locked = false; u.dir = null; u.laser.visible = false; }
+    $('chase').classList.add('hidden'); document.body.classList.remove('chased');
+    this.release(true);
+    const tk = 50 * had; game.popup('👥 DECOY! COPS LOST YOU +' + tk + ' TOKENS', 'chip'); game.addTokens(tk, true);
+    return true;
+  },
   drop(escaped) {
     if (this.phase !== 'chase') return;
     if (escaped) { CHAL.note('escape', this.stars); this.escapedAt = performance.now() / 1000; } // no new police cars for 20 s
@@ -8634,7 +9277,7 @@ const game = {
       WRECK.hit(car, P.wpt([0, P.G.r + 0.3, P.G.wb + P.G.r * 0.8]), vNorm(d), rel, 'bike');
       if (type === 'car' && !DUEL.on) STOMP.start(car); // no driver-exit endings in multiplayer: dents only
     }
-    if (type === 'shot' && !DUEL.on && COP.shooter && !P.def.owner) STOMP.arrest(COP.shooter); // a cop shot you: you're under arrest
+    if (type === 'shot' && !DUEL.on && COP.shooter && (!P.def.owner || game.preview)) STOMP.arrest(COP.shooter); // a cop shot you: you're under arrest
     if (car) AUD.carImpact(Math.max(rel, Math.abs(P.speed - car.v * car.dir))); else AUD.crash();
     AUD.silence(); this.cam.shake = 1.2;
     if (car) DUEL.noteCarHit(car);
@@ -8668,8 +9311,10 @@ function boot() {
   AUD.vol = SAVE.settings.vol; AUD.sfxVol = SAVE.settings.sfxVol ?? 0.9; AUD.engVol = SAVE.settings.engVol ?? 0.8; AUD.musVol = SAVE.settings.musVol ?? 0.6;
   game.world.reset(0); game.world.menuMode = true;
   game.player.reset(0, ROAD.lanes[0], 0);
-  applyGfx(); bindUI(); resize();
-  window.addEventListener('resize', resize); window.addEventListener('orientationchange', () => setTimeout(resize, 200));
+  applyGfx(); bindUI(); applySize(); SOCIAL.bindUI(); SOCIAL.start(); // friends + public lobbies: online from the start so friends see you
+  window.addEventListener('resize', resize); window.addEventListener('orientationchange', () => { resize(); setTimeout(resize, 200); setTimeout(resize, 600); });
+  if (window.visualViewport) visualViewport.addEventListener('resize', resize);
+  window.addEventListener('pageshow', resize); document.addEventListener('visibilitychange', () => { if (!document.hidden) { resize(); setTimeout(resize, 300); } });
   // warm-up: let traffic populate
   for (let i = 0; i < 90; i++) game.world.update(1 / 30, 0, null, false);
   POWERS.init();
@@ -8690,13 +9335,20 @@ function applyGfx() {
   game.cam.shadowRange = g === 'high' ? 34 : 26;
   game.renderScale = 1; resize();
 }
-function resize() {
-  const R = game.R; if (!R) return;
+// changing the canvas size wipes it to black: if that happened after a frame was drawn (events, the auto-resolution
+// tuner) the phone showed a black flash. So resize() only asks, and the size is applied right before the next draw.
+function resize() { game.wantSize = true; }
+function applySize() {
+  game.wantSize = false; const R = game.R; if (!R) return;
   // sharpness: up to the screen's own pixel density, limited by a pixel budget (small phone screens get full sharpness)
-  const dpr = window.devicePixelRatio || 1, area = Math.max(1, innerWidth * innerHeight);
+  // size from the canvas as it is actually laid out on screen: iOS can report a stale innerWidth/innerHeight
+  // after rotating, switching apps or the toolbar sliding, which stretched the picture until you left and came back
+  const cv = R.canvas, cw = cv.clientWidth || innerWidth, ch = cv.clientHeight || innerHeight;
+  game.cssW = cw; game.cssH = ch; game.dprSeen = window.devicePixelRatio || 1;
+  const dpr = window.devicePixelRatio || 1, area = Math.max(1, cw * ch);
   game.dprMax = Math.max(1, Math.min(dpr, game.dprCap || 2, Math.sqrt((game.pxBudget || 2.6e6) / area)));
   const s = Math.max(Math.min(1, game.dprMax), game.dprMax * game.renderScale);
-  R.resize(Math.max(1, Math.round(innerWidth * s)), Math.max(1, Math.round(innerHeight * s)));
+  R.resize(Math.max(1, Math.round(cw * s)), Math.max(1, Math.round(ch * s)));
   INPUT.layoutTouch();
 }
 function onEdge(e, arg) {
@@ -8794,7 +9446,7 @@ function showCrash() {
   const s = $('cr-stats'), P = game.player;
   const dist = SAVE.settings.units === 'kmh' ? (P.dist / 1000).toFixed(2) + ' km' : (P.dist / 1609.34).toFixed(2) + ' mi';
   s.innerHTML = `<div class="hl"><small>Run score</small><b>${fmt(game.runPts)}</b></div><div class="hl"><small>Tokens earned</small><b>+${fmt(game.runTokens)}</b></div>
-    <div class="${game.lost ? 'lost' : ''}"><small>${game.lost ? 'Lost in crash' : 'Total tokens'}</small><b>${game.lost ? '−' + fmt(game.lost) : fmt(SAVE.tokens)}</b></div>
+    <div class="${game.lost ? 'lost' : ''}"><small>${game.lost ? 'Lost in crash' : 'Total tokens'}</small><b>${game.lost ? '−' + fmt(game.lost) : (SAVE.secret && SAVE.secret.admin ? '∞' : fmt(SAVE.tokens))}</b></div>
     <div><small>Longest wheelie</small><b>${game.runLongest.toFixed(1)}s</b></div><div><small>Top speed</small><b>${UI.speedStr(game.runTop)}</b></div><div><small>Distance</small><b>${dist}</b></div>`;
   syncDeathSw();
   UI.only(['crash']); setHUD(false);
@@ -8931,7 +9583,7 @@ function bindUI() {
     if (b.id === 'set-layout') { LAYOUT.open(); return; }
     if (b.id === 'set-export') { BACKUP.copy(); return; }
     if (b.id === 'set-import') { BACKUP.load(); return; }
-    if (b.id === 'set-reset') { UI.confirm('Reset progress?', 'This wipes your tokens, bikes, upgrades and gear on this device.', () => { const s = SAVE.settings, sec = SAVE.secret; SAVE = defaultSave(); SAVE.settings = s; SAVE.seenHelp = true; SAVE.secret = sec || {}; for (const id in SAVE.secret) SAVE.bikes[id] = { owned: true, up: { eng: 0, grip: 0, bal: 0 }, paint: 0 }; storeSave(); game.player.setBike('bmx'); game.rider.setGear(equippedGear()); UI.toast('Progress reset'); UI.menuInfo(); }); return; }
+    if (b.id === 'set-reset') { UI.confirm('Reset progress?', 'This wipes your tokens, bikes, upgrades and gear on this device.', () => { const s = SAVE.settings, sec = SAVE.secret, keep = { fc: SAVE.fc, friends: SAVE.friends, mpName: SAVE.mpName, lobPriv: SAVE.lobPriv } /* username, friend code and friends survive a reset */; SAVE = defaultSave(); SAVE.settings = s; SAVE.seenHelp = true; SAVE.secret = sec || {}; Object.assign(SAVE, keep); for (const id in SAVE.secret) if (bikeDef(id) && bikeDef(id).id === id) SAVE.bikes[id] = { owned: true, up: { eng: 0, grip: 0, bal: 0 }, paint: 0 }; storeSave(); game.player.setBike('bmx'); game.rider.setGear(equippedGear()); UI.toast('Progress reset'); UI.menuInfo(); }); return; }
     const k = b.dataset.set; if (!k) return; let v = b.dataset.val; if (v === 'true') v = true; if (v === 'false') v = false;
     SAVE.settings[k] = v; storeSave();
     if (k === 'wheelCtl' || k === 'wheelSide') INPUT.applyWheelMode();
@@ -8950,7 +9602,12 @@ const STEP = 1 / 120;
 let acc = 0;
 const boxes = [];
 const ghostBoxes = Array.from({ length: 12 }, () => ({ ghost: true, x: 0, z: 0, W: 0.8, L: 2, H: 1.3, v: 0, dir: 1 }));
+function sizeCheck(now) { // a few times a second: catches every way the screen size can change without a resize event arriving
+  const c = game.R && game.R.canvas; if (!c || now - (game.sizeT || 0) < 250) return; game.sizeT = now;
+  if (c.clientWidth !== game.cssW || c.clientHeight !== game.cssH || (window.devicePixelRatio || 1) !== game.dprSeen) resize();
+}
 function loop(now) {
+  sizeCheck(now); if (game.wantSize) applySize();
   requestAnimationFrame(loop);
   const real = Math.min(0.05, (now - game.last) / 1000); game.last = now;
   const st = game.state, P = game.player, W = game.world, V = game.verlet, cam = game.cam;
@@ -8986,7 +9643,7 @@ function loop(now) {
   if (game.state === 'crashed' && game.ragIdx) focusZ = V.P[game.ragIdx.pelvis].p[2];
   if (sim) W.update(dt, focusZ, game.state === 'play' ? P : null, game.state === 'play');
   { const cz = game.cam.pos[2]; for (const L of [W.cars, W.farCars]) for (const c of L) { const d = c.node.driver; if (d && !c.stomp) d.visible = Math.abs(c.z - cz) < 110; } } // drivers only near the camera
-  if ((game.state === 'play' || game.state === 'crashed') && !DUEL.on) COP.update(dt, POWERS.copTarget(P), W);
+  if ((game.state === 'play' || game.state === 'crashed') && !DUEL.on) { game.dtLast = dt; COP.update(dt, POWERS.copTarget(P), W); }
   // menu traffic: keep lane 0 free near the showroom bike
   if (st === 'menu' || st === 'custom') for (const c of W.cars) if (c.lane === 0 && c.laneT >= 1 && c.blink === 0 && c.z > P.z + 60) { c.tLane = 1; c.fromX = c.bx; c.laneT = 0; c.blink = 1; }
   if (game.state === 'play' && CPLAY.on) { game.runTop = Math.max(game.runTop, P.speed); }
@@ -9125,6 +9782,7 @@ function loop(now) {
   if (game.fpsT > 0.5) {
     game.fps = game.fpsN / game.fpsT; game.fpsT = 0; game.fpsN = 0;
     if (SAVE.settings.showFps) $('fps').textContent = Math.round(game.fps) + ' fps · ' + game.R.stats.calls + ' draws · ' + game.R.canvas.width + 'x' + game.R.canvas.height;
+    game.playT = game.state === 'play' ? (game.playT || 0) + 0.5 : 0;
     if (SAVE.settings.gfx === 'auto') {
       // only lower resolution if it actually helps: a phone in Low Power Mode is locked to 30 fps no matter what
       const T = game.scaleTry;
@@ -9132,13 +9790,13 @@ function loop(now) {
       else if (game.state === 'play') {
         if (game.fps < 42) game.lowT += 0.5; else game.lowT = Math.max(0, game.lowT - 0.25);
         if (game.fps > 57) game.highT = (game.highT || 0) + 0.5; else game.highT = 0;
-        if (!game.scaleLock && game.lowT > 3 && game.renderScale > 0.7) { game.scaleTry = { from: game.renderScale, fps: game.fps, t: 0 }; game.renderScale -= 0.15; game.lowT = 0; resize(); }
-        else if (game.highT > 6 && game.renderScale < 1) { game.renderScale = Math.min(1, game.renderScale + 0.15); game.highT = 0; resize(); }
+        if (!game.scaleLock && game.lowT > 3 && game.renderScale > 0.7 && game.playT > 4) { game.scaleTry = { from: game.renderScale, fps: game.fps, t: 0 }; game.renderScale -= 0.15; game.lowT = 0; game.downAt = now; resize(); }
+        else if (game.highT > 12 && game.renderScale < 1 && now - (game.downAt || 0) > 30000) { game.renderScale = Math.min(1, game.renderScale + 0.15); game.highT = 0; resize(); }
       }
     }
   }
 }
-window.__wc = { game, SAVE: () => SAVE, WRECK, STOMP, carNode, CAR_TYPES, m4, INPUT, UI, N3: Node, qAxis, AUD, DUEL, COP, CPLAY, CB, BREW, DEBRIS, FACE, CHAL, MUSIC, KILLS, goMenu, UPD, LAYOUT, POWERS, smash: smashCar, setNet: k => { NET_FORCE = k; }, setRelays: l => { NET_RELAYS = l; } };
+window.__wc = { game, SAVE: () => SAVE, WRECK, STOMP, carNode, CAR_TYPES, m4, INPUT, UI, N3: Node, qAxis, AUD, DUEL, COP, CPLAY, CB, BREW, DEBRIS, FACE, CHAL, MUSIC, KILLS, goMenu, UPD, LAYOUT, POWERS, SOCIAL, smash: smashCar, setNet: k => { NET_FORCE = k; }, setRelays: l => { NET_RELAYS = l; } };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 
 })();
