@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="wc-build" content="build 117">
+<meta name="wc-build" content="build 118">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -574,7 +574,7 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
 .res.win{background:var(--sign)}.res.lose{background:var(--stop);box-shadow:inset 0 0 0 3px var(--stop),inset 0 0 0 6px #fff,0 10px 28px rgba(0,0,0,.45)}.res.draw{background:var(--blue);box-shadow:inset 0 0 0 3px var(--blue),inset 0 0 0 6px #fff,0 10px 28px rgba(0,0,0,.45)}
 #results .stats{grid-template-columns:1fr 1fr}
 @media (max-height:520px) and (min-aspect-ratio:1/1){#lobby .card{width:min(880px,96vw)}#lobby .sign{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-areas:"h s" "c s" "t s" "p s" "p b" "p m";gap:0 18px;align-items:start}
-#lobby .lobhead{grid-area:h}#lobby .tnrow{grid-area:t}#lobby .codebox{grid-area:c}#lobby .players{grid-area:p}#lobby #lb-set{grid-area:s}#lobby #lb-msg{grid-area:m;margin-top:6px}#lobby .btnrow{grid-area:b;margin-top:8px!important}#lobby .rrow{padding:2px 4px}#lobby .rrow b{font-size:13px}#lobby .rrow .sw{min-height:30px;min-width:34px}#lobby .tnrow input{min-height:34px;padding:5px 8px}#lobby .btnrow .sbtn{min-height:44px;font-size:17px}}
+#lobby .card{height:100%;max-height:100%;overflow:hidden}#lobby .sign{height:100%;box-sizing:border-box;grid-template-rows:auto auto auto minmax(0,1fr) auto auto;overflow:hidden}#lobby #lb-set{min-height:0;max-height:100%;overflow:auto;align-self:stretch;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding-right:2px}#lobby .players{min-height:0;align-self:stretch;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}#lobby .lobhead h2{white-space:nowrap}#lobby .lobhead{grid-area:h}#lobby .tnrow{grid-area:t}#lobby .codebox{grid-area:c}#lobby .players{grid-area:p}#lobby #lb-set{grid-area:s}#lobby #lb-msg{grid-area:m;margin-top:6px}#lobby .btnrow{grid-area:b;margin-top:8px!important}#lobby .rrow{padding:2px 4px}#lobby .rrow b{font-size:13px}#lobby .rrow .sw{min-height:30px;min-width:34px}#lobby .tnrow input{min-height:34px;padding:5px 8px}#lobby .btnrow .sbtn{min-height:44px;font-size:17px}}
 @media (max-height:520px){.codebox{margin:6px 0}.codebox b{font-size:26px}.players{margin-bottom:6px}.pl{padding:5px 8px}.pl b{font-size:15px}.lrow .seg button{min-height:36px;padding:5px 9px}.res h2{font-size:32px!important}#lobby .set{gap:5px}}
 
 /* ---- friends & public lobbies ---- */
@@ -597,6 +597,13 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
 @media (max-width:760px),(max-aspect-ratio:1/1){#custom.gifting .tabs::before{display:none}.giftbox{width:min(220px,56vw);padding:10px}}
 #lb-roster .rrow{grid-template-columns:minmax(0,1fr)}#lb-roster .rrow>b{grid-row:1;grid-column:1}#lb-roster .rrow>span{grid-row:2;grid-column:1}#lb-roster .rrow>button{grid-row:1/3!important;grid-column:auto!important;margin-left:4px;width:auto}.rrow .sw.kk{background:#ff3b30;color:#fff;font-size:15px}
 #cu-hud{position:fixed;z-index:11;left:50%;top:calc(64px + var(--sat));transform:translateX(-50%);background:#31d158;color:#111;font-weight:900;font-size:13px;padding:3px 10px;border-radius:7px;pointer-events:none;animation:cupulse 1s ease-in-out infinite alternate}@keyframes cupulse{to{opacity:.6}}
+@media (max-width:560px){.lrow:has(.seg button:nth-child(3)){grid-template-columns:minmax(0,1fr)}}
+@media (max-height:520px) and (min-aspect-ratio:1/1){#mp-note{display:none}#mp .sign h2{margin-bottom:4px}#mp .fld input{min-height:40px}}
+#lb-roster.two .rrow{display:flex;flex-wrap:wrap;align-items:center;gap:3px 4px}#lb-roster.two .rrow>b,#lb-roster.two .rrow>span{flex:1 0 100%;min-width:0}#lb-roster.two .rrow>button{margin-left:0!important;min-height:30px;min-width:32px}
+#lb-roster .lbinv{grid-column:1/-1}
+@media (max-width:760px){#lobby .lrow:has(.seg button:nth-child(3)){grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){#menu .mtr{flex-direction:column;align-items:flex-end;gap:6px}#menu .mtr .ibtn{width:42px;height:42px;font-size:19px}}
+@media (max-height:420px) and (max-width:720px){#menu .bot .hint{display:none}}
 .frbtn{position:relative;font-size:20px}.frbtn i{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:#31d158;color:#111;font:900 12px/20px system-ui,sans-serif;font-style:normal;padding:0 4px;box-sizing:border-box;box-shadow:0 0 0 2px #111}
 #fp{position:fixed;inset:0;z-index:58;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:calc(10px + var(--sat)) 10px 10px}
 #fp .card{width:min(440px,94vw);max-height:calc(100vh - 30px);max-height:calc(100dvh - 30px);overflow:auto;-webkit-overflow-scrolling:touch}
@@ -638,7 +645,7 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
     <button class="sbtn" id="mp-joinb">Join a game <span class="arr">→</span></button>
     <div class="joinrow hidden" id="mp-joinbox"><input id="mp-code" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Room code"><button class="sbtn" id="mp-join">Join <span class="arr">→</span></button></div>
     <p class="mpnote" id="mp-msg"></p>
-    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 117 (both players should see the same build)</p>
+    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 118 (both players should see the same build)</p>
     <button class="sbtn b sm" id="mp-back">Back <span class="arr">←</span></button>
   </div>
 </div></div>
