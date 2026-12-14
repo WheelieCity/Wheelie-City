@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="wc-build" content="build 119">
+<meta name="wc-build" content="build 120">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -606,6 +606,7 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
 @media (max-height:420px) and (max-width:720px){#menu .bot .hint{display:none}}
 .screen .card{max-width:100%;box-sizing:border-box}#lobby .card{width:min(880px,100%)!important}#mp .mpwrap{width:100%;max-width:100%;box-sizing:border-box}#mp .mpwrap>.card{min-width:0;flex:1 1 0;max-width:440px}
 @media (max-width:640px),(max-aspect-ratio:1/1){#mp .mpwrap>.card{flex:none;max-width:100%}}
+.frbtn i.rq{background:#ff3b30;color:#fff}.sxrow.req{box-shadow:inset 0 0 0 2px #ffcc00}.sxrow .sbtn.r{background:var(--stop)}.sxrow{grid-template-columns:auto minmax(0,1fr) auto auto auto auto}
 .frbtn{position:relative;font-size:20px}.frbtn i{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:#31d158;color:#111;font:900 12px/20px system-ui,sans-serif;font-style:normal;padding:0 4px;box-sizing:border-box;box-shadow:0 0 0 2px #111}
 #fp{position:fixed;inset:0;z-index:58;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:calc(10px + var(--sat)) 10px 10px}
 #fp .card{width:min(440px,94vw);max-height:calc(100vh - 30px);max-height:calc(100dvh - 30px);overflow:auto;-webkit-overflow-scrolling:touch}
@@ -618,7 +619,7 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
 .stabs button.on{background:#fff;color:#111;opacity:1}.stabs #sx-frn{font-size:12px;opacity:.75}
 .stabs .sxref{margin-left:auto;font-size:20px;min-width:42px;padding:5px 8px;opacity:1}.sxref.spin{animation:sxspin .7s ease}@keyframes sxspin{to{transform:rotate(360deg)}}
 .sxlist{display:grid;gap:6px;margin-top:8px}
-.sxrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:8px;background:rgba(0,0,0,.22);border-radius:10px;padding:7px 10px}
+.sxrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto auto;align-items:center;gap:8px;background:rgba(0,0,0,.22);border-radius:10px;padding:7px 10px}
 .sxrow b{display:block;font-weight:900;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sxrow small{display:block;font-weight:700;font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sxrow .sbtn{min-height:36px!important;font-size:15px!important;padding:4px 14px!important;width:auto}
 .sxfull{font-weight:900;font-size:13px;opacity:.7}
@@ -647,7 +648,7 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
     <button class="sbtn" id="mp-joinb">Join a game <span class="arr">→</span></button>
     <div class="joinrow hidden" id="mp-joinbox"><input id="mp-code" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Room code"><button class="sbtn" id="mp-join">Join <span class="arr">→</span></button></div>
     <p class="mpnote" id="mp-msg"></p>
-    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 119 (both players should see the same build)</p>
+    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 120 (both players should see the same build)</p>
     <button class="sbtn b sm" id="mp-back">Back <span class="arr">←</span></button>
   </div>
 </div></div>
@@ -7690,6 +7691,14 @@ const SOCIAL = {
   myFc() { if (!/^[A-Z0-9]{6}$/.test(SAVE.fc || '')) { let s = ''; for (let i = 0; i < 6; i++) s += NET_ABC[Math.floor(Math.random() * NET_ABC.length)]; SAVE.fc = s; storeSave(); } return SAVE.fc; },
   friends() { if (!Array.isArray(SAVE.friends)) SAVE.friends = []; return SAVE.friends; },
   isFriend(fc) { return this.friends().some(f => f.fc === fc); },
+  // friend requests: you add someone -> they get a request -> they accept (friends both ways) or decline
+  fin() { if (!Array.isArray(SAVE.fin)) SAVE.fin = []; return SAVE.fin; },   // requests you've received
+  fout() { if (!Array.isArray(SAVE.fout)) SAVE.fout = []; return SAVE.fout; }, // requests you've sent
+  pending(fc) { return this.fout().some(f => f.fc === fc); },
+  befriend(fc, n) { SAVE.fin = this.fin().filter(f => f.fc !== fc); SAVE.fout = this.fout().filter(f => f.fc !== fc); if (!this.isFriend(fc)) this.friends().push({ fc, n: cleanName(n, 14) || '' }); storeSave(); this.dirty = true; this.popKey = ''; this.viewKey = ''; },
+  accept(fc) { const r = this.fin().find(f => f.fc === fc); this.befriend(fc, r && r.n); this.send(fc, 'acc', null, 14 * 864e5); UI.toast('✓ You and ' + ((r && r.n) || fc) + ' are friends'); AUD.chime(false); this.render(true); this.renderPop(); },
+  decline(fc) { SAVE.fin = this.fin().filter(f => f.fc !== fc); storeSave(); this.send(fc, 'dec', null, 14 * 864e5); this.dirty = true; this.popKey = ''; this.render(true); this.renderPop(); },
+  cancelReq(fc) { SAVE.fout = this.fout().filter(f => f.fc !== fc); storeSave(); this.dirty = true; this.popKey = ''; this.render(true); this.renderPop(); },
   clean6(s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); },
   online() { return this.room ? this.roomOk : this.links.some(L => L.ok); },
   // ---------- connecting ----------
@@ -7758,9 +7767,14 @@ const SOCIAL = {
     if (!q || typeof q.fc !== 'string' || !/^[A-Z0-9]{6}$/.test(q.fc) || q.fc === this.myFc()) return;
     const key = q.fc + ':' + q.k + ':' + q.t; if (this.seenQ.has(key)) return; this.seenQ.add(key);
     const nm = cleanName(q.n, 14) || 'A rider', age = Date.now() - (+q.t || 0);
-    if (q.k === 'req' && age < 14 * 864e5) { // they added you: you're friends both ways
-      if (!this.isFriend(q.fc)) { this.friends().push({ fc: q.fc, n: nm }); storeSave(); UI.toast('👋 ' + nm + ' added you as a friend'); }
-      this.dirty = true;
+    if (q.k === 'req' && age < 14 * 864e5) { // a friend request
+      if (this.isFriend(q.fc)) this.send(q.fc, 'acc', null, 14 * 864e5); // already friends (they lost us): confirm
+      else if (this.pending(q.fc)) { this.befriend(q.fc, nm); this.send(q.fc, 'acc', null, 14 * 864e5); UI.toast('✓ You and ' + nm + ' are friends'); } // you both added each other
+      else { const r = this.fin().find(f => f.fc === q.fc); if (r) r.n = nm; else { this.fin().push({ fc: q.fc, n: nm, t: q.t }); UI.toast('👋 ' + nm + ' sent you a friend request'); AUD.chime(true); } storeSave(); }
+      this.dirty = true; this.popKey = ''; this.viewKey = '';
+    } else if (q.k === 'acc' && age < 14 * 864e5) { if (this.pending(q.fc)) { this.befriend(q.fc, nm); UI.toast('✓ ' + nm + ' accepted your friend request'); AUD.chime(false); }
+    } else if (q.k === 'dec' && age < 14 * 864e5) { if (this.pending(q.fc)) { SAVE.fout = this.fout().filter(f => f.fc !== q.fc); storeSave(); this.dirty = true; this.popKey = ''; }
+    } else if (q.k === 'rm' && age < 14 * 864e5) { if (this.isFriend(q.fc)) { SAVE.friends = this.friends().filter(f => f.fc !== q.fc); storeSave(); this.dirty = true; this.popKey = ''; }
     } else if (q.k === 'gift' && age < 14 * 864e5) { this.gotGift(q);
     } else if (q.k === 'inv' && age < 180000 && typeof q.c === 'string') this.showInvite({ fc: q.fc, n: nm, c: netCleanCode(q.c), m: cleanName(q.m, 20) });
   },
@@ -7803,11 +7817,13 @@ const SOCIAL = {
     if (fc.length !== 6) { UI.toast('Friend codes are 6 letters/numbers'); return false; }
     if (fc === this.myFc()) { UI.toast('That\'s your own friend code'); return false; }
     if (this.isFriend(fc)) { UI.toast('Already on your friends list'); return false; }
+    if (this.fin().some(f => f.fc === fc)) { this.accept(fc); return true; } // they already asked you
+    if (this.pending(fc)) { UI.toast('Friend request already sent'); return false; }
     const u = this.users.get(fc), n = cleanName(name, 14) || (u && u.n) || '';
-    this.friends().push({ fc, n }); storeSave(); this.send(fc, 'req', null, 14 * 864e5);
-    UI.toast('✓ Added ' + (n || fc) + (this.online() ? '. You\'re on their list now too' : '')); AUD.chime(false); this.dirty = true; return true;
+    this.fout().push({ fc, n, t: Date.now() }); storeSave(); this.send(fc, 'req', null, 14 * 864e5);
+    UI.toast('📨 Friend request sent to ' + (n || fc)); AUD.chime(false); this.dirty = true; this.popKey = ''; this.viewKey = ''; return true;
   },
-  removeFriend(fc) { SAVE.friends = this.friends().filter(f => f.fc !== fc); storeSave(); this.dirty = true; this.render(true); this.popKey = ''; this.renderPop(); },
+  removeFriend(fc) { SAVE.friends = this.friends().filter(f => f.fc !== fc); storeSave(); this.send(fc, 'rm', null, 14 * 864e5); this.dirty = true; this.render(true); this.popKey = ''; this.renderPop(); },
   invite(fc) {
     const D = DUEL; if (!D.on || D.phase !== 'lobby' || !D.code) return;
     this.send(fc, 'inv', { c: D.code, m: D.rules().M.label }, 180000); this.invT.set(fc, Date.now());
@@ -7820,10 +7836,11 @@ const SOCIAL = {
     const L = u.lob || {}, kind = L.p === 'public' ? 'public' : L.p === 'friends' ? 'friends-only' : 'invite-only', who = L.h ? 'Hosting' : 'In';
     const sz = L.np ? ' · ' + L.np + (L.cap ? '/' + L.cap : '') + ' riders' : '';
     if (u.st === 'lobby') {
-      const full = L.cap && L.np >= L.cap, ok = L.c && (L.p === 'public' || (L.p === 'friends' && Array.isArray(L.fr) && L.fr.includes(me)));
-      return { k: 'lobby', txt: who + (kind === 'invite-only' ? ' an ' : ' a ') + kind + ' lobby' + (L.m ? ' · ' + L.m : '') + sz, join: ok && !full && L.c !== DUEL.code ? L.c : null, full };
+      const full = L.cap && L.np >= L.cap, ok = L.c && (L.p === 'public' || (L.p === 'friends' && Array.isArray(L.fr) && L.fr.includes(me))), here = L.c && L.c === DUEL.code;
+      const why = here ? 'You\'re here' : full ? 'Full' : L.p === 'invite' ? 'Invite only' : !ok ? 'Friends only' : '';
+      return { k: 'lobby', txt: who + (kind === 'invite-only' ? ' an ' : ' a ') + kind + ' lobby' + (L.m ? ' · ' + L.m : '') + sz, join: !why ? L.c : null, full, why };
     }
-    if (u.st === 'game') return { k: 'game', txt: 'In a game' + (L.m ? ' · ' + L.m : '') };
+    if (u.st === 'game') return { k: 'game', txt: 'In a game' + (L.m ? ' · ' + L.m : ''), why: 'In a game' };
     if (u.st === 'solo') return { k: 'on', txt: 'Online · riding solo' };
     return { k: 'on', txt: 'Online' };
   },
@@ -7850,7 +7867,7 @@ const SOCIAL = {
     $('sx-code').textContent = this.myFc(); $('mp-fc').textContent = this.myFc();
     for (const t of ['lob', 'fr']) { $('sx-t-' + t).classList.toggle('on', this.tab === t); $('sx-' + t).classList.toggle('hidden', this.tab !== t); }
     const fr = this.friends(), st = fr.map(f => [f, this.status(f.fc)]), on = st.filter(x => x[1].k !== 'off').length;
-    $('sx-frn').textContent = fr.length ? on + '/' + fr.length : '';
+    $('sx-frn').textContent = (this.fin().length ? '🔔' + this.fin().length + ' ' : '') + (fr.length ? on + '/' + fr.length : '');
     const ok = this.online(), nL = this.links.filter(L => L.ok).length;
     const net = !this.started ? '' : ok ? (this.room ? '● Live · claude.ai players' : '● Live · ' + nL + ' server' + (nL > 1 ? 's' : '')) : '○ Connecting to the lobby servers…';
     let html;
@@ -7869,15 +7886,17 @@ const SOCIAL = {
   friendsHTML() {
     const order = { lobby: 0, game: 1, on: 2, off: 3 }, st = this.friends().map(f => [f, this.status(f.fc)]);
     st.sort((a, b) => order[a[1].k] - order[b[1].k] || (a[0].n || '').localeCompare(b[0].n || ''));
-    return st.map(([f, s]) => `<div class="sxrow"><i class="dot ${s.k}"></i><div><b>${esc2(f.n || f.fc)}</b><small>${esc2(s.txt)}</small></div>${s.join ? `<button class="sbtn sm y" data-sjoin="${esc2(s.join)}">Join</button>` : s.full ? '<span class="sxfull">Full</span>' : ''}${this.giftBtn(f.fc, f.n)}<button class="sxx" data-sdel="${esc2(f.fc)}" aria-label="Remove ${esc2(f.n || f.fc)}">✕</button></div>`).join('')
-      || '<p class="sxempty">No friends yet. Send them your friend code, or type theirs above. You can also tap <b>＋</b> next to anyone in a lobby with you.</p>';
+    let h = this.fin().map(r => `<div class="sxrow req"><i class="dot lobby"></i><div><b>${esc2(r.n || r.fc)}</b><small>Wants to be friends</small></div><button class="sbtn sm y" data-facc="${esc2(r.fc)}">Accept</button><button class="sbtn sm r" data-fdec="${esc2(r.fc)}" aria-label="Decline ${esc2(r.n || r.fc)}">Decline</button></div>`).join('');
+    h += st.map(([f, s]) => `<div class="sxrow"><i class="dot ${s.k}"></i><div><b>${esc2(f.n || f.fc)}</b><small>${esc2(s.txt)}</small></div>${s.join ? `<button class="sbtn sm y" data-sjoin="${esc2(s.join)}">Join</button>` : s.why ? `<span class="sxfull">${esc2(s.why)}</span>` : ''}${this.giftBtn(f.fc, f.n)}<button class="sxx" data-sdel="${esc2(f.fc)}" aria-label="Remove ${esc2(f.n || f.fc)}">✕</button></div>`).join('');
+    h += this.fout().map(r => `<div class="sxrow"><i class="dot"></i><div><b>${esc2(r.n || r.fc)}</b><small>Friend request sent · waiting</small></div><button class="sxx" data-fcan="${esc2(r.fc)}" aria-label="Cancel request to ${esc2(r.n || r.fc)}">✕</button></div>`).join('');
+    return h || '<p class="sxempty">No friends yet. Send them your friend code, or type theirs above. You can also tap <b>＋</b> next to anyone in a lobby with you.</p>';
   },
   onlineCount() { return this.friends().filter(f => this.status(f.fc).k !== 'off').length; },
   // the friends pop-up from the home screen's top-right button
   openPop() { $('fp').classList.remove('hidden'); this.popKey = ''; this.renderPop(); },
   closePop() { $('fp').classList.add('hidden'); },
   renderPop() {
-    const n = this.onlineCount(), bd = $('m-frn'); bd.textContent = n; bd.classList.toggle('hidden', !n);
+    const n = this.onlineCount(), rq = this.fin().length, bd = $('m-frn'); bd.textContent = rq || n; bd.classList.toggle('hidden', !n && !rq); bd.classList.toggle('rq', !!rq);
     if ($('fp').classList.contains('hidden')) return;
     const ok = this.online(), fr = this.friends(), html = this.friendsHTML(), net = ok ? '● Live' : '○ Connecting to the friends servers…';
     const key = html + net + fr.length; if (key === this.popKey) return; this.popKey = key;
@@ -7890,6 +7909,9 @@ const SOCIAL = {
     this.viewKey = ''; setTimeout(() => this.render(true), 700); this.render(true);
   },
   click(b) {
+    if (b.dataset.facc) { AUD.click(); this.accept(b.dataset.facc); return; }
+    if (b.dataset.fdec) { AUD.click(); this.decline(b.dataset.fdec); return; }
+    if (b.dataset.fcan) { AUD.click(); this.cancelReq(b.dataset.fcan); return; }
     if (b.dataset.gift) { AUD.click(); this.openGift(b.dataset.gift, b.dataset.n); return; }
     if (b.dataset.sjoin) { AUD.click(); this.join(b.dataset.sjoin); }
     else if (b.dataset.sdel) { const fc = b.dataset.sdel, f = this.friends().find(x => x.fc === fc); UI.confirm('Remove friend?', 'Take ' + ((f && f.n) || fc) + ' off your friends list?', () => this.removeFriend(fc)); }
@@ -7903,13 +7925,13 @@ const SOCIAL = {
       return `<div class="rrow"><b>${esc2(f.n || f.fc)}</b><span>${esc2(s.txt)}</span><button class="sw inv" data-sinv="${esc2(f.fc)}" ${sent ? 'disabled' : ''}>${sent ? 'Sent ✓' : 'Invite'}</button></div>`; }).join('');
     return `<div class="tcol solo lbinv"><div class="th"><b>Invite friends</b><span>${pv === 'invite' ? 'invite only' : pv === 'friends' ? 'friends only' : pv === 'public' ? 'public lobby' : ''}</span></div>${rows || `<div class="rrow empty">${this.friends().length ? 'None of your friends are online right now' : 'Add friends from the Multiplayer screen (Friends tab)'}</div>`}</div>`;
   },
-  lobbyKey() { return this.friends().map(f => f.fc + this.status(f.fc).k + (this.invT.has(f.fc) && Date.now() - this.invT.get(f.fc) < 15000 ? 's' : '')).join() + '|' + [...DUEL.cards.values()].map(c => c && c.fc).join(); },
+  lobbyKey() { return this.fout().map(f => f.fc).join() + this.friends().map(f => f.fc + this.status(f.fc).k + (this.invT.has(f.fc) && Date.now() - this.invT.get(f.fc) < 15000 ? 's' : '')).join() + '|' + [...DUEL.cards.values()].map(c => c && c.fc).join(); },
   renderLobby() { if ($('lobby').classList.contains('hidden') || !DUEL.on) return; const k = this.lobbyKey(); if (k === this.lobKey) return; this.lobKey = k; DUEL.renderLobby(); },
   addBtn(fc, n) { return this.giftBtn(fc, n) + this.addBtn2(fc, n); },
-  addBtn2(fc, n) { return fc && fc !== this.myFc() && /^[A-Z0-9]{6}$/.test(fc) && !this.isFriend(fc) ? `<button class="sw add" data-addf="${esc2(fc)}" data-n="${esc2(cleanName(n, 14))}" title="Add ${esc2(cleanName(n, 14))} as a friend" aria-label="Add ${esc2(cleanName(n, 14))} as a friend">＋</button>` : ''; },
+  addBtn2(fc, n) { if (this.pending(fc)) return '<button class="sw add" disabled title="Friend request sent">⏳</button>'; return fc && fc !== this.myFc() && /^[A-Z0-9]{6}$/.test(fc) && !this.isFriend(fc) ? `<button class="sw add" data-addf="${esc2(fc)}" data-n="${esc2(cleanName(n, 14))}" title="Add ${esc2(cleanName(n, 14))} as a friend" aria-label="Add ${esc2(cleanName(n, 14))} as a friend">＋</button>` : ''; },
   resultsAdds() { // on the results screen: quick-add whoever you just played with
     const D = DUEL, el = $('rs-add'); if (!el) return;
-    const btns = []; for (const c of D.cards.values()) if (c && c.fc && c.fc !== this.myFc() && !this.isFriend(c.fc)) btns.push(`<button class="sbtn sm" data-addf="${esc2(c.fc)}" data-n="${esc2(cleanName(c.n, 14))}">＋ ${esc2(cleanName(c.n, 14) || 'Rider')}</button>`);
+    const btns = []; for (const c of D.cards.values()) if (c && c.fc && c.fc !== this.myFc() && !this.isFriend(c.fc) && !this.pending(c.fc)) btns.push(`<button class="sbtn sm" data-addf="${esc2(c.fc)}" data-n="${esc2(cleanName(c.n, 14))}">＋ ${esc2(cleanName(c.n, 14) || 'Rider')}</button>`);
     el.innerHTML = btns.length ? '<small>Add as friend</small>' + btns.join('') : ''; el.classList.toggle('hidden', !btns.length);
   },
   // ---------- invite banner ----------
@@ -7960,18 +7982,23 @@ const GIFT_PUB = 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAETX3Py1HoFoqQMglhWD7UXZdzgI
 const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), b64e = b => btoa(String.fromCharCode(...new Uint8Array(b)));
 Object.assign(SOCIAL, {
   canGift() { return !!(SAVE.secret && SAVE.secret.admin && SAVE.secret.gk); },
+  isAdminHere() { return !!(SAVE.secret && SAVE.secret.admin); },
   async unlockGift(code) { // called when the admin code is entered: unlock the signing key with it
     try {
       const te = new TextEncoder(), km = await crypto.subtle.importKey('raw', te.encode(code), 'PBKDF2', false, ['deriveKey']);
       const k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: te.encode('wheelie city gift'), iterations: 150000, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
       const pk = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(GIFT_IV) }, k, b64d(GIFT_SEALED));
-      SAVE.secret.gk = b64e(pk); storeSave(); this.dirty = true; this.popKey = ''; this.viewKey = '';
-    } catch (e) { }
+      SAVE.secret.gk = b64e(pk); storeSave(); this.dirty = true; this.popKey = ''; this.viewKey = ''; this.lobKey = '';
+    } catch (e) { console.warn('gift key', e); }
   },
-  giftBtn(fc, n) { return this.canGift() && fc && fc !== this.myFc() && /^[A-Z0-9]{6}$/.test(fc) ? `<button class="gfb" data-gift="${esc2(fc)}" data-n="${esc2(cleanName(n, 14))}" title="Gift ${esc2(cleanName(n, 14))}" aria-label="Gift ${esc2(cleanName(n, 14))}">🎁</button>` : ''; },
+  giftBtn(fc, n) { return this.isAdminHere() && fc && fc !== this.myFc() && /^[A-Z0-9]{6}$/.test(fc) ? `<button class="gfb" data-gift="${esc2(fc)}" data-n="${esc2(cleanName(n, 14))}" title="Gift ${esc2(cleanName(n, 14))}" aria-label="Gift ${esc2(cleanName(n, 14))}">🎁</button>` : ''; },
   // gifting happens in the Customize screen: tap items on every tab to pick them, type any number of tokens, hit Gift
   openGift(fc, n) {
-    if (!this.canGift()) return;
+    if (!this.canGift()) { // admin, but this device hasn't unlocked the gift key yet: ask for the code right here
+      const c = (window.prompt('Enter your admin code once to unlock gifting on this device') || '').trim().toLowerCase(); if (!c) return;
+      UI.toast('Unlocking…'); this.unlockGift(c).then(() => { if (this.canGift()) this.openGift(fc, n); else UI.toast('That code didn\'t unlock gifting'); });
+      return;
+    }
     this.closePop(); const from = !$('lobby').classList.contains('hidden') ? 'lobby' : 'menu';
     UI.giftTo = { fc, n: cleanName(n, 14) || fc, sel: new Set(), from, st: game.state };
     goCustom(); $('custom').classList.add('gifting'); $('c-gift').classList.remove('hidden'); $('cg-who').textContent = UI.giftTo.n; $('cg-tok').value = '';
