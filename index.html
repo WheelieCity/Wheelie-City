@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="wc-build" content="build 121">
+<meta name="wc-build" content="build 122">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -648,7 +648,7 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
     <button class="sbtn" id="mp-joinb">Join a game <span class="arr">→</span></button>
     <div class="joinrow hidden" id="mp-joinbox"><input id="mp-code" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Room code"><button class="sbtn" id="mp-join">Join <span class="arr">→</span></button></div>
     <p class="mpnote" id="mp-msg"></p>
-    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 121 (both players should see the same build)</p>
+    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 122 (both players should see the same build)</p>
     <button class="sbtn b sm" id="mp-back">Back <span class="arr">←</span></button>
   </div>
 </div></div>
@@ -3101,6 +3101,13 @@ class World {
     this.cars = []; this.farCars = [];
   }
   // keep every row filled from 320m behind to 900m ahead (both well inside the fog), recycling the far-behind ones
+  // the city around pz is missing (e.g. the crash screen followed your body far away and recycled the buildings here): rebuild it
+  ensureCity(pz) {
+    let lo = Infinity; for (const b of this.blds) if (b.side === 'R' || b.side === 'L') lo = Math.min(lo, b.z - b.w / 2);
+    if (lo < pz - 120 && this.blds.some(b => b.z1 > pz + 300)) return;
+    this.blds = []; for (const k of ['R', 'L', 'R2', 'L2']) this.front[k] = pz - 320;
+    this._fill(pz); this._writeBlds(); this.lampN = null;
+  }
   _fill(pz) { let ch = false; for (const k of ['R', 'L', 'R2', 'L2']) while (this.front[k] < pz + 900) { if (k.length > 1) this._addBack(k); else this._addBld(k); ch = true; } return ch; }
   _addBack(row) {
     // second row behind the street buildings: wide, tall, no gaps -> alleys and gaps show buildings, never bare ground
@@ -8655,7 +8662,7 @@ const DUEL = {
       for (const [id, g] of this.ghosts) { const c = this.cards.get(id); if (!g.init || !c || c.mid !== this.mid || !c.al) continue; if (g.s.z > z + 14 && (!near || g.s.z < near.z)) near = { z: g.s.z, v: g.s.speed || 0 }; }
       if (near) { z = near.z - 12; sp = Math.max(sp, Math.min(near.v * 0.85, P.st.top * 0.8)); game.popup('BACK WITH THE PACK', 'nm'); }
     }
-    V.clear(); W.obstacles.length = 0; game.rider.setVisible(true);
+    V.clear(); W.obstacles.length = 0; game.rider.setVisible(true); W.ensureCity(z);
     // traffic is shared, so a respawn never deletes cars; you ride through them for a few seconds, blinking
     P.setBike(SAVE.bike); P.reset(z, ROAD.lanes[randi(0, 1)], sp); P.protect = 2.5; this.lunge = null;
     INPUT.clearTrick(); game.state = 'play'; game.timeScale = 1; game.slow = 0; UI.only([]); setHUD(true);
@@ -9708,7 +9715,7 @@ function respawn() {
   z += 6;
   V.clear(); W.obstacles.length = 0; game.rider.setVisible(true);
   const lane = ROAD.lanes[randi(0, 1)];
-  COP.reset(); clearCarsNear(z, 45, 170); game.world.seedTraffic(z, P);
+  COP.reset(); W.ensureCity(z); clearCarsNear(z, 45, 170); game.world.seedTraffic(z, P);
   P.setBike(SAVE.bike); P.reset(z, lane, Math.min(P.st.top * 0.35, 11));
   game.runPts = 0; game.runTokens = 0; game.runLongest = 0; game.runTop = 0; game.lost = 0;
   UI.buildGauge(P);
