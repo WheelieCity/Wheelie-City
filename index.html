@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="wc-build" content="build 128">
+<meta name="wc-build" content="build 130">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -622,7 +622,7 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
 #lc-in{font:inherit;font-weight:800;font-size:16px;border:0;border-radius:8px;padding:8px 10px;min-height:42px;background:#fff;color:#111;width:100%;box-sizing:border-box;-webkit-user-select:text;user-select:text}
 .shbtn{border:0;border-radius:10px;background:#ffcc00;color:#111;font:inherit;font-weight:900;font-size:15px;padding:0 12px;height:46px;white-space:nowrap;box-shadow:0 0 0 2px #111,0 4px 14px rgba(255,204,0,.45);animation:shpulse 2.4s ease-in-out infinite}.shbtn b{color:#0b6b3a}@keyframes shpulse{50%{transform:scale(1.05)}}
 #share{position:fixed;inset:0;z-index:58;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:10px}#share .card{width:min(440px,94vw);max-height:calc(100dvh - 20px);overflow:auto}
-.shbig{background:#ffcc00;color:#111;border-radius:12px;padding:10px 14px;margin-bottom:8px}.shbig b{display:block;font-size:34px;font-weight:900;line-height:1}.shbig span{font-weight:800;font-size:14px}.shbig em{display:block;font-style:normal;font-weight:800;font-size:13px;margin-top:4px;opacity:.85}.shbig em b{display:inline;font-size:inherit}
+.shbig{background:#ffcc00;color:#111;border-radius:12px;padding:10px 14px;margin-bottom:8px}.shbig b{display:block;font-size:34px;font-weight:900;line-height:1}.shbig span{font-weight:800;font-size:14px}.shbig em{display:block;font-style:normal;font-weight:800;font-size:13px;margin-top:4px;opacity:.85}.shbig em b,.shbig span b{display:inline;font-size:inherit}
 .shlist{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:3px;font-weight:800;font-size:14px}.shstat{display:grid;grid-template-columns:1fr 1fr;gap:6px}.shstat div{background:rgba(0,0,0,.25);border-radius:10px;padding:6px 10px}.shstat b{display:block;font-size:22px;font-weight:900}.shstat span{font-size:12px;font-weight:800;opacity:.85}
 #sh-go{width:100%;margin:6px 0}.shlinkrow{display:flex;gap:6px;align-items:center}.shlinkrow code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(0,0,0,.3);border-radius:8px;padding:8px;font-size:12px}.shlinkrow .sbtn{width:auto}
 #lb-share{margin-left:6px;width:auto}
@@ -668,7 +668,7 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
     <button class="sbtn" id="mp-joinb">Join a game <span class="arr">→</span></button>
     <div class="joinrow hidden" id="mp-joinbox"><input id="mp-code" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Room code"><button class="sbtn" id="mp-join">Join <span class="arr">→</span></button></div>
     <p class="mpnote" id="mp-msg"></p>
-    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 128 (both players should see the same build)</p>
+    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 130 (both players should see the same build)</p>
     <button class="sbtn b sm" id="mp-back">Back <span class="arr">←</span></button>
   </div>
 </div></div>
@@ -691,8 +691,8 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
 </div></div></div>
 <div id="share" class="hidden" role="dialog" aria-label="Invite friends"><div class="card"><div class="sign">
   <div class="fphead"><h2>📣 INVITE FRIENDS</h2><button class="sxx" id="sh-x" aria-label="Close">✕</button></div>
-  <div class="shbig"><b>+15,000</b><span>tokens for every friend who joins from your link and plays a run</span><em>…and they get <b>10,000</b> to start 🎁</em></div>
-  <ul class="shlist"><li>🎯 <b>5 friends:</b> +250,000 bonus</li><li>🏆 <b>10 friends:</b> +1,000,000 bonus</li><li>🤝 They're added to your friends automatically</li></ul>
+  <div class="shbig"><b>+15,000</b><span>tokens for every <b>new</b> rider who joins from your link and plays 3 runs</span><em>…and they get <b>10,000</b> to start 🎁</em></div>
+  <ul class="shlist"><li>🎯 <b>5 friends:</b> +250,000 bonus</li><li>🏆 <b>10 friends:</b> +1,000,000 bonus</li><li>🤝 They're added to your friends automatically</li><li>⏱️ Up to 20 riders paid</li></ul>
   <div class="shstat"><div><b id="sh-n">0</b><span>riders brought</span></div><div><b id="sh-earned">0</b><span>tokens earned</span></div></div>
   <p class="mpnote" id="sh-next"></p>
   <button class="sbtn y" id="sh-go">Share my link <span class="arr">📣</span></button>
@@ -9356,7 +9356,7 @@ Object.assign(DUEL, {
 // their game tells yours and you get 25,000 tokens, plus bonuses at 5 and 10 riders. Rewards count once per rider,
 // and only for players new on that device (no score yet).
 const SITE_URL = 'https://wheeliecity.github.io/Wheelie-City/';
-const REF_REWARD = 15000, REF_WELCOME = 10000, REF_NEED = 20000, REF_BONUS = { 5: 250000, 10: 1000000 };
+const REF_REWARD = 15000, REF_WELCOME = 10000, REF_NEED = 20000, REF_RUNS = 3, REF_DAY = Infinity, REF_MAX = 20, REF_BONUS = { 5: 250000, 10: 1000000 };
 Object.assign(SOCIAL, {
   siteUrl() { return /github\.io$/.test(location.hostname) ? location.origin + location.pathname : SITE_URL; },
   refLink(join) { return this.siteUrl() + '?ref=' + this.myFc() + (join ? '&join=' + join : ''); },
@@ -9377,25 +9377,39 @@ Object.assign(SOCIAL, {
       if (!this.isFriend(ref) && !this.pending(ref)) setTimeout(() => { this.fout().push({ fc: ref, n: '', t: Date.now() }); storeSave(); this.send(ref, 'req', null, 14 * 864e5); }, 2500);
     }
     if (join.length === 5) setTimeout(() => { if (game.state === 'menu' && !DUEL.on) { UI.toast('Joining your friend\'s lobby…'); this.join(join); } }, 1800);
-    else if (fresh && ref.length === 6) setTimeout(() => UI.info('👋 Welcome to Wheelie City', `A friend invited you, so here's <b>+${fmt(REF_WELCOME)} tokens</b> to start 🎁<br><br>Hold <b>GAS</b>, pop a <b>WHEELIE</b> and weave through traffic. Finish a run of 20,000+ points and your friend gets a reward for bringing you. Then share your own link from <b>📣 Invite</b> to earn more.`), 1500);
+    else if (fresh && ref.length === 6) setTimeout(() => UI.info('👋 Welcome to Wheelie City', `A friend invited you, so here's <b>+${fmt(REF_WELCOME)} tokens</b> to start 🎁<br><br>Hold <b>GAS</b>, pop a <b>WHEELIE</b> and weave through traffic. Play 3 runs (one with 20,000+ points) and your friend gets a reward for bringing you. Then share your own link from <b>📣 Invite</b> to earn more.`), 1500);
   },
   refTick() { // the new player's side: tell the referrer once they've really played
-    const R = SAVE.refBy; if (!R || R.done || !this.online() || !(SAVE.stats && SAVE.stats.best >= REF_NEED)) return;
+    this.refPay();
+    const R = SAVE.refBy; if (!R || R.done || !this.online() || !(SAVE.stats && SAVE.stats.best >= REF_NEED && SAVE.stats.runs >= REF_RUNS)) return;
     this.send(R.fc, 'ref', null, 30 * 864e5); R.done = true; storeSave();
   },
-  gotRef(q) { // the referrer's side
-    const R = this.refs(); if (R.some(r => r.fc === q.fc)) return;
-    R.push({ fc: q.fc, n: cleanName(q.n, 14) || 'Rider', t: Date.now() });
-    let tk = REF_REWARD; const bonus = REF_BONUS[R.length] || 0; tk += bonus;
-    SAVE.tokens += tk; SAVE.refEarned = (SAVE.refEarned || 0) + tk; storeSave(); UI.tokens(); AUD.chime(true);
-    UI.info('🎉 ' + (cleanName(q.n, 14) || 'A new rider') + ' joined from your link!', `+${fmt(REF_REWARD)} tokens${bonus ? ` and a <b>${fmt(bonus)}</b> bonus for bringing ${R.length} riders` : ''}. Riders you've brought: <b>${R.length}</b>.`);
-    if (!this.isFriend(q.fc) && !this.fin().some(f => f.fc === q.fc)) { this.fin().push({ fc: q.fc, n: cleanName(q.n, 14) || '', t: Date.now() }); storeSave(); }
-    this.renderShare();
+  // the referrer's side: each rider counts once, only if they're really online, max 20 ever
+  gotRef(q) {
+    if (this.refs().some(r => r.fc === q.fc)) return;
+    const P = SAVE.refPend || (SAVE.refPend = []); if (P.some(r => r.fc === q.fc)) return;
+    P.push({ fc: q.fc, n: cleanName(q.n, 14) || 'Rider', t: Date.now() }); storeSave(); this.refPay();
+  },
+  refPay() {
+    const P = SAVE.refPend; if (!Array.isArray(P) || !P.length) return;
+    const R = this.refs(), day = new Date().toDateString(), today = R.filter(r => r.paid && new Date(r.t).toDateString() === day).length;
+    for (const p of [...P]) {
+      const u = this.users.get(p.fc); if (!u || u.st === 'off' || Date.now() - u.t > DIR_FRESH) continue; // they have to actually be out there
+      if (R.length >= REF_MAX || today >= REF_DAY) break; // over the limits: wait (tomorrow), or stop paying
+      SAVE.refPend = SAVE.refPend.filter(x => x.fc !== p.fc);
+      R.push({ fc: p.fc, n: p.n, t: Date.now(), paid: true });
+      const bonus = REF_BONUS[R.length] || 0, tk = REF_REWARD + bonus;
+      SAVE.tokens += tk; SAVE.refEarned = (SAVE.refEarned || 0) + tk; storeSave(); UI.tokens(); AUD.chime(true);
+      UI.info('🎉 ' + p.n + ' joined from your link!', `+${fmt(REF_REWARD)} tokens${bonus ? ` and a <b>${fmt(bonus)}</b> bonus for bringing ${R.length} riders` : ''}. Riders you've brought: <b>${R.length}</b>.`);
+      if (!this.isFriend(p.fc) && !this.fin().some(f => f.fc === p.fc)) { this.fin().push({ fc: p.fc, n: p.n, t: Date.now() }); storeSave(); }
+      this.renderShare(); return; // one at a time
+    }
   },
   renderShare() {
     const n = this.refs().length, next = [5, 10].find(x => x > n);
     $('sh-n').textContent = n; $('sh-earned').textContent = fmt(SAVE.refEarned || 0);
-    $('sh-next').textContent = next ? `${next - n} more for a ${fmt(REF_BONUS[next])} bonus` : 'All bonuses unlocked. 15K still comes with every rider';
+    const pend = (SAVE.refPend || []).length;
+    $('sh-next').textContent = n >= REF_MAX ? `You've hit the ${REF_MAX}-rider max. Thanks for spreading it!` : (next ? `${next - n} more for a ${fmt(REF_BONUS[next])} bonus` : 'All bonuses unlocked') + (pend ? ` · ${pend} waiting to pay out` : '');
     $('sh-link').textContent = this.refLink().replace(/^https?:\/\//, '');
   },
   bindShare() {
