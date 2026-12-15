@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="wc-build" content="build 123">
+<meta name="wc-build" content="build 125">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -542,7 +542,7 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
 #mp-code{text-transform:uppercase;letter-spacing:.18em;text-align:center;font-size:24px}
 .joinrow{display:grid;grid-template-columns:1fr auto;gap:8px}
 .mpnote{font-weight:700;font-size:14px;line-height:1.4;margin:2px 0 0;opacity:.92}.mpnote:empty{display:none}.mpnote.err{background:var(--stop);border-radius:8px;padding:8px 10px;opacity:1}
-.lobhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.lobhead h2{margin:0!important}
+.lobhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.lobhead h2{margin:0!important}
 .via{font-weight:900;font-size:12px;background:var(--signd);border-radius:6px;padding:3px 8px;white-space:nowrap}.via.off{background:#e01b24;color:#fff}
 .codebox{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;background:#fff;color:#111;border-radius:10px;padding:8px 12px;margin:12px 0}
 .codebox small{grid-column:1/-1;font-weight:900;font-size:12px;opacity:.7}
@@ -607,6 +607,12 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
 .screen .card{max-width:100%;box-sizing:border-box}#lobby .card{width:min(880px,100%)!important}#mp .mpwrap{width:100%;max-width:100%;box-sizing:border-box}#mp .mpwrap>.card{min-width:0;flex:1 1 0;max-width:440px}
 @media (max-width:640px),(max-aspect-ratio:1/1){#mp .mpwrap>.card{flex:none;max-width:100%}}
 .frbtn i.rq{background:#ff3b30;color:#fff}.sxrow.req{box-shadow:inset 0 0 0 2px #ffcc00}.sxrow .sbtn.r{background:var(--stop)}.sxrow{grid-template-columns:auto minmax(0,1fr) auto auto auto auto}
+.lcbtn{position:relative;border:0;border-radius:9px;background:#fff;color:#111;font:inherit;font-weight:900;font-size:15px;padding:6px 12px;min-height:38px;white-space:nowrap}.lcbtn i{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;border-radius:10px;background:#ff3b30;color:#fff;font:900 12px/20px system-ui,sans-serif;font-style:normal;padding:0 4px;box-sizing:border-box}
+#lchat{position:fixed;z-index:57;right:calc(10px + var(--sar));bottom:calc(10px + var(--sab));width:min(380px,calc(100vw - 20px - var(--sal) - var(--sar)));max-height:min(420px,calc(100dvh - 20px - var(--sat) - var(--sab)));display:flex}
+.lcbox{display:flex;flex-direction:column;width:100%;background:var(--sign);color:#fff;border-radius:14px;padding:10px 12px;box-shadow:inset 0 0 0 3px var(--sign),inset 0 0 0 5px #fff,0 10px 30px rgba(0,0,0,.55);box-sizing:border-box;min-height:0}
+.lcbox h2{font-size:20px}.lclist{flex:1 1 auto;min-height:80px;overflow:auto;display:flex;flex-direction:column;gap:5px;margin-bottom:8px;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.lcm{background:rgba(0,0,0,.25);border-radius:10px;padding:5px 9px;max-width:88%;align-self:flex-start;overflow-wrap:anywhere}.lcm.me{align-self:flex-end;background:rgba(255,255,255,.92);color:#111}.lcm b{display:block;font-size:12px;font-weight:900;opacity:.8}.lcm span{font-weight:700;font-size:15px}
+#lc-in{font:inherit;font-weight:800;font-size:16px;border:0;border-radius:8px;padding:8px 10px;min-height:42px;background:#fff;color:#111;width:100%;box-sizing:border-box;-webkit-user-select:text;user-select:text}
 .frbtn{position:relative;font-size:20px}.frbtn i{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:#31d158;color:#111;font:900 12px/20px system-ui,sans-serif;font-style:normal;padding:0 4px;box-sizing:border-box;box-shadow:0 0 0 2px #111}
 #fp{position:fixed;inset:0;z-index:58;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:calc(10px + var(--sat)) 10px 10px}
 #fp .card{width:min(440px,94vw);max-height:calc(100vh - 30px);max-height:calc(100dvh - 30px);overflow:auto;-webkit-overflow-scrolling:touch}
@@ -623,7 +629,7 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
 .sxrow b{display:block;font-weight:900;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sxrow small{display:block;font-weight:700;font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sxrow .sbtn{min-height:36px!important;font-size:15px!important;padding:4px 14px!important;width:auto}
 .sxfull{font-weight:900;font-size:13px;opacity:.7}
-.dot{width:11px;height:11px;border-radius:50%;background:#7a7d85;box-shadow:0 0 0 2px rgba(0,0,0,.25)}.dot.on{background:#31d158}.dot.lobby{background:#ffcc00}.dot.game{background:#ff5a3a}
+.dot{width:11px;height:11px;border-radius:50%;background:#7a7d85;box-shadow:0 0 0 2px rgba(0,0,0,.25)}.dot.on{background:#31d158}.dot.lobby{background:#ffcc00}.dot.game{background:#ff5a3a}.dot.away{background:#b8892a}
 .sxx{border:0;background:none;color:inherit;font-weight:900;font-size:16px;opacity:.6;padding:4px 6px;min-width:30px}
 .sxempty{font-weight:700;font-size:14px;opacity:.85;line-height:1.4;margin:6px 2px}
 .sxme{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center;gap:2px 10px;background:#fff;color:#111;border-radius:10px;padding:8px 12px;margin-bottom:8px}
@@ -648,7 +654,7 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
     <button class="sbtn" id="mp-joinb">Join a game <span class="arr">→</span></button>
     <div class="joinrow hidden" id="mp-joinbox"><input id="mp-code" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Room code"><button class="sbtn" id="mp-join">Join <span class="arr">→</span></button></div>
     <p class="mpnote" id="mp-msg"></p>
-    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 123 (both players should see the same build)</p>
+    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 125 (both players should see the same build)</p>
     <button class="sbtn b sm" id="mp-back">Back <span class="arr">←</span></button>
   </div>
 </div></div>
@@ -677,8 +683,13 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
   <p class="mpnote sxnet" id="fp-net"></p>
 </div></div></div>
 <div id="sx-inv" class="hidden" role="alert"><span id="sx-inv-t"></span><button class="sbtn sm y" id="sx-inv-y">Join</button><button class="sxx" id="sx-inv-n" aria-label="Dismiss invite">✕</button></div>
+<div id="lchat" class="hidden" role="dialog" aria-label="Lobby chat"><div class="lcbox">
+  <div class="fphead"><h2>💬 LOBBY CHAT</h2><button class="sxx" id="lc-x" aria-label="Close chat">✕</button></div>
+  <div class="lclist" id="lc-list"></div>
+  <div class="joinrow"><input id="lc-in" maxlength="100" placeholder="Say something…" autocomplete="off" enterkeyhint="send" aria-label="Chat message"><button class="sbtn y" id="lc-send">Send</button></div>
+</div></div>
 <div id="lobby" class="screen hidden"><div class="card"><div class="sign">
-  <div class="lobhead"><h2 id="lb-title">LOBBY</h2><span class="via" id="lb-via"></span></div>
+  <div class="lobhead"><h2 id="lb-title">LOBBY</h2><button class="lcbtn hidden" id="lb-chatb" aria-label="Lobby chat">💬 Chat<i id="lb-chatn" class="hidden">0</i></button><span class="via" id="lb-via"></span></div>
   <div class="codebox"><small id="lb-codet">Room code: send it to your friend</small><b id="lb-code">·····</b><button class="sbtn y sm" id="lb-copy">Copy</button></div>
   <div class="tnrow hidden" id="lb-tnrow"><input id="lb-tn1" maxlength="16" placeholder="Team 1" aria-label="Team 1 name" autocomplete="off" spellcheck="false"><input id="lb-tn2" maxlength="16" placeholder="Team 2" aria-label="Team 2 name" autocomplete="off" spellcheck="false"></div>
   <div class="players" id="lb-roster"></div>
@@ -7715,7 +7726,8 @@ const SOCIAL = {
     if (netKind() === 'room') this.connectRoom(); else if (netKind() !== 'local') for (const url of NET_RELAYS) this.link(url);
     setInterval(() => this.tick(), 1000);
     addEventListener('pagehide', () => this.goodbye());
-    document.addEventListener('visibilitychange', () => { if (document.hidden) this.goodbye(); else { this.sentKey = ''; this.publish(true); } });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) this.goodbye(); else { this.lastAct = Date.now(); this.sentKey = ''; this.publish(true); } });
+    this.lastAct = Date.now(); for (const ev of ['pointerdown', 'keydown', 'touchstart', 'wheel']) addEventListener(ev, () => { this.lastAct = Date.now(); }, { passive: true, capture: true });
   },
   link(url) {
     const L = { url, m: null, ok: false }; this.links.push(L);
@@ -7796,10 +7808,11 @@ const SOCIAL = {
       if (pv !== 'invite') lob.c = D.code; // invite-only lobbies never show their code
       if (pv === 'friends') lob.fr = host ? this.friends().map(f => f.fc).slice(0, 60) : (hc && Array.isArray(hc.fr) ? hc.fr.slice(0, 60) : []);
     } else if (['play', 'crashed', 'paused'].includes(game.state) && !game.preview) st = 'solo';
+    if ((st === 'menu' || st === 'solo') && Date.now() - (this.lastAct || 0) > 180000) st = 'away'; // game open but untouched for 3 min
     return { v: 1, fc, n: DUEL.name(), st, lob };
   },
   publish(force) {
-    if (!this.started) return;
+    if (!this.started || document.hidden) return; // a tab in the background stays offline (Macs keep background tabs running)
     const p = this.me(), key = JSON.stringify(p), now = Date.now();
     if (!force && key === this.sentKey && now - this.hbT < 25000) return;
     this.sentKey = key; this.hbT = now; p.t = now;
@@ -7850,6 +7863,7 @@ const SOCIAL = {
     }
     if (u.st === 'game') return { k: 'game', txt: 'In a game' + (L.m ? ' · ' + L.m : ''), why: 'In a game' };
     if (u.st === 'solo') return { k: 'on', txt: 'Online · riding solo' };
+    if (u.st === 'away') return { k: 'away', txt: 'Away · game open, not playing' };
     return { k: 'on', txt: 'Online' };
   },
   ago(t) { const s = Math.max(0, (Date.now() - t) / 1000); return s < 90 ? 'just now' : s < 3600 ? Math.round(s / 60) + ' min ago' : s < 86400 ? Math.round(s / 3600) + ' h ago' : Math.round(s / 86400) + ' d ago'; },
@@ -7892,14 +7906,14 @@ const SOCIAL = {
     $(this.tab === 'lob' ? 'sx-lobl' : 'sx-frl').innerHTML = html; $('sx-net').textContent = net; $('sx-net').classList.toggle('off', !ok);
   },
   friendsHTML() {
-    const order = { lobby: 0, game: 1, on: 2, off: 3 }, st = this.friends().map(f => [f, this.status(f.fc)]);
+    const order = { lobby: 0, game: 1, on: 2, away: 3, off: 4 }, st = this.friends().map(f => [f, this.status(f.fc)]);
     st.sort((a, b) => order[a[1].k] - order[b[1].k] || (a[0].n || '').localeCompare(b[0].n || ''));
     let h = this.fin().map(r => `<div class="sxrow req"><i class="dot lobby"></i><div><b>${esc2(r.n || r.fc)}</b><small>Wants to be friends</small></div><button class="sbtn sm y" data-facc="${esc2(r.fc)}">Accept</button><button class="sbtn sm r" data-fdec="${esc2(r.fc)}" aria-label="Decline ${esc2(r.n || r.fc)}">Decline</button></div>`).join('');
     h += st.map(([f, s]) => `<div class="sxrow"><i class="dot ${s.k}"></i><div><b>${esc2(f.n || f.fc)}</b><small>${esc2(s.txt)}</small></div>${s.join ? `<button class="sbtn sm y" data-sjoin="${esc2(s.join)}">Join</button>` : s.why ? `<span class="sxfull">${esc2(s.why)}</span>` : ''}${this.giftBtn(f.fc, f.n)}<button class="sxx" data-sdel="${esc2(f.fc)}" aria-label="Remove ${esc2(f.n || f.fc)}">✕</button></div>`).join('');
     h += this.fout().map(r => `<div class="sxrow"><i class="dot"></i><div><b>${esc2(r.n || r.fc)}</b><small>Friend request sent · waiting</small></div><button class="sxx" data-fcan="${esc2(r.fc)}" aria-label="Cancel request to ${esc2(r.n || r.fc)}">✕</button></div>`).join('');
     return h || '<p class="sxempty">No friends yet. Send them your friend code, or type theirs above. You can also tap <b>＋</b> next to anyone in a lobby with you.</p>';
   },
-  onlineCount() { return this.friends().filter(f => this.status(f.fc).k !== 'off').length; },
+  onlineCount() { return this.friends().filter(f => { const k = this.status(f.fc).k; return k !== 'off' && k !== 'away'; }).length; },
   // the friends pop-up from the home screen's top-right button
   openPop() { $('fp').classList.remove('hidden'); this.popKey = ''; this.renderPop(); },
   closePop() { $('fp').classList.add('hidden'); },
@@ -8302,6 +8316,7 @@ const DUEL = {
   },
   reset() {
     if (this.t) this.t.close();
+    if (this.chatReset) this.chatReset();
     this.kickedFc = new Set(); this.kickedIds = new Set(); this.krDone = new Set(); this.kickReq = null; this.myAp = null; this.myApKey = '';
     for (const g of this.ghosts.values()) g.setVisible(false);
     Object.assign(this, { t: null, phase: 'idle', mid: 0, roster: [], pl: [], kickCD: 0, kickDone: true, kh: null, hitCars: [], fin: null, paused: false, code: '', tw: null, resShown: false, lobKey: '', half: 1, hz: null, sb: null, lastWh: 0 });
@@ -8923,6 +8938,7 @@ const DUEL = {
     if (this.role === 'host') { if (this.set.priv === 'friends' && !this.inMatch()) c.fr = SOCIAL.friends().map(f => f.fc).slice(0, 60); c.set = Object.assign({}, this.set); c.tn = this.tn.slice(); c.ro = this.roster.map(r => [r[0], r[1]]); c.pl = this.pl.map(r => r.slice()); }
     else if (this.tw) c.tw = this.tw;
     if (this.role === 'host' && this.kickedIds.size) c.kk = [...this.kickedIds].slice(-30);
+    if (this.phase === 'lobby' && this.chat && this.chat.length) c.ch = this.chat.slice(-8); // lobby chat
     if (this.role === 'guest' && this.kickReq) c.kr = this.kickReq;
     const ap = this.adminProof(); if (ap) c.ap = ap;
     if (this.inMatch()) {
@@ -9260,6 +9276,53 @@ Object.assign(DUEL, {
     const h = this.hostCard(), me = this.myId(); if (h && Array.isArray(h.kk) && h.kk.includes(me)) this.kickedOut();
   },
   kickedOut() { this.cleanup(); goMenu(); this.openMenu(); this.say('mp-msg', 'You were kicked from that lobby.', true); UI.toast('⛔ You were kicked from the lobby'); },
+});
+
+// ---- 97m_chat.js ----
+// ================= LOBBY CHAT =================
+// Each player's last few messages ride along in their lobby card (which already reaches everyone in the room,
+// whatever the connection), and every game merges them into one conversation. Lobby only: cards stay small in a match.
+Object.assign(DUEL, {
+  chat: [], chatSeq: 0, chatSeen: '', chatOpen: false, chatLastSend: 0, chatKey: '',
+  chatSend() {
+    const inp = $('lc-in'), m = String(inp.value || '').replace(/\s+/g, ' ').trim().slice(0, 100);
+    if (!m || !this.on || this.phase !== 'lobby') return;
+    if (Date.now() - this.chatLastSend < 700) { UI.toast('Slow down a sec'); return; }
+    this.chatLastSend = Date.now(); this.chat.push({ i: ++this.chatSeq, t: Date.now(), m }); if (this.chat.length > 8) this.chat.shift();
+    inp.value = ''; AUD.click(); this.publish(true); this.chatRender(true);
+  },
+  chatAll() { // everyone's messages, oldest first
+    const me = this.myId(), out = [];
+    for (const x of this.chat) out.push({ k: me + ':' + x.i, n: this.name(), m: x.m, t: x.t, me: true, adm: SOCIAL.canGift() });
+    for (const [id, c] of this.cards) {
+      if (!c || !Array.isArray(c.ch) || this.isKicked(id, c)) continue;
+      for (const x of c.ch.slice(-8)) if (x && typeof x.m === 'string') out.push({ k: id + ':' + x.i, n: cleanName(c.n, 14) || 'Rider', m: x.m.slice(0, 100), t: +x.t || 0, me: false, adm: this.isAdmin(id), host: id === (this.t && this.t.hostId) });
+    }
+    return out.sort((a, b) => a.t - b.t).slice(-40);
+  },
+  chatRender(force) {
+    if (!this.on || this.phase !== 'lobby') { $('lb-chatb').classList.add('hidden'); $('lchat').classList.add('hidden'); this.chatOpen = false; return; }
+    $('lb-chatb').classList.remove('hidden');
+    const all = this.chatAll(), last = all.length ? all[all.length - 1].k : '';
+    if (this.chatOpen) this.chatSeen = last;
+    const unread = all.filter(x => !x.me).length && last !== this.chatSeen && !all[all.length - 1].me ? all.slice(all.findIndex(x => x.k === this.chatSeen) + 1).filter(x => !x.me).length : 0;
+    const bd = $('lb-chatn'); bd.textContent = unread; bd.classList.toggle('hidden', !unread || this.chatOpen);
+    if (!this.chatOpen) return;
+    const key = all.map(x => x.k).join();
+    if (!force && key === this.chatKey) return; this.chatKey = key;
+    const box = $('lc-list');
+    box.innerHTML = all.map(x => `<div class="lcm${x.me ? ' me' : ''}"><b>${esc2(x.n)}${x.adm ? ' 👑' : x.host ? ' ★' : ''}</b><span>${esc2(x.m)}</span></div>`).join('') || '<p class="sxempty">No messages yet. Say hi 👋</p>';
+    box.scrollTop = box.scrollHeight;
+  },
+  chatToggle(open) { this.chatOpen = open; $('lchat').classList.toggle('hidden', !open); this.chatKey = ''; this.chatRender(true); if (open) setTimeout(() => { try { $('lc-in').focus({ preventScroll: true }); } catch (e) { } }, 60); },
+  chatBind() {
+    $('lb-chatb').onclick = () => { AUD.click(); this.chatToggle(!this.chatOpen); };
+    $('lc-x').onclick = () => { AUD.click(); this.chatToggle(false); };
+    $('lc-send').onclick = () => this.chatSend();
+    $('lc-in').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); this.chatSend(); } });
+    setInterval(() => this.chatRender(false), 400);
+  },
+  chatReset() { this.chat = []; this.chatSeq = 0; this.chatSeen = ''; this.chatKey = ''; this.chatToggle(false); },
 });
 
 // ---- 98_police.js ----
@@ -9605,7 +9668,7 @@ function boot() {
   AUD.vol = SAVE.settings.vol; AUD.sfxVol = SAVE.settings.sfxVol ?? 0.9; AUD.engVol = SAVE.settings.engVol ?? 0.8; AUD.musVol = SAVE.settings.musVol ?? 0.6;
   game.world.reset(0); game.world.menuMode = true;
   game.player.reset(0, ROAD.lanes[0], 0);
-  applyGfx(); bindUI(); applySize(); SOCIAL.bindUI(); SOCIAL.start(); // friends + public lobbies: online from the start so friends see you
+  applyGfx(); bindUI(); applySize(); SOCIAL.bindUI(); DUEL.chatBind(); SOCIAL.start(); // friends + public lobbies: online from the start so friends see you
   window.addEventListener('resize', resize); window.addEventListener('orientationchange', () => { resize(); setTimeout(resize, 200); setTimeout(resize, 600); });
   if (window.visualViewport) visualViewport.addEventListener('resize', resize);
   window.addEventListener('pageshow', resize); document.addEventListener('visibilitychange', () => { if (!document.hidden) { resize(); setTimeout(resize, 300); } });
