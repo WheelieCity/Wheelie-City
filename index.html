@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="wc-build" content="build 131">
+<meta name="wc-build" content="build 132">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -612,10 +612,10 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
 .rtag b{background:#7a3cff;color:#fff;border-radius:7px;padding:2px 8px 1px;font-weight:900;font-size:13px;white-space:nowrap;box-shadow:inset 0 0 0 1.5px #fff,0 3px 8px rgba(0,0,0,.4)}
 .rtag p{position:relative;margin:0 0 4px;max-width:min(240px,60vw);background:#fff;color:#111;border-radius:12px;padding:6px 10px;font-weight:800;font-size:15px;line-height:1.2;text-align:center;overflow-wrap:anywhere;box-shadow:0 3px 10px rgba(0,0,0,.35)}
 .rtag p::after{content:'';position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border:7px solid transparent;border-bottom:0;border-top-color:#fff}
-#ridebar{position:absolute;top:calc(10px + var(--sat));left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;max-width:min(560px,60vw);background:rgba(20,10,40,.72);border-radius:12px;padding:6px 8px;z-index:5}
+#ridebar{position:absolute;top:calc(10px + var(--sat));left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;max-width:min(560px,60vw);background:rgba(20,10,40,.72);border-radius:12px;padding:6px 8px;z-index:5;pointer-events:auto}
 #ridebar b{color:#fff;font-weight:900;font-size:14px;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}#ridebar .sbtn{width:auto;min-height:36px;padding:4px 12px;font-size:14px}#rb-lock.free{background:#31d158;color:#111}
 #rb-wait{flex-basis:100%;text-align:center;color:#fff;font-weight:800;font-size:12px;opacity:.9}#rb-wait:empty{display:none}
-#rchat{position:absolute;left:50%;bottom:calc(14px + var(--sab));transform:translateX(-50%);display:flex;gap:6px;width:min(520px,90vw);z-index:6}
+#rchat{position:fixed;left:50%;top:calc(112px + var(--sat));transform:translateX(-50%);display:flex;gap:6px;width:min(520px,90vw);z-index:30;pointer-events:auto;background:rgba(20,10,40,.72);padding:6px;border-radius:12px}
 #rc-in{flex:1;font:inherit;font-weight:800;font-size:16px;border:0;border-radius:10px;padding:10px 12px;background:#fff;color:#111;-webkit-user-select:text;user-select:text;min-width:0}#rchat .sbtn{width:auto}
 @media (max-width:760px){#ridebar{max-width:calc(100vw - 190px);top:calc(56px + var(--sat))}}
 .giftbox small{font-weight:800;font-size:12px;opacity:.9;line-height:1.3}.giftbox .sbtn{width:100%}#cg-send:disabled{opacity:.5}
@@ -689,7 +689,7 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
     <button class="sbtn" id="mp-joinb">Join a game <span class="arr">→</span></button>
     <div class="joinrow hidden" id="mp-joinbox"><input id="mp-code" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Room code"><button class="sbtn" id="mp-join">Join <span class="arr">→</span></button></div>
     <p class="mpnote" id="mp-msg"></p>
-    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 131 (both players should see the same build)</p>
+    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 132 (both players should see the same build)</p>
     <button class="sbtn b sm" id="mp-back">Back <span class="arr">←</span></button>
   </div>
 </div></div>
@@ -9741,6 +9741,7 @@ const RIDE = {
     if (!on && !h && $('rtags')) { for (const el of this.els || []) el.style.display = 'none'; }
   },
   bind() {
+    document.body.appendChild($('rchat')); // above the touch controls (the HUD sits under them)
     $('rb-lock').onclick = e => { e.stopPropagation(); AUD.click(); this.setLock(!this.lock); focusGame(); };
     $('rb-x').onclick = e => { e.stopPropagation(); AUD.click(); this.stop(); goMenu(); };
     $('rb-chat').onclick = e => { e.stopPropagation(); AUD.click(); this.chatOpen($('rchat').classList.contains('hidden')); };
