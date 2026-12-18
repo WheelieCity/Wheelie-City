@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="wc-build" content="build 134">
+<meta name="wc-build" content="build 136">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -719,7 +719,7 @@ body.touchmode .fkeys{display:none}body.fighting #rb-who,body.fighting #rb-chat,
     <button class="sbtn" id="mp-joinb">Join a game <span class="arr">→</span></button>
     <div class="joinrow hidden" id="mp-joinbox"><input id="mp-code" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Room code"><button class="sbtn" id="mp-join">Join <span class="arr">→</span></button></div>
     <p class="mpnote" id="mp-msg"></p>
-    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 134 (both players should see the same build)</p>
+    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 136 (both players should see the same build)</p>
     <button class="sbtn b sm" id="mp-back">Back <span class="arr">←</span></button>
   </div>
 </div></div>
@@ -4580,7 +4580,7 @@ const DEBRIS = {
 function smashCar(c, P) {
   const W = game.world, k = W.cars.indexOf(c); if (k < 0) return;
   W.cars.splice(k, 1); W.scene.remove(c.node);
-  if (c.remote) { if (W._rById) W._rById.delete(c.id); (W.killed || (W.killed = new Set())).add(c.id); DUEL.noteCarKill(c); }
+  if (c.remote) { if (W._rById) W._rById.delete(c.id); (W.killed || (W.killed = new Set())).add(c.id); DUEL.noteCarKill(c); RIDE.noteKill(c); }
   if (COP.car === c) COP.reset();
   DEBRIS.explode(c, P);
   AUD.boom(); game.cam.shake = Math.max(game.cam.shake, 1.1); game.flash = 1;
@@ -9664,6 +9664,9 @@ const RIDE = {
   host: null, // on the other end: { fc, n, sid, ok, card, rx, q, ghost }
   verified: new Map(),
   adminOn() { return this.on; },
+  kills: [], killSeen: new Set(),
+  // the admin wrecked one of their cars (Owner's Bike / On Foot): tell their game so it blows up there too
+  noteKill(c) { if (!this.on || !c || !c.remote) return; this.kills.unshift(c.id); this.kills.length = Math.min(this.kills.length, 8); this.send(true); },
   locked() { return this.on && this.lock && !FIGHT.on; },
   immortal() { return this.on; }, // the admin can't crash while riding along
   links() { return SOCIAL.links.filter(L => L.ok && L.m); },
@@ -9679,7 +9682,7 @@ const RIDE = {
     if (!ap) { UI.toast('Couldn\'t sign that. Re-enter your admin code in Extras → Codes'); return; }
     SOCIAL.closePop(); if (DUEL.on) DUEL.cleanup(); if (!$('mp').classList.contains('hidden')) UI.only([]);
     if (game.state !== 'menu') goMenu(); startRun(); if (game.state !== 'play') return; // (first-time help screen)
-    Object.assign(this, { on: true, tfc: fc, tn: cleanName(n, 14) || fc, lock: true, sid, ap, zOff: 0, seq: 0, last: null, lastRx: 0, lastQ: 0, say: null, theirSay: null, theirSayI: 0, waitT: performance.now(), snapped: false });
+    this.kills = []; Object.assign(this, { on: true, tfc: fc, tn: cleanName(n, 14) || fc, lock: true, sid, ap, zOff: 0, seq: 0, last: null, lastRx: 0, lastQ: 0, say: null, theirSay: null, theirSayI: 0, waitT: performance.now(), snapped: false });
     const W = game.world; COP.reset(); W.noPolice = true; W.remote = true; W.clearRemote();
     for (let i = W.cars.length - 1; i >= 0; i--) { W.scene.remove(W.cars[i].node); W.cars.splice(i, 1); }
     for (const L of this.links()) this.subs(L);
@@ -9722,12 +9725,12 @@ const RIDE = {
       c.rag = rag;
     }
     const s = this.say; if (s && performance.now() - s.t < 7000) c.say = { i: s.i, m: s.m };
-    if (FIGHT.on) { c.fx = FIGHT.card(); if (this.on) { c.fx.go = 1; c.fx.c = this.fightC; } c.p[2] = 0; c.p[6] = 0; c.p[7] = 0; }
+    if (FIGHT.on) { c.fx = FIGHT.card(); if (this.on) { c.fx.go = 1; c.fx.c = this.fightC; } c.p[2] = 0; c.p[3] = 0; c.p[4] = 0; c.p[5] = 0; c.p[6] = 0; c.p[7] = 0; }
     return c;
   },
   send(force) {
     const now = performance.now(); if (!force && now - this.txT < 100) return; this.txT = now;
-    if (this.on) this.pub('r/' + this.tfc + '/a', this.card({ sid: this.sid, ap: this.ap, lock: this.lock ? 1 : 0 }));
+    if (this.on) { const c = this.card({ sid: this.sid, ap: this.ap, lock: this.lock ? 1 : 0 }); if (this.kills.length) c.kc = this.kills.slice(); this.pub('r/' + this.tfc + '/a', c); }
     else if (this.host && this.host.ok) { const c = this.card(); if (c.al && !FIGHT.on && this.seq % 2 === 0) c.cars = game.world.carRows(game.player.z - 150, game.player.z + 600, this.zOff, 20); this.pub('r/' + SOCIAL.myFc() + '/t', c); }
   },
   // ---------- the other player's side ----------
@@ -9754,6 +9757,8 @@ const RIDE = {
     h.q = m.q; h.card = m; h.rx = performance.now(); h.ghost.setLook(m);
     if (m.say && typeof m.say.m === 'string' && m.say.i !== h.sayI) { h.sayI = m.say.i; h.say = { m: m.say.m.slice(0, 80), t: performance.now() }; AUD.click(); }
     FIGHT.gotCard(m, true);
+    // cars the admin blew up: blow them up here too
+    if (Array.isArray(m.kc)) for (const cid of m.kc.slice(0, 8)) { const k = h.sid + ':' + cid; if (this.killSeen.has(k)) continue; this.killSeen.add(k); const car = game.world.cars.find(x => x.id === cid && !x.remote); if (car) smashCar(car, null); }
   },
   hostGone(said) { const h = this.host; if (!h) return; FIGHT.stop(); h.ghost.setVisible(false); this.host = null; this.chatOpen(false); this.bar(); UI.toast('👑 ' + h.n + (said ? ' left your ride' : ' lost connection')); },
   // ---------- every frame ----------
@@ -9765,7 +9770,7 @@ const RIDE = {
       P.protect = Math.max(P.protect, 0.5); // ghost through traffic
       if (FIGHT.fin) { if (!g.vis) g.setVisible(true); }
       else if (fresh && (m.al || m.rag)) { if (!g.vis) g.setVisible(true); g.update(real, m, (now - this.lastRx) / 1000 + 0.05, this.zOff); } else if (g.vis) g.setVisible(false);
-      if (FIGHT.on && g.bike) g.bike.root.visible = false;
+      if (FIGHT.on) FIGHT.ghostBike(g);
       if (this.lock && !FIGHT.on && game.state === 'play' && fresh && m.al && g.init) {
         let d = g.s.z + RIDE_LEAD - P.z; // move the shared frame so I sit LEAD m ahead of them
         if (!this.snapped || Math.abs(d) > 80) this.snapped = true; else d *= 1 - Math.exp(-3 * real);
@@ -9779,7 +9784,7 @@ const RIDE = {
       const show = c && c.al && ['play', 'crashed', 'paused'].includes(game.state) && !DUEL.on;
       if (show && !g.vis) g.setVisible(true); else if (!show && g.vis) g.setVisible(false);
       if (FIGHT.fin) { if (!g.vis) g.setVisible(true); }
-      else if (show) { g.update(real, c, (now - h.rx) / 1000 + 0.05, this.zOff); if (FIGHT.on && g.bike) g.bike.root.visible = false; }
+      else if (show) { g.update(real, c, (now - h.rx) / 1000 + 0.05, this.zOff); if (FIGHT.on) FIGHT.ghostBike(g); }
       this.send(false);
     }
   },
@@ -9863,6 +9868,7 @@ const FMOVE = { // dur: how long the move takes, at: when it connects, r: reach,
   j: { dur: 0.42, at: 0.08, r: 1.55, d: [12, 13] },            // jump kick
   b: { dur: 0.45, at: 0.2 },                                   // special: throw a flaming Brewski
 };
+const FIGHT_RUN = 1.15, FIGHT_YANK = 1.45, FIGHT_LAND = 2.45; // intro timeline (s)
 const FINS = [['rip', 'HEAD RIP'], ['half', 'TORN IN HALF'], ['sky', 'SKY CAR'], ['boom', 'BLOW UP']];
 const FIGHT = {
   on: false, fin: null,
@@ -9883,7 +9889,8 @@ const FIGHT = {
     this.me = { x: P.x, z: cz, y: 0, vy: 0, fx: P.x, fz: P.z, tx, tz: cz, cz, yaw: role === 'admin' ? PI / 2 : -PI / 2, hp: 100, act: 'idle', at: 0, cr: false, side: 1, ph: 0, mv: 0, combo: 0, lastP: -9, spin: 0, kbx: 0 };
     W.noSpawn = true; W.remote = false; W.clearRemote();
     for (const L of [W.cars, W.farCars]) { for (const c of L) W.scene.remove(c.node); L.length = 0; }
-    P.speed = 0; P.yaw = 0; P.y = 0; P.vy = 0; P.bike.root.visible = false;
+    P.speed = 0; P.yaw = 0; P.y = 0; P.vy = 0; P.pitch = 0; P.pitchV = 0; P.lean = 0; P.steerVis = 0; P.inp.trick = null; P.trick = null;
+    const g0 = this.opp(); this.myBike = [P.x, P.z]; this.oppBike = g0 && g0.init ? [g0.s.x, g0.s.z] : [cx, cz]; this.yanked = false;
     document.body.classList.add('fighting'); $('fighthud').classList.remove('hidden'); $('fightko').classList.add('hidden'); $('finpad').classList.add('hidden');
     $('fh-me').textContent = DUEL.name(); $('fh-op').textContent = this.oppName; this.hud();
     AUD.hit(0.9, false); game.cam.shake = Math.max(game.cam.shake, role === 'target' ? 0.7 : 0.3);
@@ -9895,7 +9902,7 @@ const FIGHT = {
     const P = game.player, W = game.world, me = this.me;
     document.body.classList.remove('fighting'); for (const id of ['fighthud', 'fightko', 'finpad']) $(id).classList.add('hidden');
     this.cleanGore();
-    const g = this.opp(); if (g) { g.rider.cut = null; g.rider.setVisible(g.vis); if (g.bike && g.vis) g.bike.root.visible = true; g.init = false; }
+    const g = this.opp(); if (g) { if (g.bike) g.bike.root.visible = g.vis; g.rider.cut = null; g.rider.setVisible(g.vis); if (g.bike && g.vis) g.bike.root.visible = true; g.init = false; }
     game.rider.cut = null; game.rider.setVisible(true);
     W.noSpawn = false; W.obstacles.length = 0;
     const z = me ? me.z : P.z; W.ensureCity(z);
@@ -9925,6 +9932,7 @@ const FIGHT = {
   roundOver(iWon) {
     if (this.rph !== 'fight') return;
     if (iWon) this.myW++; else this.opW++;
+    if (iWon && FMOVE[this.me.act]) { this.me.act = 'idle'; this.me.at = 0; } // don't freeze mid-punch
     const done = this.myW >= 2 || this.opW >= 2; this.rT = 0;
     if (done) {
       this.rph = 'finish'; this.finAt = performance.now();
@@ -9942,11 +9950,19 @@ const FIGHT = {
   // ---------- my fighter (fixed step) ----------
   step(P, dt) {
     const m = this.me; this.t += dt; m.at += dt; this.rT += dt;
-    if (this.rph === 'intro') {
-      const D = this.role === 'target' ? 1.15 : 0.55, k = Math.min(1, this.t / D), e = sstep(0, 1, k);
-      m.x = lerp(m.fx, m.tx, e); m.z = lerp(m.fz, m.tz, e); m.y = Math.sin(k * PI) * (this.role === 'target' ? 2.4 : 0.7);
-      m.spin = this.role === 'target' ? k * PI * 2.2 : 0;
-      if (k >= 1) { m.y = 0; m.spin = 0; if (this.role === 'target') { AUD.hit(1, false); game.cam.shake = 0.6; m.act = 'getup'; m.at = 0; } this.roundStart(); }
+    if (this.rph === 'intro') { // the admin runs up, grabs them and rips them off the bike
+      const t = this.t, R = FIGHT_RUN, Y = FIGHT_YANK, Ld = FIGHT_LAND, b = this.oppBike;
+      if (t >= Y && !this.yanked) { this.yanked = true; this.yankAt = t; AUD.hit(1, false); AUD.crunch && AUD.crunch(); game.cam.shake = Math.max(game.cam.shake, 0.7); game.popup(this.role === 'target' ? 'RIPPED OFF YOUR BIKE!' : 'GET OFF THE BIKE!', this.role === 'target' ? 'bad' : 'nm'); }
+      if (this.role === 'admin') {
+        const gs = [b[0] - 0.62, b[1]];
+        if (t < R) { const k = sstep(0, 1, t / R); m.x = lerp(m.fx, gs[0], k); m.z = lerp(m.fz, gs[1], k); m.yaw = Math.atan2(gs[0] - m.fx, gs[1] - m.fz); m.ph += dt * 13; m.mv = 1; }
+        else if (t < Y) { m.x = gs[0]; m.z = gs[1]; m.yaw = turnTo(m.yaw, PI / 2, 14 * dt); m.mv = 0; }
+        else { const k = sstep(0, 1, (t - Y) / (Ld - Y - 0.1)); m.x = lerp(gs[0], m.tx, k); m.z = lerp(gs[1], m.tz, k); m.yaw = turnTo(m.yaw, PI / 2, 10 * dt); m.mv = k < 1 ? 0.7 : 0; m.ph += dt * 8; }
+      } else {
+        if (t < Y) { m.x = m.fx; m.z = m.fz; m.y = 0; }
+        else { const k = Math.min(1, (t - Y) / (Ld - Y)), e = sstep(0, 1, k); m.x = lerp(m.fx, m.tx, e); m.z = lerp(m.fz, m.tz, e); m.y = 0.9 + Math.sin(k * PI) * 1.9 - k * 0.9; m.spin = k * PI * 2.2; }
+      }
+      if (t >= Ld) { m.y = 0; m.spin = 0; m.mv = 0; m.x = m.tx; m.z = m.tz; if (this.role === 'target') { AUD.hit(1, false); game.cam.shake = 0.6; m.act = 'getup'; m.at = 0; } this.roundStart(); }
     } else if (this.rph === 'ready') {
       if (this.rT > 1.4 && !this.fought) { this.fought = true; this.banner('FIGHT!', ''); this.say('Fight!'); }
       if (this.rT > 2.1) { this.rph = 'fight'; this.fought = false; this.bannerOff(); }
@@ -10078,7 +10094,7 @@ const FIGHT = {
   },
   finishTick() {
     if (this.fin || !this.finAt) return;
-    if (performance.now() - this.finAt > 9000) { // nobody finished it: they just drop
+    if (performance.now() - this.finAt > 12000) { // nobody finished it: they just drop
       $('finpad').classList.add('hidden'); this.banner(this.myW >= 2 ? DUEL.name().toUpperCase() + ' WINS' : this.oppName.toUpperCase() + ' WINS', 'No fatality', this.myW >= 2 ? '' : 'lost');
       this.say((this.myW >= 2 ? DUEL.name() : this.oppName) + ' wins'); if (this.opW >= 2) { this.me.act = 'ko'; this.me.at = 0; }
       this.finAt = 0; this.endAt = performance.now() + 4000;
@@ -10091,13 +10107,33 @@ const FIGHT = {
     const d = Math.sign(lp[0] - wp[0]) || 1;
     this.fin = { kind, t: 0, W, L, wp: vCopy(wp), lp: vCopy(lp), d, iWin, st: 0 };
     this.bannerOff(); $('finpad').classList.add('hidden'); this.finAt = 0;
-    if (g.bike) g.bike.root.visible = false;
   },
   // ---------- drawing ----------
   visual(P, dt) {
-    P.groundM(0); P.bike.root.visible = false;
+    const m = this.me, intro = this.rph === 'intro';
+    if (intro && this.role === 'target' && this.t < FIGHT_YANK) { // still on the bike, about to be grabbed
+      P.x = m.fx; P.z = m.fz; P.computeMatrix(); P.bike.root.visible = true; P.bike.root.local.set(P.M); P.pose(); return; }
+    P.groundM(0); P.bike.root.visible = true;
+    const myDrop = this.role === 'target' ? this.t - FIGHT_YANK : this.t; this.dropBike(P.bike.root, P.G, this.myBike, myDrop, this.role === 'target' ? 1 : -1);
     if (this.fin) { this.finRun(dt); return; }
-    const m = this.me; this.poseFighter(game.rider, m, this.rph === 'intro' && this.role === 'target');
+    if (intro && this.role === 'admin') { // run in, grab the shoulders, yank
+      const g = this.opp(), t = this.t, gh = groundH(m.x), F = [Math.sin(m.yaw), 0, Math.cos(m.yaw)];
+      const o = { npc: game.rider, x: m.x, z: m.z, y: gh, yaw: m.yaw, walk: t < FIGHT_RUN ? 1.9 : m.mv * 1.1, ph: m.ph, lean: t < FIGHT_RUN ? 0.25 : 0.05 };
+      if (t >= FIGHT_RUN - 0.15 && t < FIGHT_YANK + 0.35 && g && g.rider) { const J = g.rider.J, pull = sstep(FIGHT_YANK - 0.05, FIGHT_YANK + 0.3, t); o.hands = { L: vAddS(J.shL, F, -0.08 - pull * 0.3), R: vAddS(J.shR, F, -0.08 - pull * 0.3) }; o.lean = -0.35 * pull; o.hip = 0.86; }
+      STOMP.pose(o); return;
+    }
+    this.poseFighter(game.rider, m, intro && this.role === 'target');
+  },
+  // a bike someone got pulled off (or hopped off): falls over onto its side and stays there for the fight
+  dropBike(root, G, at, t, side) {
+    if (!root || !at) return; if (t < 0) return; const k = sstep(0, 0.55, t), a = k * 1.42 * side;
+    const q = qAxis([0, 0, 1], a), m = m4(); m4compose(m, [at[0] + Math.sin(a) * -0.15, G.r * Math.cos(a) + 0.1 * Math.abs(Math.sin(a)), at[1] + k * 0.6], q, [1, 1, 1]); root.local.set(m);
+    if (t < 0.6 && Math.random() < 0.3) sparks([at[0], 0.05, at[1] + k * 0.6], [0, 0, 0], 2, 1.5);
+  },
+  ghostBike(g) { // the other player's bike: ridden until the yank (theirs) / dropped where they got off (the admin's)
+    if (!g || !g.bike) return;
+    if (this.role === 'admin') { if (this.rph === 'intro' && this.t < FIGHT_YANK) { g.bike.root.visible = true; return; } g.bike.root.visible = true; this.dropBike(g.bike.root, g.G, this.oppBike, this.t - FIGHT_YANK, 1); }
+    else { g.bike.root.visible = true; this.dropBike(g.bike.root, g.G, this.oppBike, this.t, -1); }
   },
   poseFighter(R, m, thrown) {
     const y = m.yaw, F = [Math.sin(y), 0, Math.cos(y)], Lf = [Math.cos(y), 0, -Math.sin(y)], up = [0, 1, 0], gh = groundH(m.x) + (m.y || 0);
@@ -10285,7 +10321,7 @@ const FIGHT = {
     const m = this.me, g = this.opp(); if (!m) return;
     const ox = g && g.init ? g.s.x : m.x + 2, F = this.fin, mid = F ? F.lp[0] * 0.65 + F.wp[0] * 0.35 : (m.x + ox) / 2, sep = Math.abs(m.x - ox);
     const intro = this.rph === 'intro';
-    subj.focus = [mid, F ? 1.55 : 1.15, m.z]; subj.mode = 'rag'; subj.eye = null; subj.speed = 0;
+    subj.focus = [intro ? (m.x + ox) / 2 : mid, F ? 1.55 : 1.15, intro && g && g.init ? (m.z + g.s.z) / 2 : m.z]; subj.mode = 'rag'; subj.eye = null; subj.speed = 0;
     const yaw = this.look > 0 ? 0 : PI;
     cam.yaw = turnTo(cam.yaw, yaw, Math.min(1, real * (intro ? 3 : 8))); cam.pitch = damp(cam.pitch, F ? 0.04 : 0.1, 6, real);
     subj.dist = F ? (F.kind === 'boom' ? 7.5 : F.kind === 'sky' ? 8 : 6.2) : clamp(sep * 0.85 + 3.8, 4.4, 9);
