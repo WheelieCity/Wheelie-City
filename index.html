@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="wc-build" content="build 136">
+<meta name="wc-build" content="build 137">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -719,7 +719,7 @@ body.touchmode .fkeys{display:none}body.fighting #rb-who,body.fighting #rb-chat,
     <button class="sbtn" id="mp-joinb">Join a game <span class="arr">→</span></button>
     <div class="joinrow hidden" id="mp-joinbox"><input id="mp-code" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Room code"><button class="sbtn" id="mp-join">Join <span class="arr">→</span></button></div>
     <p class="mpnote" id="mp-msg"></p>
-    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 136 (both players should see the same build)</p>
+    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 137 (both players should see the same build)</p>
     <button class="sbtn b sm" id="mp-back">Back <span class="arr">←</span></button>
   </div>
 </div></div>
@@ -9725,7 +9725,7 @@ const RIDE = {
       c.rag = rag;
     }
     const s = this.say; if (s && performance.now() - s.t < 7000) c.say = { i: s.i, m: s.m };
-    if (FIGHT.on) { c.fx = FIGHT.card(); if (this.on) { c.fx.go = 1; c.fx.c = this.fightC; } c.p[2] = 0; c.p[3] = 0; c.p[4] = 0; c.p[5] = 0; c.p[6] = 0; c.p[7] = 0; }
+    if (FIGHT.on) { c.fx = FIGHT.card(); if (this.on) { c.fx.go = 1; c.fx.c = this.fightC; } c.p[1] = r2(game.player.z - FIGHT.arenaZ); c.p[2] = 0; c.p[3] = 0; c.p[4] = 0; c.p[5] = 0; c.p[6] = 0; c.p[7] = 0; } // fight: positions are from the arena centre
     return c;
   },
   send(force) {
@@ -9769,7 +9769,8 @@ const RIDE = {
       const g = this.ghost, m = this.last, fresh = m && now - this.lastRx < 4000;
       P.protect = Math.max(P.protect, 0.5); // ghost through traffic
       if (FIGHT.fin) { if (!g.vis) g.setVisible(true); }
-      else if (fresh && (m.al || m.rag)) { if (!g.vis) g.setVisible(true); g.update(real, m, (now - this.lastRx) / 1000 + 0.05, this.zOff); } else if (g.vis) g.setVisible(false);
+      else if (FIGHT.on && !(m.fx && m.fx.id === FIGHT.id)) { /* a message from before the fight: skip it */ }
+      else if (fresh && (m.al || m.rag)) { if (!g.vis) g.setVisible(true); g.update(real, m, FIGHT.on ? 0 : (now - this.lastRx) / 1000 + 0.05, FIGHT.on ? -FIGHT.arenaZ : this.zOff); } else if (g.vis) g.setVisible(false);
       if (FIGHT.on) FIGHT.ghostBike(g);
       if (this.lock && !FIGHT.on && game.state === 'play' && fresh && m.al && g.init) {
         let d = g.s.z + RIDE_LEAD - P.z; // move the shared frame so I sit LEAD m ahead of them
@@ -9784,7 +9785,8 @@ const RIDE = {
       const show = c && c.al && ['play', 'crashed', 'paused'].includes(game.state) && !DUEL.on;
       if (show && !g.vis) g.setVisible(true); else if (!show && g.vis) g.setVisible(false);
       if (FIGHT.fin) { if (!g.vis) g.setVisible(true); }
-      else if (show) { g.update(real, c, (now - h.rx) / 1000 + 0.05, this.zOff); if (FIGHT.on) FIGHT.ghostBike(g); }
+      else if (show && FIGHT.on && !(c.fx && c.fx.id === FIGHT.id)) { }
+      else if (show) { g.update(real, c, FIGHT.on ? 0 : (now - h.rx) / 1000 + 0.05, FIGHT.on ? -FIGHT.arenaZ : this.zOff); if (FIGHT.on) FIGHT.ghostBike(g); }
       this.send(false);
     }
   },
@@ -9861,13 +9863,14 @@ const RIDE = {
 // Win two rounds and it's FINISH HIM: pick one of four fatalities. Each game moves its own fighter and decides its own
 // hits; a hit that lands is sent to the other player and they apply it (blocking cuts it to 1).
 const FMOVE = { // dur: how long the move takes, at: when it connects, r: reach, d: damage, hi: misses a crouching player, lo: misses a jumping one, k: 0 hit / 1 launch / 2 knockdown
-  p: { dur: 0.3, at: 0.11, r: 1.3, d: [7, 11], hi: 1 },
-  k: { dur: 0.46, at: 0.2, r: 1.65, d: [10, 13], hi: 1 },
-  u: { dur: 0.5, at: 0.15, r: 1.3, d: [15, 17], k: 1 },        // uppercut: crouch + punch, or the 3rd punch of a combo
-  s: { dur: 0.52, at: 0.22, r: 1.75, d: [8, 9], lo: 1, k: 2 }, // sweep: crouch + kick
-  j: { dur: 0.42, at: 0.08, r: 1.55, d: [12, 13] },            // jump kick
+  p: { dur: 0.3, at: 0.11, r: 1.2, d: [7, 11], hi: 1 },
+  k: { dur: 0.46, at: 0.2, r: 1.5, d: [10, 13], hi: 1 },
+  u: { dur: 0.5, at: 0.15, r: 1.2, d: [15, 17], k: 1 },        // uppercut: crouch + punch, or the 3rd punch of a combo
+  s: { dur: 0.52, at: 0.22, r: 1.6, d: [8, 9], lo: 1, k: 2 }, // sweep: crouch + kick
+  j: { dur: 0.42, at: 0.08, r: 1.45, d: [12, 13] },            // jump kick
   b: { dur: 0.45, at: 0.2 },                                   // special: throw a flaming Brewski
 };
+const FIGHT_ARENA = { bike: [1.0, 0], adminStart: [-3.6, -6], admin: -1.2, target: 1.2 }; // x, z from the arena centre
 const FIGHT_RUN = 1.15, FIGHT_YANK = 1.45, FIGHT_LAND = 2.45; // intro timeline (s)
 const FINS = [['rip', 'HEAD RIP'], ['half', 'TORN IN HALF'], ['sky', 'SKY CAR'], ['boom', 'BLOW UP']];
 const FIGHT = {
@@ -9884,17 +9887,21 @@ const FIGHT = {
     else if (game.state !== 'play' && game.state !== 'paused') return;
     P.alive = true; game.state = 'play'; game.timeScale = 1; game.slow = 0; game.rider.setVisible(true); UI.only([]); setHUD(true);
     COP.reset(); STOMP.end(); POWERS.reset(); BREW.reset(); KILLS.clear && KILLS.clear();
-    const look = role === 'admin' ? -1 : 1, cz = czS - RIDE.zOff, tx = clamp(cx + (role === 'admin' ? -1.3 : 1.3), -6, 6);
+    // THE ARENA: a fresh stretch of road right here. Everything in the fight is measured from its centre, with fixed
+    // spots that are identical on both screens, so nothing from the ride (offsets, lag, where you were) carries over
+    const look = role === 'admin' ? -1 : 1, cz = P.z, A = FIGHT_ARENA; this.arenaZ = cz; const tx = role === 'admin' ? A.admin : A.target;
+    W.ensureCity(cz);
     Object.assign(this, { on: true, id, lastId: id, role, look, oppName: oppName || 'Rider', t: 0, rph: 'intro', round: 1, myW: 0, opW: 0, oppHp: 100, oppR: 0, oppA: 'idle', oppY: 0, oppCr: 0, hits: [], hitN: 0, seen: new Set(), fin: null, finK: 0, kp: 0, kk: 0, kb: 0, ks: 0, upHeld: false, pj: [], pjN: 0, pjCd: 0, gore: [], chunks: [], splats: [], car: null, endAt: 0, rT: 0, flawless: true, picked: false });
-    this.me = { x: P.x, z: cz, y: 0, vy: 0, fx: P.x, fz: P.z, tx, tz: cz, cz, yaw: role === 'admin' ? PI / 2 : -PI / 2, hp: 100, act: 'idle', at: 0, cr: false, side: 1, ph: 0, mv: 0, combo: 0, lastP: -9, spin: 0, kbx: 0 };
+    const st = role === 'admin' ? A.adminStart : A.bike;
+    this.me = { x: st[0], z: cz + st[1], y: 0, vy: 0, fx: st[0], fz: cz + st[1], tx, tz: cz, cz, yaw: role === 'admin' ? PI / 2 : -PI / 2, hp: 100, act: 'idle', at: 0, cr: false, side: 1, ph: 0, mv: 0, combo: 0, lastP: -9, spin: 0, kbx: 0 };
     W.noSpawn = true; W.remote = false; W.clearRemote();
     for (const L of [W.cars, W.farCars]) { for (const c of L) W.scene.remove(c.node); L.length = 0; }
     P.speed = 0; P.yaw = 0; P.y = 0; P.vy = 0; P.pitch = 0; P.pitchV = 0; P.lean = 0; P.steerVis = 0; P.inp.trick = null; P.trick = null;
-    const g0 = this.opp(); this.myBike = [P.x, P.z]; this.oppBike = g0 && g0.init ? [g0.s.x, g0.s.z] : [cx, cz]; this.yanked = false;
+    const g0 = this.opp(); if (g0) g0.init = false; P.x = st[0]; P.z = cz + st[1];
+    this.myBike = [st[0], cz + st[1]]; const ob = role === 'admin' ? A.bike : A.adminStart; this.oppBike = [ob[0], cz + ob[1]]; this.yanked = false;
     document.body.classList.add('fighting'); $('fighthud').classList.remove('hidden'); $('fightko').classList.add('hidden'); $('finpad').classList.add('hidden');
     $('fh-me').textContent = DUEL.name(); $('fh-op').textContent = this.oppName; this.hud();
     AUD.hit(0.9, false); game.cam.shake = Math.max(game.cam.shake, role === 'target' ? 0.7 : 0.3);
-    game.popup(role === 'target' ? 'THROWN OFF YOUR BIKE!' : 'GET OFF THAT BIKE!', role === 'target' ? 'bad' : 'nm');
     RIDE.bar(); RIDE.send(true);
   },
   stop() {
@@ -9919,7 +9926,7 @@ const FIGHT = {
     this.gore = [];
   },
   shift(s) {
-    const m = this.me; if (!m) return; m.z -= s; m.tz -= s; m.cz -= s; m.fz -= s;
+    const m = this.me; if (!m) return; this.arenaZ -= s; this.myBike[1] -= s; this.oppBike[1] -= s; m.z -= s; m.tz -= s; m.cz -= s; m.fz -= s;
     for (const p of this.pj) p.z -= s; for (const c of this.chunks) c.p[2] -= s; for (const n of this.splats) n.pos[2] -= s; if (this.car) this.car.p[2] -= s;
     for (const g of this.gore) for (const pc of g.pieces) { pc.c[2] -= s; for (const k in pc.pts) pc.pts[k][2] -= s; }
     if (this.fin) { this.fin.wp[2] -= s; this.fin.lp[2] -= s; }
@@ -10029,7 +10036,7 @@ const FIGHT = {
   throwBomb() { const m = this.me, d = Math.sign(Math.sin(m.yaw)) || 1; this.pjCd = 2.5; this.pj.push({ id: ++this.pjN, x: m.x + d * 0.5, z: m.z, d, t: 0, mine: true }); RIDE.send(true); },
   tryHit(k) {
     const m = this.me, M = FMOVE[k], g = this.opp(); if (!g || !g.init || this.oppHp <= 0) return;
-    const dx = g.s.x - m.x, d = Math.abs(dx); if (d > M.r) return;
+    const dx = g.s.x - m.x, d = Math.hypot(dx, g.s.z - m.z); if (d > M.r) return;
     if (M.hi && this.oppCr) { game.popup('DUCKED', 'chip'); return; }
     if (M.lo && this.oppY > 0.3) return;
     if (['down', 'getup', 'ko'].includes(this.oppA)) return;
@@ -10062,6 +10069,7 @@ const FIGHT = {
     for (const h of Array.isArray(f.hs) ? f.hs : []) {
       if (!Array.isArray(h) || this.seen.has(h[0])) continue; this.seen.add(h[0]);
       if (this.rph !== 'fight' || ['ko', 'down', 'getup', 'dazed'].includes(m.act)) continue;
+      const ga = this.opp(); if (!h[4] && ga && ga.init && Math.hypot(ga.s.x - m.x, ga.s.z - m.z) > 2.0) continue; // they're not actually near me here: a whiff
       if (h[4]) { const i = this.pj.findIndex(q => !q.mine); if (i >= 0) this.pj.splice(i, 1); }
       let dmg = clamp(+h[1] || 0, 0, 20); const kind = h[3] | 0, kb = clamp(+h[2] || 0, -6, 6);
       if (m.act === 'block' && kind !== 2) { dmg = 1; m.kbx = kb * 0.3; AUD.metal(0.3); game.popup('BLOCKED', 'chip'); }
@@ -10321,10 +10329,10 @@ const FIGHT = {
     const m = this.me, g = this.opp(); if (!m) return;
     const ox = g && g.init ? g.s.x : m.x + 2, F = this.fin, mid = F ? F.lp[0] * 0.65 + F.wp[0] * 0.35 : (m.x + ox) / 2, sep = Math.abs(m.x - ox);
     const intro = this.rph === 'intro';
-    subj.focus = [intro ? (m.x + ox) / 2 : mid, F ? 1.55 : 1.15, intro && g && g.init ? (m.z + g.s.z) / 2 : m.z]; subj.mode = 'rag'; subj.eye = null; subj.speed = 0;
+    subj.focus = [intro ? (m.x + ox) / 2 : mid, F ? 1.55 : 1.15, intro ? this.arenaZ - 2 : this.arenaZ]; subj.mode = 'rag'; subj.eye = null; subj.speed = 0;
     const yaw = this.look > 0 ? 0 : PI;
     cam.yaw = turnTo(cam.yaw, yaw, Math.min(1, real * (intro ? 3 : 8))); cam.pitch = damp(cam.pitch, F ? 0.04 : 0.1, 6, real);
-    subj.dist = F ? (F.kind === 'boom' ? 7.5 : F.kind === 'sky' ? 8 : 6.2) : clamp(sep * 0.85 + 3.8, 4.4, 9);
+    subj.dist = F ? (F.kind === 'boom' ? 7.5 : F.kind === 'sky' ? 8 : 6.2) : intro ? 8 : clamp(sep * 0.85 + 3.8, 4.4, 9);
     if (F && F.kind === 'boom' && F.fly) { const hy = F.blown ? Math.max(1, 6 - (F.t - F.flyStart - 1.15) * 4) : F.fly.c[1]; subj.focus[1] = Math.min(5, 1.4 + hy * 0.3); subj.dist = 6 + Math.min(hy, 12) * 0.2; cam.pitch = damp(cam.pitch, -Math.min(0.32, hy * 0.035), 5, real); }
     if (F && F.kind === 'half' && F.up && F.t < 2.6) subj.focus[1] = Math.min(4, 1.5 + Math.max(0, F.up.c[1] - 1) * 0.5);
     cam.lastInput = now / 1000;
