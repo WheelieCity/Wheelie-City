@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="wc-build" content="build 130">
+<meta name="wc-build" content="build 131">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -257,7 +257,7 @@ body.touchmode #buzz{left:calc(96px + var(--sal));width:136px}
   </div>
 </div></div>
 <div id="custom" class="screen hidden">
-  <div class="left"><button class="sbtn sm" id="c-back"><span class="arr">←</span> Back</button><div class="hint">Drag to spin · Pinch or scroll to zoom</div><div class="giftbox hidden" id="c-gift"><b>🎁 Gift to <span id="cg-who"></span></b><label>Tokens<input id="cg-tok" inputmode="numeric" placeholder="Any amount" maxlength="17" autocomplete="off" aria-label="Tokens to gift"></label><label>Message (optional)<textarea id="cg-msg" maxlength="140" rows="2" placeholder="Say something…" aria-label="Gift message"></textarea></label><small id="cg-sum">Tap items on any tab to pick them</small><button class="sbtn y" id="cg-send">Gift <span class="arr">🎁</span></button><button class="sbtn b sm" id="cg-x">Cancel</button></div><div class="tok" id="c-tok"><i></i><span>0</span></div></div>
+  <div class="left"><button class="sbtn sm" id="c-back"><span class="arr">←</span> Back</button><div class="hint">Drag to spin · Pinch or scroll to zoom</div><div class="giftbox hidden" id="c-gift"><b>👑 <span id="cg-who"></span></b><div class="seg cgmode" id="cg-mode"><button data-m="gift" class="on">🎁 Gift</button><button data-m="take">✋ Take away</button></div><small id="cg-inv"></small><label id="cg-tokl">Tokens<input id="cg-tok" inputmode="numeric" placeholder="Any amount" maxlength="17" autocomplete="off" aria-label="Tokens to gift"></label><label class="cgm">Message (optional)<textarea id="cg-msg" maxlength="140" rows="2" placeholder="Say something…" aria-label="Gift message"></textarea></label><small id="cg-sum">Tap items on any tab to pick them</small><button class="sbtn y" id="cg-send">Gift <span class="arr">🎁</span></button><button class="sbtn b sm" id="cg-x">Cancel</button></div><div class="tok" id="c-tok"><i></i><span>0</span></div></div>
   <div class="panel">
     <div class="ph"><div class="tabs"><button class="tab on" data-tab="bikes">Bikes</button><button class="tab" data-tab="rider">Rider</button><button class="tab" data-tab="brew">Brewskies</button><button class="tab" data-tab="powers">Powers</button></div></div>
     <div class="pb" id="c-body"></div>
@@ -312,7 +312,9 @@ body.touchmode #speed{bottom:auto;top:calc(88px + var(--sat));left:calc(12px + v
   <div id="cd" class="hidden"><b id="cd-n">3</b></div>
   <div id="copwarn" class="hidden"><b>⚠ COP INCOMING</b><small>NO WHEELIES, TRICKS OR DRINKING</small><i id="cw-d">500 ft</i></div>
   <div id="chase" class="hidden"><div class="cl"><i></i><div class="cs"><b id="ch-n">POLICE</b><span id="ch-st">★☆☆☆☆</span><u><em id="ch-p"></em></u></div><i></i></div><div class="ct"><b id="ch-t">10.0</b><small id="ch-s">Wheelie resets the clock</small></div></div>
-  <div id="tags"></div>
+  <div id="tags"></div><div id="rtags"></div>
+  <div id="ridebar" class="hidden"><b id="rb-who"></b><button class="sbtn sm" id="rb-lock">🔒 Locked</button><button class="sbtn sm" id="rb-chat" aria-label="Chat">💬</button><button class="sbtn sm r" id="rb-x" aria-label="Leave ride">✕</button><small id="rb-wait"></small></div>
+  <div id="rchat" class="hidden"><input id="rc-in" maxlength="80" placeholder="Say something… (shows above your head)" autocomplete="off" enterkeyhint="send" aria-label="Chat message"><button class="sbtn y" id="rc-send">Send</button></div>
   <div id="xh"><i></i><b id="xh-t"></b></div>
   <div id="cbstat"></div>
   <div id="pwhud" class="hidden"><span>POWER</span><div><i></i></div><small>G</small></div>
@@ -597,6 +599,25 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
 .gggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin-bottom:12px}.gg{background:rgba(0,0,0,.25);border-radius:10px;padding:8px;display:grid;gap:2px;justify-items:start}.gg b{font-weight:900;font-size:14px;line-height:1.15}.gg small{font-weight:800;font-size:11px;opacity:.75}
 .ggi{height:34px;display:flex;align-items:center}.ggbk{display:grid;place-items:center;width:40px;height:30px;border-radius:7px;font-size:18px;box-shadow:inset -12px 0 0 var(--c2)}.ggc,.ggbt{display:flex;gap:3px}.ggc i{width:16px;height:16px;border-radius:4px}.ggbt i{width:9px;height:26px;border-radius:3px}.ggpw{font-size:26px}
 #gg-x{width:100%}
+/* ---- admin: all players, owned items, take away, ride along ---- */
+.allq{font:inherit;font-weight:800;font-size:15px;border:0;border-radius:8px;padding:8px 10px;width:100%;box-sizing:border-box;background:#fff;color:#111;margin-top:8px;-webkit-user-select:text;user-select:text;display:none}
+#fp.allv #fp-q,#sx-all .allq{display:block}#fp.allv .sxme,#fp.allv .joinrow{display:none}#fp-tabs{margin-top:6px}
+.allhd{margin:2px 0 0;font-weight:800;font-size:13px;opacity:.9}.fcx{font-style:normal;font-weight:800;font-size:11px;opacity:.6;letter-spacing:.05em}
+.cgmode{display:grid;grid-template-columns:1fr 1fr;gap:4px}.cgmode button{min-height:36px;font-size:14px;padding:4px 6px}#cg-inv{font-weight:800;font-size:12px;opacity:.95;line-height:1.3}
+#custom.taking .cgm{display:none}#custom.taking .giftbox{background:#b3261e;box-shadow:inset 0 0 0 3px #b3261e,inset 0 0 0 5px #fff,0 8px 24px rgba(0,0,0,.5)}#custom.taking #cg-send{background:#fff;color:#b3261e}
+#custom.gifting .gown{position:relative}#custom.gifting .gown::before{content:'HAS IT';position:absolute;top:4px;left:6px;background:#2a6cff;color:#fff;font-weight:900;font-size:10px;letter-spacing:.04em;padding:2px 5px;border-radius:5px;z-index:1}
+#custom.taking .gno{opacity:.35}#custom.taking .gsel{box-shadow:inset 0 0 0 3px #ff3b30!important}#custom.taking .gsel::after{background:#ff3b30;color:#fff;content:'✕'}#custom.taking .tabs::before{content:'✋ Tap to take';color:#ff6a5a}
+#rtags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.rtag{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:4px;will-change:transform}
+.rtag b{background:#7a3cff;color:#fff;border-radius:7px;padding:2px 8px 1px;font-weight:900;font-size:13px;white-space:nowrap;box-shadow:inset 0 0 0 1.5px #fff,0 3px 8px rgba(0,0,0,.4)}
+.rtag p{position:relative;margin:0 0 4px;max-width:min(240px,60vw);background:#fff;color:#111;border-radius:12px;padding:6px 10px;font-weight:800;font-size:15px;line-height:1.2;text-align:center;overflow-wrap:anywhere;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.rtag p::after{content:'';position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border:7px solid transparent;border-bottom:0;border-top-color:#fff}
+#ridebar{position:absolute;top:calc(10px + var(--sat));left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;max-width:min(560px,60vw);background:rgba(20,10,40,.72);border-radius:12px;padding:6px 8px;z-index:5}
+#ridebar b{color:#fff;font-weight:900;font-size:14px;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}#ridebar .sbtn{width:auto;min-height:36px;padding:4px 12px;font-size:14px}#rb-lock.free{background:#31d158;color:#111}
+#rb-wait{flex-basis:100%;text-align:center;color:#fff;font-weight:800;font-size:12px;opacity:.9}#rb-wait:empty{display:none}
+#rchat{position:absolute;left:50%;bottom:calc(14px + var(--sab));transform:translateX(-50%);display:flex;gap:6px;width:min(520px,90vw);z-index:6}
+#rc-in{flex:1;font:inherit;font-weight:800;font-size:16px;border:0;border-radius:10px;padding:10px 12px;background:#fff;color:#111;-webkit-user-select:text;user-select:text;min-width:0}#rchat .sbtn{width:auto}
+@media (max-width:760px){#ridebar{max-width:calc(100vw - 190px);top:calc(56px + var(--sat))}}
 .giftbox small{font-weight:800;font-size:12px;opacity:.9;line-height:1.3}.giftbox .sbtn{width:100%}#cg-send:disabled{opacity:.5}
 #custom.gifting .act,#custom.gifting .upg,#custom.gifting .gx,#custom.gifting .det .pal,#custom.gifting .rims,#custom.gifting .det .ghd,#custom.gifting .det .row,#custom.gifting .det>div[style]{display:none!important}
 #custom.gifting .gsel{box-shadow:inset 0 0 0 3px #31d158!important;position:relative}#custom.gifting .gsel::after{content:'✓';position:absolute;top:4px;right:6px;background:#31d158;color:#111;font-weight:900;font-size:13px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center}
@@ -668,18 +689,19 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
     <button class="sbtn" id="mp-joinb">Join a game <span class="arr">→</span></button>
     <div class="joinrow hidden" id="mp-joinbox"><input id="mp-code" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Room code"><button class="sbtn" id="mp-join">Join <span class="arr">→</span></button></div>
     <p class="mpnote" id="mp-msg"></p>
-    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 130 (both players should see the same build)</p>
+    <p class="mpnote" id="mp-note"></p><p class="mpnote" style="opacity:.6;margin-top:2px">Version 12/09 · build 131 (both players should see the same build)</p>
     <button class="sbtn b sm" id="mp-back">Back <span class="arr">←</span></button>
   </div>
 </div></div>
 <div class="card mpside"><div class="sign">
-  <div class="stabs"><button id="sx-t-lob" class="on">Public lobbies</button><button id="sx-t-fr">Friends <span id="sx-frn"></span></button><button class="sxref" id="sx-ref" aria-label="Refresh lobbies" title="Refresh">⟳</button></div>
+  <div class="stabs"><button id="sx-t-lob" class="on">Public lobbies</button><button id="sx-t-fr">Friends <span id="sx-frn"></span></button><button id="sx-t-all" class="hidden">👑 All</button><button class="sxref" id="sx-ref" aria-label="Refresh lobbies" title="Refresh">⟳</button></div>
   <div id="sx-lob"><div class="sxlist" id="sx-lobl"></div></div>
   <div id="sx-fr" class="hidden">
     <div class="sxme"><span>Your friend code</span><b id="sx-code">······</b><button class="sbtn sm" id="sx-copy">Copy</button></div>
     <div class="joinrow"><input id="sx-add" maxlength="6" placeholder="FRIEND CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-label="Friend code to add"><button class="sbtn" id="sx-addb">Add</button></div>
     <div class="sxlist" id="sx-frl"></div>
   </div>
+  <div id="sx-all" class="hidden"><input id="sx-q" class="allq" maxlength="20" placeholder="Search name or code" autocomplete="off" spellcheck="false" aria-label="Search players"><div class="sxlist" id="sx-alll"></div></div>
   <p class="mpnote sxnet" id="sx-net"></p>
 </div></div></div></div>
 
@@ -700,6 +722,8 @@ body.laying #t-drink{display:grid!important}body.laying #t-power{display:grid!im
 </div></div></div>
 <div id="fp" class="hidden" role="dialog" aria-label="Friends"><div class="card"><div class="sign">
   <div class="fphead"><h2>FRIENDS</h2><span id="fp-n"></span><button class="sxx" id="fp-x" aria-label="Close friends">✕</button></div>
+  <div class="stabs hidden" id="fp-tabs"><button id="fp-t-fr" class="on">Friends</button><button id="fp-t-all">👑 All players</button></div>
+  <input id="fp-q" class="allq" maxlength="20" placeholder="Search name or code" autocomplete="off" spellcheck="false" aria-label="Search players">
   <div class="sxme"><span>Your friend code</span><b id="fp-code">······</b><button class="sbtn sm" id="fp-copy">Copy</button></div>
   <div class="joinrow"><input id="fp-add" class="fcin" maxlength="6" placeholder="FRIEND CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-label="Friend code to add"><button class="sbtn" id="fp-addb">Add</button></div>
   <div class="sxlist" id="fp-list"></div>
@@ -3968,6 +3992,7 @@ class Player {
   crash(type, car, push) {
     if (!this.alive) return;
     if (this.shield && !DUEL.on) { POWERS.shieldSave(this, type, car); return; } // Shield power eats the crash
+    if (RIDE.immortal() && !this.g.preview) return; // the admin riding along can't crash
     if (this.def.owner && !this.g.preview && !(DUEL.inMatch() && DUEL.isCb())) { // immortal: nothing knocks the owner off (except in Cops & Bikers, to keep it fair)
       const t = performance.now(); if (!this.immT || t - this.immT > 1200) { this.immT = t; this.g.popup(type === 'shot' ? 'BULLETPROOF' : 'UNTOUCHABLE', 'chip'); }
       return;
@@ -7235,6 +7260,7 @@ const UI = {
     $('mo-yes').textContent = 'Yes'; $('mo-no').classList.remove('hidden');
     $('mo-yes').onclick = () => { this.hide('modal'); yes(); }; $('mo-no').onclick = () => this.hide('modal');
   },
+  infoH(title, html) { this.info(title, ''); $('mo-p').innerHTML = html; }, // only for our own fixed text (names are already stripped of < >)
   info(title, text) {
     $('mo-t').textContent = title; $('mo-p').textContent = text; this.show('modal');
     $('mo-yes').textContent = 'Got it'; $('mo-no').classList.add('hidden');
@@ -7245,7 +7271,7 @@ const UI = {
     this.tokens(); CHAL.badge(); $('map-n').textContent = SAVE.map === 'night' ? 'Night' : 'Day'; $('b-map').querySelector('.arr').textContent = SAVE.map === 'night' ? '☾' : '☀'; $('wx-n').textContent = SAVE.weather === 'rain' ? 'Rain' : 'Clear'; $('b-wx').querySelector('.arr').textContent = SAVE.weather === 'rain' ? '☂' : '☁';
   },
   // ---------- customize ----------
-  giftTo: null, gs(c, id) { return this.giftTo && this.giftTo.sel.has(c + ':' + id) ? 'gsel' : ''; }, // admin gift picks
+  giftTo: null, gs(c, id) { const G = this.giftTo; if (!G) return ''; let s = G.sel.has(c + ':' + id) ? 'gsel' : ''; if (G.inv && SOCIAL.invHas(G.inv, c, id)) s += ' gown'; if (G.mode === 'take' && (SOCIAL.starter(c, id) || !(G.inv && SOCIAL.invHas(G.inv, c, id)))) s += ' gno'; return s; }, // admin gift picks (+ what they already own)
   renderCustom() {
     const b = $('c-body'); this.tokens();
     document.querySelectorAll('#custom .tab').forEach(t => t.classList.toggle('on', t.dataset.tab === this.cTab));
@@ -7761,7 +7787,7 @@ const SOCIAL = {
       try { await m.connect(9000); } catch (e) { setTimeout(go, 25000 + Math.random() * 15000); return; }
       m.onclose = () => { L.ok = false; L.m = null; this.dirty = true; setTimeout(go, 4000 + Math.random() * 4000); };
       L.m = m; L.ok = true; this.dirty = true;
-      m.sub(DIR_PFX + 'u/+'); m.sub(DIR_PFX + 'q/' + me + '/+');
+      m.sub(DIR_PFX + 'u/+'); m.sub(DIR_PFX + 'q/' + me + '/+'); m.sub(DIR_PFX + 'r/' + me + '/a'); RIDE.subs(L);
       this.sentKey = ''; this.publish(true); this.flushQ(L);
     };
     go();
@@ -7791,14 +7817,15 @@ const SOCIAL = {
     if (rest.startsWith('u/')) {
       const fc = rest.slice(2); if (fc === me || !/^[A-Z0-9]{6}$/.test(fc)) return;
       if (!msg || msg.st === 'off') { // dropped off (the server's will has t = 0) or said goodbye
-        const u = this.users.get(fc); if (!u) return;
+        const u = this.users.get(fc); if (!u) { if (msg && msg.fc === fc) { this.users.set(fc, { fc, n: cleanName(msg.n, 14) || 'Rider', st: 'off', lob: null, t: +msg.t || 0, rx: Date.now(), live: false }); this.dirty = true; } return; }
         const stamp = msg ? +msg.t || 0 : 0;
         if (stamp ? stamp >= u.t : Date.now() - u.rx > 30000) { u.st = 'off'; this.dirty = true; } // a will only counts if no other server heard from them lately
         return;
       }
       if (msg.fc !== fc || typeof msg.t !== 'number') return;
       this.take(fc, msg);
-    } else if (rest.startsWith('q/' + me + '/')) { if (msg) { this.gotQ(msg); for (const L of this.links) if (L.ok) L.m.pub(tp, null, true); } } // read it, then clear it
+    } else if (rest.startsWith('r/')) RIDE.msg(rest, msg);
+    else if (rest.startsWith('q/' + me + '/')) { if (msg) { this.gotQ(msg); for (const L of this.links) if (L.ok) L.m.pub(tp, null, true); } } // read it, then clear it
   },
   take(fc, u, live) {
     const old = this.users.get(fc); if (old && !live && old.st !== 'off' && u.t < old.t) return; // a staler copy from another server
@@ -7820,6 +7847,7 @@ const SOCIAL = {
     } else if (q.k === 'rm' && age < 14 * 864e5) { if (this.isFriend(q.fc)) { SAVE.friends = this.friends().filter(f => f.fc !== q.fc); storeSave(); this.dirty = true; this.popKey = ''; }
     } else if (q.k === 'ref' && age < 30 * 864e5) { this.gotRef(q);
     } else if (q.k === 'gift' && age < 14 * 864e5) { this.gotGift(q);
+    } else if ((q.k === 'iq' || q.k === 'iv' || q.k === 'take') && age < 14 * 864e5) { this.adminQ(q, age);
     } else if (q.k === 'inv' && age < 180000 && typeof q.c === 'string') this.showInvite({ fc: q.fc, n: nm, c: netCleanCode(q.c), m: cleanName(q.m, 20) });
   },
   // ---------- outgoing ----------
@@ -7911,7 +7939,8 @@ const SOCIAL = {
   render(force) {
     if ($('mp').classList.contains('hidden')) return;
     $('sx-code').textContent = this.myFc(); $('mp-fc').textContent = this.myFc();
-    for (const t of ['lob', 'fr']) { $('sx-t-' + t).classList.toggle('on', this.tab === t); $('sx-' + t).classList.toggle('hidden', this.tab !== t); }
+    const adm = this.isAdminHere(); $('sx-t-all').classList.toggle('hidden', !adm); if (!adm && this.tab === 'all') this.tab = 'fr';
+    for (const t of ['lob', 'fr', 'all']) { $('sx-t-' + t).classList.toggle('on', this.tab === t); $('sx-' + t).classList.toggle('hidden', this.tab !== t); }
     const fr = this.friends(), st = fr.map(f => [f, this.status(f.fc)]), on = st.filter(x => x[1].k !== 'off').length;
     $('sx-frn').textContent = (this.fin().length ? '🔔' + this.fin().length + ' ' : '') + (fr.length ? on + '/' + fr.length : '');
     const ok = this.online(), nL = this.links.filter(L => L.ok).length;
@@ -7922,12 +7951,13 @@ const SOCIAL = {
       html = L.map(u => { const l = u.lob, full = l.cap && l.np >= l.cap;
         return `<div class="sxrow"><i class="dot lobby"></i><div><b>${esc2(l.hn || u.n)}'s lobby</b><small>${esc2(l.m || '')} · ${l.np || 1}${l.cap ? '/' + l.cap : ''} riders</small></div>${full ? '<span class="sxfull">Full</span>' : `<button class="sbtn sm y" data-sjoin="${esc2(l.c)}">Join</button>`}</div>`; }).join('')
         || `<p class="sxempty">${ok ? 'No public lobbies right now. Host a game and set it to <b>Public</b> to put yours here.' : 'Looking for lobbies…'}</p>`;
-    } else {
+    } else if (this.tab === 'all') html = this.allHTML();
+    else {
       html = this.friendsHTML();
     }
     const key = this.tab + html + net;
     if (!force && key === this.viewKey) return; this.viewKey = key;
-    $(this.tab === 'lob' ? 'sx-lobl' : 'sx-frl').innerHTML = html; $('sx-net').textContent = net; $('sx-net').classList.toggle('off', !ok);
+    $(this.tab === 'lob' ? 'sx-lobl' : this.tab === 'all' ? 'sx-alll' : 'sx-frl').innerHTML = html; $('sx-net').textContent = net; $('sx-net').classList.toggle('off', !ok);
   },
   friendsHTML() {
     const order = { lobby: 0, game: 1, on: 2, away: 3, off: 4 }, st = this.friends().map(f => [f, this.status(f.fc)]);
@@ -7944,8 +7974,10 @@ const SOCIAL = {
   renderPop() {
     const n = this.onlineCount(), rq = this.fin().length, bd = $('m-frn'); bd.textContent = rq || n; bd.classList.toggle('hidden', !n && !rq); bd.classList.toggle('rq', !!rq);
     if ($('fp').classList.contains('hidden')) return;
-    const ok = this.online(), fr = this.friends(), html = this.friendsHTML(), net = ok ? '● Live' : '○ Connecting to the friends servers…';
-    const key = html + net + fr.length; if (key === this.popKey) return; this.popKey = key;
+    const adm = this.isAdminHere(); if (!adm) this.ownTab = 'fr'; const all = this.ownTab === 'all';
+    $('fp-tabs').classList.toggle('hidden', !adm); $('fp-t-fr').classList.toggle('on', !all); $('fp-t-all').classList.toggle('on', all); $('fp').classList.toggle('allv', all);
+    const ok = this.online(), fr = this.friends(), html = all ? this.allHTML() : this.friendsHTML(), net = ok ? '● Live' : '○ Connecting to the friends servers…';
+    const key = (all ? 'A' : 'F') + html + net + fr.length; if (key === this.popKey) return; this.popKey = key;
     $('fp-code').textContent = this.myFc(); $('fp-list').innerHTML = html; $('fp-n').textContent = fr.length ? n + '/' + fr.length + ' online' : '';
     $('fp-net').textContent = net; $('fp-net').classList.toggle('off', !ok);
   },
@@ -7959,6 +7991,7 @@ const SOCIAL = {
     if (b.dataset.fdec) { AUD.click(); this.decline(b.dataset.fdec); return; }
     if (b.dataset.fcan) { AUD.click(); this.cancelReq(b.dataset.fcan); return; }
     if (b.dataset.gift) { AUD.click(); this.openGift(b.dataset.gift, b.dataset.n); return; }
+    if (b.dataset.ride) { AUD.click(); RIDE.start(b.dataset.ride, b.dataset.n); return; }
     if (b.dataset.sjoin) { AUD.click(); this.join(b.dataset.sjoin); }
     else if (b.dataset.sdel) { const fc = b.dataset.sdel, f = this.friends().find(x => x.fc === fc); UI.confirm('Remove friend?', 'Take ' + ((f && f.n) || fc) + ' off your friends list?', () => this.removeFriend(fc)); }
   },
@@ -7997,11 +8030,16 @@ const SOCIAL = {
   bindUI() {
     $('sx-t-lob').onclick = () => { AUD.click(); this.tab = 'lob'; this.render(true); };
     $('sx-t-fr').onclick = () => { AUD.click(); this.tab = 'fr'; this.render(true); };
+    $('sx-t-all').onclick = () => { AUD.click(); this.tab = 'all'; this.render(true); };
+    $('fp-t-fr').onclick = () => { AUD.click(); this.ownTab = 'fr'; this.popKey = ''; this.renderPop(); };
+    $('fp-t-all').onclick = () => { AUD.click(); this.ownTab = 'all'; this.popKey = ''; this.renderPop(); };
+    for (const id of ['fp-q', 'sx-q']) $(id).addEventListener('input', e => { this.allQ = String(e.target.value || '').slice(0, 20); if (id === 'fp-q') $('sx-q').value = this.allQ; else $('fp-q').value = this.allQ; this.popKey = ''; this.viewKey = ''; this.renderPop(); this.render(true); });
+    for (const id of ['fp-q', 'sx-q']) $(id).addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') e.target.blur(); });
     $('sx-ref').onclick = () => { AUD.click(); this.refresh(); };
     $('sx-copy').onclick = () => { const c = this.myFc(); try { navigator.clipboard.writeText(c); UI.toast('Friend code copied: ' + c); } catch (e) { UI.toast('Your friend code: ' + c); } };
     const add = () => { if (this.addFriend($('sx-add').value)) { $('sx-add').value = ''; this.render(true); } try { $('sx-add').blur(); } catch (e) { } };
     $('sx-addb').onclick = add; $('sx-add').addEventListener('keydown', e => { if (e.key === 'Enter') add(); });
-    for (const id of ['sx-lobl', 'sx-frl']) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b) this.click(b); });
+    for (const id of ['sx-lobl', 'sx-frl', 'sx-alll']) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b) this.click(b); });
     $('rs-add').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.addf) { this.addFriend(b.dataset.addf, b.dataset.n); this.resultsAdds(); } });
     $('m-fr').onclick = () => { AUD.click(); this.openPop(); };
     $('fp-x').onclick = () => { AUD.click(); this.closePop(); };
@@ -8013,7 +8051,8 @@ const SOCIAL = {
     $('cg-tok').addEventListener('input', () => { const v = $('cg-tok').value.replace(/[^0-9]/g, '').slice(0, 13); $('cg-tok').value = v ? Number(v).toLocaleString('en-US') : ''; this.giftUI(); });
     $('cg-tok').addEventListener('keydown', e => { if (e.key === 'Enter') $('cg-tok').blur(); });
     $('gg-x').onclick = () => { AUD.click(); $('gotgift').classList.add('hidden'); };
-    $('cg-send').onclick = () => { AUD.click(); this.sendGift(); };
+    $('cg-send').onclick = () => { AUD.click(); if (UI.giftTo && UI.giftTo.mode === 'take') this.sendTake(); else this.sendGift(); };
+    $('cg-mode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { AUD.click(); this.setGiftMode(b.dataset.m); } });
     $('cg-x').onclick = () => { AUD.click(); this.closeGift(); };
     $('sx-inv-y').onclick = () => { AUD.click(); if (this.inv) this.join(this.inv.c); };
     $('sx-inv-n').onclick = () => { AUD.click(); this.hideInvite(); };
@@ -8046,13 +8085,13 @@ Object.assign(SOCIAL, {
       return;
     }
     this.closePop(); const from = !$('lobby').classList.contains('hidden') ? 'lobby' : 'menu';
-    UI.giftTo = { fc, n: cleanName(n, 14) || fc, sel: new Set(), from, st: game.state };
+    UI.giftTo = { fc, n: cleanName(n, 14) || fc, sel: new Set(), from, st: game.state, mode: 'gift', inv: this.invCache.get(fc) || null, asked: Date.now() }; $('custom').classList.remove('taking'); this.invReq(fc);
     goCustom(); $('custom').classList.add('gifting'); $('c-gift').classList.remove('hidden'); $('cg-who').textContent = UI.giftTo.n; $('cg-tok').value = '';
     $('cg-msg').value = ''; UI.renderCustom(); this.giftUI();
   },
   closeGift() {
     const g = UI.giftTo; if (!g) return; UI.giftTo = null;
-    $('custom').classList.remove('gifting'); $('c-gift').classList.add('hidden');
+    $('custom').classList.remove('gifting', 'taking'); $('c-gift').classList.add('hidden');
     if (g.from === 'lobby' && DUEL.on) { game.player.setBike(SAVE.bike); game.rider.setGear(equippedGear()); game.state = g.st; UI.only(['lobby']); DUEL.renderLobby(); }
     else leaveCustom();
   },
@@ -8061,10 +8100,15 @@ Object.assign(SOCIAL, {
     const g = UI.giftTo; if (!g) return;
     const c = { b: 0, g: 0, d: 0, p: 0 }; for (const k of g.sel) c[k[0]]++;
     const a = this.giftTokens(), parts = [a ? fmt(a) + ' tokens' : '', c.b ? c.b + ' bike' + (c.b > 1 ? 's' : '') : '', c.g ? c.g + ' gear' : '', c.d ? c.d + ' drink' + (c.d > 1 ? 's' : '') : '', c.p ? c.p + ' power' + (c.p > 1 ? 's' : '') : ''].filter(Boolean);
-    $('cg-sum').textContent = parts.length ? parts.join(' · ') : 'Tap items on any tab to pick them';
-    $('cg-send').disabled = !parts.length;
+    const take = g.mode === 'take', inv = g.inv;
+    for (const b of $('cg-mode').children) b.classList.toggle('on', b.dataset.m === (g.mode || 'gift'));
+    $('cg-sum').textContent = parts.length ? (take ? 'Taking: ' : '') + parts.join(' · ') : take ? 'Tap things they own (marked HAS IT) to take them' : 'Tap items on any tab to pick them';
+    $('cg-send').disabled = !parts.length; $('cg-send').innerHTML = take ? 'Take away <span class="arr">✋</span>' : 'Gift <span class="arr">🎁</span>';
+    $('cg-tokl').firstChild.textContent = take ? 'Tokens to take' : 'Tokens';
+    const so = this.status(g.fc).k !== 'off';
+    $('cg-inv').innerHTML = inv ? `They have <b>${inv.tk >= 1e14 ? '∞' : fmt(inv.tk)}</b> tokens · ${inv.bk.length} bikes · ${inv.gr.length} gear · ${inv.dr.length} drinks · ${inv.pw.length} powers` : so || Date.now() - g.asked < 6000 ? 'Checking what they own…' : 'They\'re offline, so you can\'t see what they own right now. Gifts and take-aways still go through when they come back.';
   },
-  giftPick(k) { const S = UI.giftTo.sel; if (S.has(k)) S.delete(k); else S.add(k); this.giftUI(); },
+  giftPick(k) { const G = UI.giftTo, S = G.sel; if (G.mode === 'take' && !S.has(k) && (this.starter(k[0], k.slice(2)) || (G.inv && !this.invHas(G.inv, k[0], k.slice(2))))) { UI.toast(this.starter(k[0], k.slice(2)) ? 'That\'s starter stuff, everyone keeps it' : 'They don\'t have that'); return; } if (S.has(k)) S.delete(k); else S.add(k); this.giftUI(); },
   giftBody(g) { return { id: g.id, to: g.to, a: g.a, bk: g.bk, gr: g.gr, dr: g.dr, pw: g.pw, m: typeof g.m === 'string' ? g.m.slice(0, 140) : '', t: g.t }; }, // fixed field order: what gets signed
   async sendGift() {
     const G = UI.giftTo; if (!G || !this.canGift()) return;
@@ -9377,7 +9421,7 @@ Object.assign(SOCIAL, {
       if (!this.isFriend(ref) && !this.pending(ref)) setTimeout(() => { this.fout().push({ fc: ref, n: '', t: Date.now() }); storeSave(); this.send(ref, 'req', null, 14 * 864e5); }, 2500);
     }
     if (join.length === 5) setTimeout(() => { if (game.state === 'menu' && !DUEL.on) { UI.toast('Joining your friend\'s lobby…'); this.join(join); } }, 1800);
-    else if (fresh && ref.length === 6) setTimeout(() => UI.info('👋 Welcome to Wheelie City', `A friend invited you, so here's <b>+${fmt(REF_WELCOME)} tokens</b> to start 🎁<br><br>Hold <b>GAS</b>, pop a <b>WHEELIE</b> and weave through traffic. Play 3 runs (one with 20,000+ points) and your friend gets a reward for bringing you. Then share your own link from <b>📣 Invite</b> to earn more.`), 1500);
+    else if (fresh && ref.length === 6) setTimeout(() => UI.infoH('👋 Welcome to Wheelie City', `A friend invited you, so here's <b>+${fmt(REF_WELCOME)} tokens</b> to start 🎁<br><br>Hold <b>GAS</b>, pop a <b>WHEELIE</b> and weave through traffic. Play 3 runs (one with 20,000+ points) and your friend gets a reward for bringing you. Then share your own link from <b>📣 Invite</b> to earn more.`), 1500);
   },
   refTick() { // the new player's side: tell the referrer once they've really played
     this.refPay();
@@ -9400,7 +9444,7 @@ Object.assign(SOCIAL, {
       R.push({ fc: p.fc, n: p.n, t: Date.now(), paid: true });
       const bonus = REF_BONUS[R.length] || 0, tk = REF_REWARD + bonus;
       SAVE.tokens += tk; SAVE.refEarned = (SAVE.refEarned || 0) + tk; storeSave(); UI.tokens(); AUD.chime(true);
-      UI.info('🎉 ' + p.n + ' joined from your link!', `+${fmt(REF_REWARD)} tokens${bonus ? ` and a <b>${fmt(bonus)}</b> bonus for bringing ${R.length} riders` : ''}. Riders you've brought: <b>${R.length}</b>.`);
+      UI.infoH('🎉 ' + p.n + ' joined from your link!', `+${fmt(REF_REWARD)} tokens${bonus ? ` and a <b>${fmt(bonus)}</b> bonus for bringing ${R.length} riders` : ''}. Riders you've brought: <b>${R.length}</b>.`);
       if (!this.isFriend(p.fc) && !this.fin().some(f => f.fc === p.fc)) { this.fin().push({ fc: p.fc, n: p.n, t: Date.now() }); storeSave(); }
       this.renderShare(); return; // one at a time
     }
@@ -9423,6 +9467,291 @@ Object.assign(SOCIAL, {
     this.readLink();
   },
 });
+
+// ---- 97r_admin.js ----
+// ================= ADMIN TOOLS: ALL PLAYERS, SEE WHAT THEY OWN, TAKE THINGS BACK, RIDE ALONG =================
+// Everything here needs the admin code (the signing key). Requests to other players carry a signature from the admin
+// key, and every game checks it against the public key before it answers, shows anything, or removes anything.
+// So a normal player can't see the list, read someone's stuff, take things away, or ride along with anyone.
+const STARTER = { bk: ['bmx'], gr: ['h_cap', 't_white', 'p_jeans', 's_white', 'g_black', 'c_none'], dr: ['d_light'], pw: [] };
+const gearCat = id => { for (const c in GEAR) if (GEAR[c].some(it => it.id === id)) return c; return null; };
+
+Object.assign(SOCIAL, {
+  ownTab: 'fr', allQ: '', invCache: new Map(), seenSave: 0,
+  // ---------- the All Players list ----------
+  allSeen() { if (!SAVE.allSeen || typeof SAVE.allSeen !== 'object') SAVE.allSeen = {}; return SAVE.allSeen; },
+  noteAll() { // the admin's device remembers every rider it has ever seen in the directory (servers can forget old ones)
+    if (!this.isAdminHere()) return;
+    const A = this.allSeen(); let ch = false;
+    for (const u of this.users.values()) { const o = A[u.fc]; if (!o || o.n !== u.n || (u.t && u.t > (o.t || 0) + 60000)) { A[u.fc] = { n: u.n, t: Math.max(u.t || 0, (o && o.t) || 0) }; ch = true; } }
+    const keys = Object.keys(A); if (keys.length > 3000) { keys.sort((a, b) => (A[a].t || 0) - (A[b].t || 0)); for (const k of keys.slice(0, keys.length - 3000)) delete A[k]; ch = true; }
+    if (ch && Date.now() - this.seenSave > 20000) { this.seenSave = Date.now(); storeSave(); }
+  },
+  allList() {
+    const A = this.allSeen(), out = [], me = this.myFc(), q = this.allQ.trim().toLowerCase();
+    const ids = new Set([...Object.keys(A), ...this.users.keys()]); ids.delete(me);
+    for (const fc of ids) {
+      const u = this.users.get(fc), n = (u && u.n) || (A[fc] && A[fc].n) || 'Rider';
+      if (q && !n.toLowerCase().includes(q) && !fc.toLowerCase().includes(q)) continue;
+      let s = this.status(fc); if (!u && A[fc] && A[fc].t) s = { k: 'off', txt: 'Offline · seen ' + this.ago(A[fc].t) };
+      out.push({ fc, n, s, t: (u && u.t) || (A[fc] && A[fc].t) || 0 });
+    }
+    const order = { lobby: 0, game: 1, on: 2, away: 3, off: 4 };
+    return out.sort((a, b) => order[a.s.k] - order[b.s.k] || b.t - a.t);
+  },
+  allHTML() {
+    const L = this.allList(), on = L.filter(x => x.s.k !== 'off').length;
+    const rows = L.slice(0, 200).map(({ fc, n, s }) => {
+      const ride = (s.k === 'on' || s.k === 'away') && !this.room ? `<button class="sbtn sm y" data-ride="${esc2(fc)}" data-n="${esc2(n)}">Ride</button>` : s.join ? `<button class="sbtn sm y" data-sjoin="${esc2(s.join)}">Join</button>` : s.why ? `<span class="sxfull">${esc2(s.why)}</span>` : '';
+      return `<div class="sxrow"><i class="dot ${s.k}"></i><div><b>${esc2(n)} <em class="fcx">${esc2(fc)}</em></b><small>${esc2(s.txt)}</small></div>${ride}${this.giftBtn(fc, n)}</div>`;
+    }).join('');
+    return `<p class="allhd">👑 <b>${L.length}</b> players${this.allQ ? ' found' : ''} · <b>${on}</b> online now${L.length > 200 ? ' · showing 200' : ''}</p>` + (rows || `<p class="sxempty">${this.allQ ? 'Nobody matches that.' : 'Nobody yet. Players show up here as soon as they open the game.'}</p>`);
+  },
+  // ---------- asking a player what they own ----------
+  async invReq(fc) {
+    const ts = Date.now(), s = await this.signStr('wc-inv:' + fc + ':' + ts);
+    if (s) this.send(fc, 'iq', { s, ts }, 120000);
+  },
+  myInv() {
+    const own = Object.keys(SAVE.bikes).filter(id => SAVE.bikes[id] && SAVE.bikes[id].owned);
+    return { tk: Math.min(1e15, Math.floor(SAVE.tokens || 0)), bk: own.slice(0, 200), gr: SAVE.gear.owned.slice(0, 300), dr: SAVE.brew.owned.slice(0, 200), pw: SAVE.powers.owned.slice(0, 200) };
+  },
+  cleanInv(v) {
+    const L = (x, ok) => (Array.isArray(x) ? x : []).slice(0, 300).filter(id => typeof id === 'string' && ok(id));
+    return { tk: Math.max(0, Math.min(1e15, Math.floor(+v.tk || 0))), bk: L(v.bk, id => BIKES.some(b => b.id === id)), gr: L(v.gr, id => !!gearCat(id)), dr: L(v.dr, id => DRINKS.some(d => d.id === id)), pw: L(v.pw, id => POWER_LIST.some(d => d.id === id)), at: Date.now() };
+  },
+  async adminQ(q, age) {
+    const me = this.myFc();
+    if (q.k === 'iq' && age < 600000) { // the admin wants to see what I own: answer only if it's really signed by them
+      if (await this.verifyStr('wc-inv:' + me + ':' + q.ts, q.s)) this.send(q.fc, 'iv', { inv: this.myInv() }, 120000);
+    } else if (q.k === 'iv' && this.isAdminHere() && q.inv && typeof q.inv === 'object') {
+      const inv = this.cleanInv(q.inv); this.invCache.set(q.fc, inv);
+      if (UI.giftTo && UI.giftTo.fc === q.fc) { UI.giftTo.inv = inv; this.giftUI(); UI.renderCustom(); }
+    } else if (q.k === 'take' && age < 14 * 864e5) this.gotTake(q);
+  },
+  invHas(inv, c, id) { const k = { b: 'bk', g: 'gr', d: 'dr', p: 'pw' }[c]; return !!(inv && inv[k] && inv[k].includes(id)); },
+  starter(c, id) { const k = { b: 'bk', g: 'gr', d: 'dr', p: 'pw' }[c]; return STARTER[k].includes(id); },
+  // ---------- gift menu: Gift / Take away ----------
+  setGiftMode(m) {
+    const g = UI.giftTo; if (!g || g.mode === m) return; g.mode = m; g.sel = new Set(); $('cg-tok').value = '';
+    $('custom').classList.toggle('taking', m === 'take'); this.giftUI(); UI.renderCustom();
+  },
+  takeBody(g) { return { x: 'take', id: g.id, to: g.to, a: g.a, bk: g.bk, gr: g.gr, dr: g.dr, pw: g.pw, t: g.t }; }, // fixed field order: what gets signed
+  sendTake() {
+    const G = UI.giftTo; if (!G || !this.canGift()) return;
+    const pick = c => [...G.sel].filter(k => k[0] === c).map(k => k.slice(2)).filter(id => !this.starter(c, id));
+    const a = this.giftTokens(), body = this.takeBody({ id: 't' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36), to: G.fc, a, bk: pick('b'), gr: pick('g'), dr: pick('d'), pw: pick('p'), t: Date.now() });
+    const n = body.bk.length + body.gr.length + body.dr.length + body.pw.length; if (!a && !n) return;
+    const what = [a ? fmt(a) + ' tokens' : '', n ? n + ' item' + (n > 1 ? 's' : '') : ''].filter(Boolean).join(' and ');
+    UI.confirm('Take away from ' + G.n + '?', 'This removes ' + what + ' from their game. Anything they have equipped goes back to the starter stuff.', async () => {
+      const s = await this.signStr(JSON.stringify(body)); if (!s) { UI.toast('Couldn\'t sign that. Re-enter your admin code in Extras → Codes'); return; }
+      this.send(G.fc, 'take', { g: body, s }, 14 * 864e5);
+      const inv = G.inv; if (inv) { inv.tk = Math.max(0, inv.tk - a); for (const k of ['bk', 'gr', 'dr', 'pw']) inv[k] = inv[k].filter(id => !body[k].includes(id)); }
+      UI.toast('✋ Took ' + what + ' from ' + G.n + (this.online() ? '' : '. It\'ll go through when you\'re connected')); AUD.click();
+      G.sel = new Set(); $('cg-tok').value = ''; this.giftUI(); UI.renderCustom(); setTimeout(() => { if (UI.giftTo === G) this.invReq(G.fc); }, 4000);
+    });
+  },
+  async gotTake(q) {
+    try {
+      const g = q.g; if (!g || g.to !== this.myFc() || typeof q.s !== 'string') return;
+      const got = SAVE.giftsGot || (SAVE.giftsGot = []); if (got.includes(g.id)) return;
+      if (!await this.verifyStr(JSON.stringify(this.takeBody(g)), q.s) || got.includes(g.id)) return;
+      got.push(g.id); if (got.length > 80) got.splice(0, got.length - 80);
+      const L = x => (Array.isArray(x) ? x : []).filter(id => typeof id === 'string').slice(0, 300);
+      const a = Math.max(0, Math.min(1e15, Math.floor(+g.a || 0))), lost = [];
+      if (a) { const was = SAVE.tokens; SAVE.tokens = Math.max(0, SAVE.tokens - a); if (was > SAVE.tokens) lost.push(fmt(was - SAVE.tokens) + ' tokens'); }
+      for (const id of L(g.bk)) if (!STARTER.bk.includes(id) && SAVE.bikes[id] && SAVE.bikes[id].owned) {
+        delete SAVE.bikes[id]; delete SAVE.secret[id]; lost.push(bikeDef(id).name); if (SAVE.bike === id) SAVE.bike = 'bmx';
+      }
+      const E = defaultSave().gear.eq;
+      for (const id of L(g.gr)) if (!STARTER.gr.includes(id) && SAVE.gear.owned.includes(id)) {
+        SAVE.gear.owned = SAVE.gear.owned.filter(x => x !== id); const c = gearCat(id); lost.push(c ? gearItem(c, id).name : id);
+        for (const k in SAVE.gear.eq) if (SAVE.gear.eq[k] === id) SAVE.gear.eq[k] = E[k];
+      }
+      for (const id of L(g.dr)) if (!STARTER.dr.includes(id) && SAVE.brew.owned.includes(id)) { SAVE.brew.owned = SAVE.brew.owned.filter(x => x !== id); if (SAVE.brew.eq === id) SAVE.brew.eq = null; lost.push(drinkDef(id).name); }
+      for (const id of L(g.pw)) if (SAVE.powers.owned.includes(id)) { SAVE.powers.owned = SAVE.powers.owned.filter(x => x !== id); if (SAVE.powers.eq === id) SAVE.powers.eq = null; lost.push(powerDef(id).name); }
+      storeSave(); UI.tokens();
+      if (game.state === 'menu' || game.state === 'custom') { game.player.setBike(SAVE.bike); game.rider.setGear(equippedGear()); if (game.state === 'custom') UI.renderCustom(); else UI.menuInfo(); }
+      if (lost.length) UI.info('👑 The admin took some things back', lost.slice(0, 12).join(', ') + (lost.length > 12 ? ' and ' + (lost.length - 12) + ' more' : '') + '.');
+    } catch (e) { }
+  },
+});
+
+// ================= RIDE ALONG =================
+// The admin can drop into anyone's solo run. Both games stream their rider to each other over the directory servers,
+// the other player sees the admin's bike (with name tag and chat bubbles), and the admin sees them plus their traffic.
+// Locked: the admin sits a little ahead of them at their speed (gas does nothing). Free: the admin rides normally.
+const RIDE_LEAD = 10;
+const RIDE = {
+  on: false, tfc: '', tn: '', lock: true, sid: '', ap: null, zOff: 0, seq: 0, txT: 0, last: null, lastRx: 0, lastQ: 0, ghost: null, say: null, sayN: 0, theirSay: null, theirSayI: 0, waitT: 0,
+  host: null, // on the other end: { fc, n, sid, ok, card, rx, q, ghost }
+  verified: new Map(),
+  adminOn() { return this.on; },
+  locked() { return this.on && this.lock; },
+  immortal() { return this.on; }, // the admin can't crash while riding along
+  links() { return SOCIAL.links.filter(L => L.ok && L.m); },
+  pub(tp, obj) { for (const L of this.links()) L.m.pub(DIR_PFX + tp, obj, false); },
+  subs(L) { if (this.on && this.tfc) L.m.sub(DIR_PFX + 'r/' + this.tfc + '/t'); },
+  // ---------- admin side ----------
+  async start(fc, n) {
+    if (!SOCIAL.canGift()) { SOCIAL.openGift(fc, n); return; } // asks for the code first
+    if (SOCIAL.room || !SOCIAL.links.length) { UI.toast('Riding along works on the website version of the game'); return; }
+    if (!this.links().length) { UI.toast('Not connected to the servers yet. Try again in a sec'); return; }
+    this.stop(true);
+    const sid = Math.random().toString(36).slice(2, 10), ap = await SOCIAL.signStr('wc-ride:' + fc + ':' + SOCIAL.myFc() + ':' + sid);
+    if (!ap) { UI.toast('Couldn\'t sign that. Re-enter your admin code in Extras → Codes'); return; }
+    SOCIAL.closePop(); if (DUEL.on) DUEL.cleanup(); if (!$('mp').classList.contains('hidden')) UI.only([]);
+    if (game.state !== 'menu') goMenu(); startRun(); if (game.state !== 'play') return; // (first-time help screen)
+    Object.assign(this, { on: true, tfc: fc, tn: cleanName(n, 14) || fc, lock: true, sid, ap, zOff: 0, seq: 0, last: null, lastRx: 0, lastQ: 0, say: null, theirSay: null, theirSayI: 0, waitT: performance.now(), snapped: false });
+    const W = game.world; COP.reset(); W.noPolice = true; W.remote = true; W.clearRemote();
+    for (let i = W.cars.length - 1; i >= 0; i--) { W.scene.remove(W.cars[i].node); W.cars.splice(i, 1); }
+    for (const L of this.links()) this.subs(L);
+    if (!this.ghost) this.ghost = new Ghost(game.R, game.scene); this.ghost.setVisible(false);
+    this.bar(); UI.toast('👑 Joining ' + this.tn + '…'); this.send(true);
+  },
+  stop(quiet) {
+    if (!this.on) return;
+    this.pub('r/' + this.tfc + '/a', { fc: SOCIAL.myFc(), sid: this.sid, ap: this.ap, bye: 1 });
+    this.on = false; if (this.ghost) this.ghost.setVisible(false);
+    const W = game.world; W.remote = false; W.clearRemote(); W.noPolice = false;
+    this.chatOpen(false); this.bar(); if (!quiet) UI.toast('Left ' + this.tn + '\'s ride');
+  },
+  setLock(v) { this.lock = v; this.snapped = false; this.bar(); game.popup(v ? 'LOCKED AHEAD OF ' + this.tn.toUpperCase() : 'FREE RIDE', 'nm'); this.send(true); },
+  gotTarget(m) {
+    if (!this.on || m.fc !== this.tfc || typeof m.q !== 'number' || m.q <= this.lastQ) return;
+    this.lastQ = m.q; this.last = m; this.lastRx = performance.now();
+    if (m.say && typeof m.say.m === 'string' && m.say.i !== this.theirSayI) { this.theirSayI = m.say.i; this.theirSay = { m: m.say.m.slice(0, 80), t: performance.now() }; }
+    if (this.ghost) this.ghost.setLook(m);
+    if (Array.isArray(m.cars)) game.world.applyRemoteCars(m.cars, this.zOff, 0.06);
+  },
+  // ---------- both sides: my rider as a card ----------
+  card(extra) {
+    const P = game.player, e = SAVE.gear.eq, c = Object.assign({ fc: SOCIAL.myFc(), n: DUEL.name(), q: ++this.seq, b: SAVE.bike, pt: (SAVE.bikes[SAVE.bike] && SAVE.bikes[SAVE.bike].paint) || 0, g: [e.helmet, e.top, e.pants, e.shoes, e.gloves, e.skin, e.chain || 'c_none'], lk: DUEL.lookCard(), st: game.state }, extra || {});
+    c.al = P.alive && (game.state === 'play' || game.state === 'paused') && P.bike ? 1 : 0;
+    if (c.al) {
+      c.p = [r2(P.x), r2(P.z + this.zOff), r3(P.yaw), r3(P.pitch), r3(P.lean), r3(P.steerVis), r2(game.state === 'paused' ? 0 : P.speed), r2(P.vx)];
+      const J = game.rider.J, j = []; for (const n of JOINT_ORDER) { const l = m4pt(P.Minv, J[n]); j.push(r3(l[0]), r3(l[1]), r3(l[2])); } c.j = j;
+    } else if (game.state === 'crashed' && game.ragIdx && game.verlet.P.length) {
+      const V = game.verlet, rag = [];
+      for (const n of JOINT_ORDER) { const q = V.P[game.ragIdx[n]].p; rag.push(r2(q[0]), r2(q[1]), r2(q[2] + this.zOff)); }
+      for (let i = 0; i < 8; i++) { const q = V.P[game.bikeIdx[i]].p; rag.push(r2(q[0]), r2(q[1]), r2(q[2] + this.zOff)); }
+      c.rag = rag;
+    }
+    const s = this.say; if (s && performance.now() - s.t < 7000) c.say = { i: s.i, m: s.m };
+    return c;
+  },
+  send(force) {
+    const now = performance.now(); if (!force && now - this.txT < 100) return; this.txT = now;
+    if (this.on) this.pub('r/' + this.tfc + '/a', this.card({ sid: this.sid, ap: this.ap, lock: this.lock ? 1 : 0 }));
+    else if (this.host && this.host.ok) { const c = this.card(); if (c.al && this.seq % 2 === 0) c.cars = game.world.carRows(game.player.z - 150, game.player.z + 600, this.zOff, 20); this.pub('r/' + SOCIAL.myFc() + '/t', c); }
+  },
+  // ---------- the other player's side ----------
+  msg(rest, m) {
+    if (!m || typeof m !== 'object') return;
+    const me = SOCIAL.myFc();
+    if (rest === 'r/' + me + '/a') this.gotAdmin(m);
+    else if (this.on && rest === 'r/' + this.tfc + '/t') this.gotTarget(m);
+  },
+  gotAdmin(m) {
+    if (typeof m.fc !== 'string' || typeof m.sid !== 'string' || typeof m.ap !== 'string' || m.fc === SOCIAL.myFc()) return;
+    const key = m.fc + ':' + m.sid;
+    if (!this.verified.has(key)) { this.verified.set(key, 'wait'); SOCIAL.verifyStr('wc-ride:' + SOCIAL.myFc() + ':' + m.fc + ':' + m.sid, m.ap).then(ok => this.verified.set(key, ok ? 'ok' : 'no')); return; }
+    if (this.verified.get(key) !== 'ok') return; // not signed by the admin key: ignore it
+    const H = this.host;
+    if (m.bye) { if (H && H.sid === m.sid) this.hostGone(true); return; }
+    if (DUEL.on) return; // in an online game: not now
+    if (!H || H.sid !== m.sid) {
+      if (H) this.hostGone(false);
+      this.host = { fc: m.fc, n: cleanName(m.n, 14) || 'The admin', sid: m.sid, ok: true, card: null, rx: 0, q: 0, ghost: this.host && this.host.ghost || new Ghost(game.R, game.scene), sayI: 0, say: null };
+      this.zOff = 0; UI.toast('👑 ' + this.host.n + ' (admin) is riding with you'); AUD.chime(true); this.bar();
+    }
+    const h = this.host; if (typeof m.q !== 'number' || m.q <= h.q) return;
+    h.q = m.q; h.card = m; h.rx = performance.now(); h.ghost.setLook(m);
+    if (m.say && typeof m.say.m === 'string' && m.say.i !== h.sayI) { h.sayI = m.say.i; h.say = { m: m.say.m.slice(0, 80), t: performance.now() }; AUD.click(); }
+  },
+  hostGone(said) { const h = this.host; if (!h) return; h.ghost.setVisible(false); this.host = null; this.chatOpen(false); this.bar(); UI.toast('👑 ' + h.n + (said ? ' left your ride' : ' lost connection')); },
+  // ---------- every frame ----------
+  tick(real, now) {
+    const P = game.player;
+    if (this.on) {
+      if (game.state === 'menu' || DUEL.on) { this.stop(); return; }
+      const g = this.ghost, m = this.last, fresh = m && now - this.lastRx < 4000;
+      P.protect = Math.max(P.protect, 0.5); // ghost through traffic
+      if (fresh && (m.al || m.rag)) { if (!g.vis) g.setVisible(true); g.update(real, m, (now - this.lastRx) / 1000 + 0.05, this.zOff); } else if (g.vis) g.setVisible(false);
+      if (this.lock && game.state === 'play' && fresh && m.al && g.init) {
+        let d = g.s.z + RIDE_LEAD - P.z; // move the shared frame so I sit LEAD m ahead of them
+        if (!this.snapped || Math.abs(d) > 80) this.snapped = true; else d *= 1 - Math.exp(-3 * real);
+        this.zOff += d; g.s.z -= d; const R = game.world._rById; if (R) for (const c of R.values()) { c.z -= d; c.tz -= d; }
+        P.speed = damp(P.speed, g.s.speed, 6, real);
+      } else if (this.lock && game.state === 'play' && fresh && !m.al) P.speed = damp(P.speed, 0, 3, real); // they crashed / are in the menu: wait for them
+      this.send(false);
+    } else if (this.host) {
+      const h = this.host, g = h.ghost, c = h.card;
+      if (now - h.rx > 6000) { this.hostGone(false); return; }
+      const show = c && c.al && ['play', 'crashed', 'paused'].includes(game.state) && !DUEL.on;
+      if (show && !g.vis) g.setVisible(true); else if (!show && g.vis) g.setVisible(false);
+      if (show) g.update(real, c, (now - h.rx) / 1000 + 0.05, this.zOff);
+      this.send(false);
+    }
+  },
+  shift(s) { this.zOff += s; for (const g of [this.ghost, this.host && this.host.ghost]) if (g) { g.s.z -= s; if (g.rag) for (let i = 2; i < 69; i += 3) g.rag[i] -= s; } },
+  // ---------- chat bubbles ----------
+  chatOpen(v) { const el = $('rchat'); if (!el) return; el.classList.toggle('hidden', !v); if (v) setTimeout(() => { try { $('rc-in').focus({ preventScroll: true }); } catch (e) { } }, 50); else { try { $('rc-in').blur(); } catch (e) { } focusGame(); } },
+  chatSend() {
+    const m = String($('rc-in').value || '').replace(/\s+/g, ' ').trim().slice(0, 80); if (!m) { this.chatOpen(false); return; }
+    this.say = { i: ++this.sayN + Math.floor(Math.random() * 1e6) * 100, m, t: performance.now() }; $('rc-in').value = ''; this.chatOpen(false); this.send(true);
+  },
+  hud(now) {
+    const box = $('rtags'); if (!box) return;
+    const items = [];
+    const head = r => r.J.head;
+    if (this.on) {
+      if (this.ghost && this.ghost.vis) items.push([this.ghost.alive ? head(this.ghost.rider) : this.ghost.rider.J.pelvis, this.tn, this.theirSay, false]);
+      items.push([head(game.rider), null, this.say, true]);
+    } else if (this.host) {
+      if (this.host.ghost.vis) items.push([head(this.host.ghost.rider), '👑 ' + this.host.n, this.host.say, false]);
+      items.push([head(game.rider), null, this.say, true]);
+    }
+    this.els = this.els || []; let k = 0; const M = game.R.vp;
+    for (const [h, name, say, me] of items) {
+      const live = say && now - say.t < 6500;
+      if (!name && !live) continue;
+      const p = [h[0], h[1] + 0.42, h[2]];
+      const cx = M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12], cy = M[1] * p[0] + M[5] * p[1] + M[9] * p[2] + M[13], cw = M[3] * p[0] + M[7] * p[1] + M[11] * p[2] + M[15];
+      if (!(cw > 0.1 && Math.abs(cx / cw) < 1.15 && Math.abs(cy / cw) < 1.15)) continue;
+      let el = this.els[k]; if (!el) { el = document.createElement('div'); el.className = 'rtag'; el.innerHTML = '<p></p><b></b>'; box.appendChild(el); this.els[k] = el; }
+      k++; el.style.display = '';
+      const pEl = el.firstChild, bEl = el.lastChild, txt = live ? say.m : '';
+      if (pEl.textContent !== txt) pEl.textContent = txt; pEl.style.display = live ? '' : 'none';
+      const nm = name || ''; if (bEl.textContent !== nm) bEl.textContent = nm; bEl.style.display = nm ? '' : 'none';
+      el.classList.toggle('me', me);
+      el.style.transform = `translate(${((cx / cw) * 0.5 + 0.5) * innerWidth}px, ${(1 - ((cy / cw) * 0.5 + 0.5)) * innerHeight}px) translate(-50%,-100%)`;
+    }
+    for (; k < this.els.length; k++) this.els[k].style.display = 'none';
+    if (this.on) { // waiting notice
+      const m = this.last, fresh = m && now - this.lastRx < 4000, t = !fresh ? (now - this.waitT > 9000 ? this.tn + ' isn\'t riding right now. Waiting…' : 'Connecting to ' + this.tn + '…') : !m.al ? this.tn + (m.st === 'crashed' ? ' crashed' : ' is in the menu') + '. Waiting…' : this.ghost && this.ghost.init ? (d => this.tn + ' · ' + Math.round(Math.abs(d)) + ' m ' + (d >= 0 ? 'behind you' : 'ahead of you'))(game.player.z - this.ghost.s.z) : '';
+      const w = $('rb-wait'); if (w.textContent !== t) w.textContent = t;
+    }
+  },
+  bar() {
+    const on = this.on, h = !!this.host; $('ridebar').classList.toggle('hidden', !on && !h);
+    $('rb-who').textContent = on ? '👑 Riding with ' + this.tn : h ? '👑 ' + this.host.n + ' is riding with you' : '';
+    $('rb-lock').classList.toggle('hidden', !on); $('rb-x').classList.toggle('hidden', !on); $('rb-wait').classList.toggle('hidden', !on);
+    $('rb-lock').textContent = this.lock ? '🔒 Locked' : '🔓 Free'; $('rb-lock').classList.toggle('free', !this.lock);
+    if (!on && !h && $('rtags')) { for (const el of this.els || []) el.style.display = 'none'; }
+  },
+  bind() {
+    $('rb-lock').onclick = e => { e.stopPropagation(); AUD.click(); this.setLock(!this.lock); focusGame(); };
+    $('rb-x').onclick = e => { e.stopPropagation(); AUD.click(); this.stop(); goMenu(); };
+    $('rb-chat').onclick = e => { e.stopPropagation(); AUD.click(); this.chatOpen($('rchat').classList.contains('hidden')); };
+    $('rc-send').onclick = e => { e.stopPropagation(); this.chatSend(); };
+    $('rc-in').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); this.chatSend(); } else if (e.key === 'Escape') this.chatOpen(false); });
+    for (const ev of ['keyup', 'keypress']) $('rc-in').addEventListener(ev, e => e.stopPropagation());
+    for (const id of ['ridebar', 'rchat']) for (const ev of ['pointerdown', 'touchstart']) $(id).addEventListener(ev, e => e.stopPropagation(), { passive: true });
+    addEventListener('keydown', e => { if ((e.key === 't' || e.key === 'T' || e.key === 'Enter') && (this.on || this.host) && game.state === 'play' && $('rchat').classList.contains('hidden') && !/INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '')) { e.preventDefault(); this.chatOpen(true); } });
+    setInterval(() => SOCIAL.noteAll(), 3000);
+  },
+};
 
 // ---- 98_police.js ----
 // ================= POLICE CHASES: 5-star wanted level =================
@@ -9767,7 +10096,7 @@ function boot() {
   AUD.vol = SAVE.settings.vol; AUD.sfxVol = SAVE.settings.sfxVol ?? 0.9; AUD.engVol = SAVE.settings.engVol ?? 0.8; AUD.musVol = SAVE.settings.musVol ?? 0.6;
   game.world.reset(0); game.world.menuMode = true;
   game.player.reset(0, ROAD.lanes[0], 0);
-  applyGfx(); bindUI(); applySize(); SOCIAL.bindUI(); DUEL.chatBind(); SOCIAL.start(); SOCIAL.bindShare(); // friends + public lobbies: online from the start so friends see you
+  applyGfx(); bindUI(); applySize(); SOCIAL.bindUI(); DUEL.chatBind(); SOCIAL.start(); SOCIAL.bindShare(); RIDE.bind(); // friends + public lobbies: online from the start so friends see you
   window.addEventListener('resize', resize); window.addEventListener('orientationchange', () => { resize(); setTimeout(resize, 200); setTimeout(resize, 600); });
   if (window.visualViewport) visualViewport.addEventListener('resize', resize);
   window.addEventListener('pageshow', resize); document.addEventListener('visibilitychange', () => { if (!document.hidden) { resize(); setTimeout(resize, 300); } });
@@ -9829,6 +10158,7 @@ function setHUD(on) {
 function goMenu(keepDuel) {
   KILLS.clear(); POWERS.reset(); setTimeout(() => UPD.maybeApply(), 500);
   if (!keepDuel && DUEL.on) DUEL.cleanup();
+  RIDE.stop(true);
   COP.reset(); CPLAY.exit();
   const P = game.player;
   if (game.state === 'play' || game.state === 'paused') { SAVE.stats.best = Math.max(SAVE.stats.best, game.runPts); storeSave(); }
@@ -10078,7 +10408,7 @@ function loop(now) {
   if (game.slow > 0) { game.slow -= real; game.timeScale = game.slow > 0.45 ? 0.3 : lerp(1, 0.3, Math.max(0, game.slow) / 0.45); } else game.timeScale = 1;
   const dt = real * game.timeScale;
   const sim = st === 'play' || st === 'crashed' || st === 'menu' || st === 'custom';
-  if (st === 'play') { INPUT.read(P.inp); if (game.inputHook) game.inputHook(P.inp, P); BREW.sway(P.inp, now / 1000); if (DUEL.freeze()) { const I = P.inp; I.gas = I.brake = I.steer = I.wheelie = I.fwd = 0; if (DUEL.phase === 'cd') { I.trick = null; P.speed = 0; } } game.runT = (game.runT || 0) + real; if (game.runT > 25 && !$('keys').classList.contains('hidden')) $('keys').classList.add('hidden'); }
+  if (st === 'play') { INPUT.read(P.inp); if (game.inputHook) game.inputHook(P.inp, P); BREW.sway(P.inp, now / 1000); if (RIDE.locked()) { P.inp.gas = 0; P.inp.brake = 0; } if (DUEL.freeze()) { const I = P.inp; I.gas = I.brake = I.steer = I.wheelie = I.fwd = 0; if (DUEL.phase === 'cd') { I.trick = null; P.speed = 0; } } game.runT = (game.runT || 0) + real; if (game.runT > 25 && !$('keys').classList.contains('hidden')) $('keys').classList.add('hidden'); }
   else { const I = P.inp; I.gas = I.brake = I.steer = I.wheelie = I.stoppie = I.fwd = 0; I.trick = null; }
   if (sim) {
     acc += dt; let n = 0;
@@ -10106,7 +10436,7 @@ function loop(now) {
   if (game.state === 'crashed' && game.ragIdx) focusZ = V.P[game.ragIdx.pelvis].p[2];
   if (sim) W.update(dt, focusZ, game.state === 'play' ? P : null, game.state === 'play');
   { const cz = game.cam.pos[2]; for (const L of [W.cars, W.farCars]) for (const c of L) { const d = c.node.driver; if (d && !c.stomp) d.visible = Math.abs(c.z - cz) < 110; } } // drivers only near the camera
-  if ((game.state === 'play' || game.state === 'crashed') && !DUEL.on) { game.dtLast = dt; COP.update(dt, POWERS.copTarget(P), W); }
+  if ((game.state === 'play' || game.state === 'crashed') && !DUEL.on && !RIDE.on) { game.dtLast = dt; COP.update(dt, POWERS.copTarget(P), W); }
   // menu traffic: keep lane 0 free near the showroom bike
   if (st === 'menu' || st === 'custom') for (const c of W.cars) if (c.lane === 0 && c.laneT >= 1 && c.blink === 0 && c.z > P.z + 60) { c.tLane = 1; c.fromX = c.bx; c.laneT = 0; c.blink = 1; }
   if (game.state === 'play' && CPLAY.on) { game.runTop = Math.max(game.runTop, P.speed); }
@@ -10200,12 +10530,12 @@ function loop(now) {
     }
   }
   const wall = Math.min(1, Math.max(0, (now - (game.lastWall || now)) / 1000)); game.lastWall = now; // duel clocks run on wall time even if frames drop
-  DUEL.tick(wall, now);
+  DUEL.tick(wall, now); RIDE.tick(wall, now);
   cam.update(real, subj);
   // rebase far coordinates
   if (focusZ > REBASE) {
     const s = REBASE; P.z -= s; W.rebase(s); V.shift(s); PARTS.shift(s); cam.sm[2] -= s; cam.pos[2] -= s; cam.target[2] -= s;
-    COP.shift(s); STOMP.shift(s);
+    COP.shift(s); STOMP.shift(s); RIDE.shift(s);
     DUEL.zOff += s; for (const gh of DUEL.ghosts.values()) { gh.s.z -= s; if (gh.rag) for (let i = 2; i < 69; i += 3) gh.rag[i] -= s; }
     for (const o of W.obstacles) o.z -= s;
     DEBRIS.shift(s);
@@ -10239,6 +10569,7 @@ function loop(now) {
   KILLS.update(now, real);
   if (game.state === 'play') UI.hud(P, game);
   if (DUEL.inMatch()) DUEL.hud(now);
+  RIDE.hud(now);
   COP.hud();
   // fps + adaptive resolution
   game.fpsT += real; game.fpsN++;
@@ -10259,7 +10590,7 @@ function loop(now) {
     }
   }
 }
-window.__wc = { game, SAVE: () => SAVE, WRECK, STOMP, carNode, CAR_TYPES, m4, INPUT, UI, N3: Node, qAxis, AUD, DUEL, COP, CPLAY, CB, BREW, DEBRIS, FACE, CHAL, MUSIC, KILLS, goMenu, UPD, LAYOUT, POWERS, SOCIAL, smash: smashCar, setNet: k => { NET_FORCE = k; }, setRelays: l => { NET_RELAYS = l; } };
+window.__wc = { game, SAVE: () => SAVE, WRECK, STOMP, carNode, CAR_TYPES, m4, INPUT, UI, N3: Node, qAxis, AUD, DUEL, COP, CPLAY, CB, BREW, DEBRIS, FACE, CHAL, MUSIC, KILLS, goMenu, UPD, LAYOUT, POWERS, SOCIAL, RIDE, smash: smashCar, setNet: k => { NET_FORCE = k; }, setRelays: l => { NET_RELAYS = l; } };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 
 })();
